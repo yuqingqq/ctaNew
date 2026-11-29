@@ -107,7 +107,7 @@ def buys(pilot):
         end = [e for e in w['events'] if e[0] != 'Accepted']
         cr = L['create'].get('Created') if isinstance(L['create'], dict) else None
         out.append(dict(n=int(pl['chase_buy']), market=int(L['market']), outcome=str(L['outcome']), limit=int(L['limit']), usdt=float(L['usdt']),
-                        decided_ns=int(L['decided_ns']), sent_ns=int(L['sent_ns']), answered_ns=int(L['answered_ns']),
+                        decided_ns=int(L['decided_ns']), tick_recv_ns=int(pl['tick_recv_ns']), sent_ns=int(L['sent_ns']), answered_ns=int(L['answered_ns']),
                         accepted_ms=float(acc[0][1]) if acc else None, ended_ms=float(end[0][1]) if end else None, ended=str(w['ended']),
                         lock_ms=float(cr['locked_until_ms']) if cr and cr.get('locked_until_ms') is not None else None,
                         accept_to_end_ms=L['timing'].get('accept_to_end_ms'), filled=float(L['amount_filled']), plan_book=pl['book']))
@@ -354,8 +354,9 @@ def stage_decisions(pilot, tag):
     C.require(kb > .01 * len(T), f'the known-bad (its_100_btc zeroed) changed only {kb} predictions')
     B = buys(pilot)
     act = T[T.decision == 'act']
-    sent = {b['decided_ns'] for b in B}
-    dn = act.dec_ns.astype(np.int64).to_numpy()
+    sent = {b['tick_recv_ns'] for b in B}                                    # an act's row is its trigger tick's (recv_ns = the plan's tick receipt)
+    dn = act.recv_ns.astype(np.int64).to_numpy()
+    lead = [int(act.dec_ns[act.recv_ns == b['tick_recv_ns']].iloc[0]) - b['decided_ns'] for b in B if b['tick_recv_ns'] in set(dn.tolist())]
     D = T.D_decision.astype(str).to_numpy()
     a = T.decision.to_numpy() == 'act'
     lat = dict(decide_us=CMS.quant(T.decide_us.to_numpy(float)), lag_us=CMS.quant(T.lag_us.to_numpy(float)))
@@ -366,7 +367,8 @@ def stage_decisions(pilot, tag):
                d_columns=dict(rows_with_d=int(np.sum(D != 'nan')), d_acts=int(np.sum(D == 'act')), both=int(np.sum(a & (D == 'act'))),
                               frame_only=int(np.sum(a & (D != 'act'))), d_only=int(np.sum(~a & (D == 'act'))),
                               decisions=dict(collections.Counter(D.tolist()))),
-               file_decisions=dict(collections.Counter(T.decision.tolist())), latency=lat)
+               file_decisions=dict(collections.Counter(T.decision.tolist())), latency=lat,
+               row_dec_minus_leg_decided_us=CMS.quant(np.array(lead, float) / 1e3) if lead else None)
     C.require(out['actions']['acts_that_are_buys'] == out['actions']['file'] == len(B), f"the live acts are not the BUYs sent: {out['actions']}")
     TR.dump(fp, out)
     print(json.dumps(TR.clean(dict(rows=out['rows'], G2_ok=ok, actions=out['actions'], d_columns={k: out['d_columns'][k] for k in ('both', 'frame_only', 'd_only')}))), flush=True)
@@ -396,10 +398,11 @@ def pilot_measured(pilot):
     C.require(all(b['accepted_ms'] is not None for b in B), 'a BUY without its acceptance: the run has no delay for it')
     with gzip.open(Path(pilot) / 'decisions.csv.gz', 'rt') as fh:
         head = fh.readline().strip().split(',')
-    T = pd.read_csv(Path(pilot) / 'decisions.csv.gz', usecols=[c for c in ('dec_ns', 't', 'd', 'decision') if c in head])
-    T = T[T.decision.astype(str) == 'act'].set_index('dec_ns')
-    t = np.array([float(T.loc[b['decided_ns'], 't']) for b in B])
-    d = np.array([float(T.loc[b['decided_ns'], 'd']) for b in B])
+    T = pd.read_csv(Path(pilot) / 'decisions.csv.gz', usecols=[c for c in ('recv_ns', 't', 'd', 'decision') if c in head])
+    T = T[T.decision.astype(str) == 'act'].set_index('recv_ns')
+    C.require(T.index.is_unique and all(b['tick_recv_ns'] in T.index for b in B), "a BUY's trigger tick is not one act row")
+    t = np.array([float(T.loc[b['tick_recv_ns'], 't']) for b in B])
+    d = np.array([float(T.loc[b['tick_recv_ns'], 'd']) for b in B])
     C.require(np.array_equal(d > 0, np.array([b['outcome'] == 'Up' for b in B])), "a BUY's side differs from its decision's direction")
     Eb, Mb = binance_mid(pilot)
     mv = CMS.move_stats(Eb, Mb, t, d)
