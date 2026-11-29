@@ -1,0 +1,54 @@
+{
+  "oct313": {
+    "n": 313,
+    "pressure_now": 24,
+    "book_now": 8,
+    "both_now": 0,
+    "either_now": 32,
+    "prior_pressure": 25,
+    "prior_book": 16,
+    "prior_only": 12,
+    "none_now_or_prior": 269,
+    "late": 33,
+    "earlier_actionable": 7
+  },
+  "nov699": {
+    "n": 699,
+    "pressure_now": 3,
+    "book_now": 23,
+    "both_now": 0,
+    "either_now": 26,
+    "prior_pressure": 3,
+    "prior_book": 172,
+    "prior_only": 153,
+    "none_now_or_prior": 520,
+    "late": 53,
+    "earlier_actionable": 11
+  },
+  "nov_bid": {
+    "n": 368,
+    "pressure_now": 1,
+    "book_now": 8,
+    "both_now": 0,
+    "either_now": 9,
+    "prior_pressure": 0,
+    "prior_book": 99,
+    "prior_only": 92,
+    "none_now_or_prior": 267,
+    "late": 25,
+    "earlier_actionable": 3
+  },
+  "nov_ask": {
+    "n": 331,
+    "pressure_now": 2,
+    "book_now": 15,
+    "both_now": 0,
+    "either_now": 17,
+    "prior_pressure": 3,
+    "prior_book": 73,
+    "prior_only": 61,
+    "none_now_or_prior": 253,
+    "late": 28,
+    "earlier_actionable": 8
+  }
+}
