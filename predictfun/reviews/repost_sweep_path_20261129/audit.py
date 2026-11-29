@@ -93,6 +93,7 @@ def market(m,path,info,z,pubs):
                         low_shown=min(low_shown,a)
                 j=nj; last_time=t
                 history='prior_through' if past_through else hist(len(prior_times),init-low_shown,init)
+                prior_lead=t-min(prior_times) if prior_times else np.nan
             actual=own.get(it)
             left=vol-sum(q for priority,q in prior_used.get(it,()) if priority<key)
             assert left>=-EPS
@@ -115,7 +116,7 @@ def market(m,path,info,z,pubs):
             rows.append(dict(m=m,gid=g,first=first,price_class=kind,history=history,birth_history=n_initial,
                              shares=q,added=aq,v1=actual[2],v30=actual[3],payout=actual[4],
                              book=timely(book,t),publication=timely(trade,t),own_notice=timely(notice,t),
-                             timely=timely(min(firstcue,notice),t),pending=req<t,age=t-act))
+                             timely=timely(min(firstcue,notice),t),pending=req<t,age=t-act,prior_drain_lead=prior_lead))
             first=False
         assert rem<EPS
     return rows,orders
