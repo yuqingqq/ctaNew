@@ -1,5 +1,8 @@
 # Predict.fun strategy transfer and data collection
 
+> **2026-11-29: historical.** The venue and collector background as of 2026-10-21, kept as written. The program's current
+> state: `predictfun/README.md` (both strategy lines), `predictfun/MAKER.md`, `predictfun/TAKER.md`.
+
 As of 2026-10-21. **The Polymarket strategy is a plausible research candidate
 for Predict.fun BTC five-minute Up/Down markets. Profitability is untested.**
 Collect market data first, establish what fills can actually be reconstructed,

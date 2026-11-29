@@ -1,5 +1,15 @@
 # Predict.fun passive market-making decision, November 25
 
+> **2026-11-29: superseded.** This decision note stops on 11-26, and two of its statements no longer hold:
+> - "Prefer 100 as the research candidate". On 11-26 research kept the 50-share strategy in shadow
+>   (`reviews/tokyo_execution_comparison_20261126`), and on 11-27 it selected the near-open rule
+>   (`reviews/urgency_near_selected_20261127`).
+> - "The user kept the untouched November block reserved". On 11-27 the USER released 11-14..18 and assigned 11-19..23
+>   before their outcomes; both blocks were read that day (`reviews/event_pressure_nov14_18_20261127`,
+>   `reviews/near_holdout_nov19_23_20261127`).
+>
+> The maker line's current state is on [MAKER.md](../MAKER.md).
+
 Use the buffered straight-line unwind as the reference for a single test of protecting resting orders before an adverse BTC price move. The present evidence supports a loss-reduction mechanism. Positive settlement P&L remains to be demonstrated.
 
 ## What pays and what costs money

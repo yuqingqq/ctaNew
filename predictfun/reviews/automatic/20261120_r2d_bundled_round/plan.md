@@ -1,5 +1,9 @@
 # R2-D: one consolidated fix and measurement round — 2026-11-20
 
+> **2026-11-29: historical.** The 11-20 round's plan, kept as written. Its outcome and the rounds after it are in HANDOFF
+> (from `R2D_BUNDLED_ROUND_20261120_CODEX` on). On 11-21 the USER stopped that line: "more data can't solve our issues
+> now". Current state: [MAKER.md](../../../MAKER.md).
+
 User instruction: **“bundle all issues, let the other session to fix all issues
 in a round next.”** Development owner: Claude session aea5bfb9. This thread
 owns review and acceptance. Deliver all items below together, then request
