@@ -10800,3 +10800,16 @@
 2026-11-29T03:14:31Z tag=docs_index_20261129 rc=0 peak_rss_mib=24 wall_s=1.21 cpu_user_s=1.01 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
 2026-11-29T03:15:49Z tag=docs_index_20261129_v2 rc=0 peak_rss_mib=29 wall_s=1.21 cpu_user_s=1.02 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
 2026-11-29T03:16:14Z tag=docs_index_20261129_v3 rc=0 peak_rss_mib=28 wall_s=1.21 cpu_user_s=1.01 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:33:51Z tag=cpr_orders rc=0 peak_rss_mib=1139 wall_s=10.09 cpu_user_s=9.25 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:34:09Z tag=cpr_silence rc=0 peak_rss_mib=1143 wall_s=14.56 cpu_user_s=13.67 memavail_start_gib=22 disk_free_gib=337->337 slot=claude
+2026-11-29T03:34:24Z tag=cpr_decisions rc=1 peak_rss_mib=461 wall_s=4.92 cpu_user_s=4.55 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:35:04Z tag=cpr_decisions_v2 rc=0 peak_rss_mib=460 wall_s=5.14 cpu_user_s=4.56 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:35:47Z tag=cpr_decisions_v3 rc=0 peak_rss_mib=460 wall_s=4.92 cpu_user_s=4.55 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:36:00Z tag=cpr_exits_20261120 rc=0 peak_rss_mib=1631 wall_s=88.88 cpu_user_s=72.50 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:37:29Z tag=cpr_exits_20261121 rc=0 peak_rss_mib=1085 wall_s=66.57 cpu_user_s=56.77 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:38:35Z tag=cpr_exits_20261122 rc=0 peak_rss_mib=832 wall_s=49.96 cpu_user_s=47.19 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:39:25Z tag=cpr_exits_20261123 rc=0 peak_rss_mib=1447 wall_s=80.22 cpu_user_s=63.42 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:40:46Z tag=cpr_exits_20261124 rc=0 peak_rss_mib=1301 wall_s=76.57 cpu_user_s=61.37 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:42:02Z tag=cpr_exits_20261125 rc=0 peak_rss_mib=1564 wall_s=91.59 cpu_user_s=65.61 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:43:34Z tag=cpr_exits_20261126 rc=0 peak_rss_mib=796 wall_s=46.79 cpu_user_s=42.38 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T03:44:28Z tag=cpr_reprice rc=0 peak_rss_mib=512 wall_s=12.93 cpu_user_s=11.99 memavail_start_gib=23 disk_free_gib=337->337 slot=claude

@@ -1,0 +1,729 @@
+{
+  "asof": "2026-11-29T03:34:00.948896+00:00",
+  "tag": "run1",
+  "tokyo": {
+    "recomputed": {
+      "buys": 20,
+      "ended_all": 20,
+      "accept_to_end": [
+        150.0,
+        152.0
+      ],
+      "send_to_accept_median": 139.66064453125,
+      "send_to_accept_range": [
+        53.506591796875,
+        1064.378173828125
+      ],
+      "send_to_http_median": 184.806815,
+      "down": 11,
+      "up": 9,
+      "usdt": [
+        2.009856,
+        2.479888
+      ],
+      "filled_shares": 0.0
+    },
+    "reproduced": {
+      "buys": true,
+      "ended": true,
+      "accept_to_end": true,
+      "send_to_accept_median": true,
+      "send_to_accept_range": true,
+      "send_to_http_median": true,
+      "sides": true,
+      "usdt": true,
+      "no_fill": true
+    }
+  },
+  "topics": {
+    "predictOrderbook": 91477
+  },
+  "classes": {
+    "GONE_BEFORE_ACCEPT": 10,
+    "GONE_IN_HOLD": 10,
+    "PRESENT_AT_MATCH": 0,
+    "NO_ACCEPTANCE": 0
+  },
+  "summary": {
+    "send_to_accept_ms": {
+      "n": 20,
+      "p10": 78.99287109375,
+      "p25": 112.47552490234375,
+      "p50": 139.66064453125,
+      "p75": 180.1759033203125,
+      "p90": 539.5098388671878,
+      "mean": 227.08739013671874
+    },
+    "send_to_http_ms": {
+      "n": 20,
+      "p10": 111.0102607,
+      "p25": 144.954431,
+      "p50": 184.806815,
+      "p75": 220.428854,
+      "p90": 642.2294230000002,
+      "mean": 272.75545530000005
+    },
+    "lock_minus_accept_ms": [
+      150.0
+    ],
+    "shares_within_limit_at_decision": {
+      "n": 20,
+      "p10": 274.31262,
+      "p25": 1074.9445999999998,
+      "p50": 2452.8650000000002,
+      "p75": 3295.4291549945697,
+      "p90": 3811.396748521958,
+      "mean": 2180.3358051365767
+    },
+    "with_shares_at": {
+      "decision": 20,
+      "accept": 10,
+      "match": 0,
+      "after_1s": 0
+    },
+    "best_past_limit_at_match_cents": {
+      "n": 20,
+      "p10": 2.9000000000000004,
+      "p25": 5.75,
+      "p50": 8.0,
+      "p75": 10.25,
+      "p90": 14.100000000000016,
+      "mean": 9.5
+    },
+    "side_move_to_match_cents": {
+      "n": 20,
+      "p10": 5.9,
+      "p25": 8.75,
+      "p50": 11.0,
+      "p75": 13.25,
+      "p90": 17.100000000000016,
+      "mean": 12.5
+    },
+    "side_moved_the_bets_way_by_match": 20,
+    "side_move_after_1s_cents": {
+      "n": 20,
+      "p10": 5.800000000000001,
+      "p25": 7.0,
+      "p50": 12.0,
+      "p75": 14.0,
+      "p90": 22.500000000000007,
+      "mean": 13.0
+    },
+    "frame_age_at_match_ms": {
+      "n": 20,
+      "p10": 3.8000000000000003,
+      "p25": 9.5,
+      "p50": 16.5,
+      "p75": 33.5,
+      "p90": 41.80000000000001,
+      "mean": 21.75
+    },
+    "plan_book_latest_received": 20
+  },
+  "controls": {
+    "planted_present_at_match": "20/20",
+    "no_acceptance": "20/20"
+  },
+  "buys": [
+    {
+      "n": 1,
+      "outcome": "Down",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 522.4033203125,
+      "send_to_http_ms": 628.269172,
+      "accept_to_end_ms": 152.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 4564.65181772784,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 32.0,
+        "match": 34.0
+      },
+      "side_move_cents": {
+        "to_accept": 35.0,
+        "to_match": 37.0,
+        "after_1s": 39.0
+      },
+      "frame_age_ms": {
+        "accept": 11.0,
+        "match": 0.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 2,
+      "outcome": "Down",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 112.639892578125,
+      "send_to_http_ms": 147.973127,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 297.79179999999997,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 5.0,
+        "match": 7.0
+      },
+      "side_move_cents": {
+        "to_accept": 8.0,
+        "to_match": 10.0,
+        "after_1s": 9.0
+      },
+      "frame_age_ms": {
+        "accept": 9.0,
+        "match": 14.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 3,
+      "outcome": "Up",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 142.191162109375,
+      "send_to_http_ms": 176.810468,
+      "accept_to_end_ms": 150.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 2557.51,
+        "accept": 60.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -3.0,
+        "match": 10.0
+      },
+      "side_move_cents": {
+        "to_accept": 0.0,
+        "to_match": 13.0,
+        "after_1s": 14.0
+      },
+      "frame_age_ms": {
+        "accept": 32.0,
+        "match": 17.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 4,
+      "outcome": "Down",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 160.226318359375,
+      "send_to_http_ms": 209.853168,
+      "accept_to_end_ms": 150.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 2557.525538011696,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 3.0,
+        "match": 11.0
+      },
+      "side_move_cents": {
+        "to_accept": 6.0,
+        "to_match": 14.0,
+        "after_1s": 17.0
+      },
+      "frame_age_ms": {
+        "accept": 5.0,
+        "match": 4.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 5,
+      "outcome": "Down",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 92.614013671875,
+      "send_to_http_ms": 124.360449,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 3649.7762866449457,
+        "accept": 248.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -3.0,
+        "match": 2.0
+      },
+      "side_move_cents": {
+        "to_accept": 0.0,
+        "to_match": 5.0,
+        "after_1s": 6.0
+      },
+      "frame_age_ms": {
+        "accept": 26.0,
+        "match": 15.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 6,
+      "outcome": "Down",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 125.23291015625,
+      "send_to_http_ms": 193.661987,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 2090.5245777777777,
+        "accept": 27.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -2.0,
+        "match": 8.0
+      },
+      "side_move_cents": {
+        "to_accept": 1.0,
+        "to_match": 11.0,
+        "after_1s": 11.0
+      },
+      "frame_age_ms": {
+        "accept": 38.0,
+        "match": 33.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 7,
+      "outcome": "Down",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 142.664306640625,
+      "send_to_http_ms": 184.015277,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 1227.8428,
+        "accept": 736.7028,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -3.0,
+        "match": 7.0
+      },
+      "side_move_cents": {
+        "to_accept": 0.0,
+        "to_match": 10.0,
+        "after_1s": 10.0
+      },
+      "frame_age_ms": {
+        "accept": 117.0,
+        "match": 49.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 8,
+      "outcome": "Up",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 693.468505859375,
+      "send_to_http_ms": 767.871682,
+      "accept_to_end_ms": 150.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 3998.023017659025,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 24.0,
+        "match": 24.0
+      },
+      "side_move_cents": {
+        "to_accept": 27.0,
+        "to_match": 27.0,
+        "after_1s": 27.0
+      },
+      "frame_age_ms": {
+        "accept": 8.0,
+        "match": 8.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 9,
+      "outcome": "Down",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 127.85546875,
+      "send_to_http_ms": 160.433827,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 2348.2200000000003,
+        "accept": 63.76,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -3.0,
+        "match": 9.0
+      },
+      "side_move_cents": {
+        "to_accept": 0.0,
+        "to_match": 12.0,
+        "after_1s": 14.0
+      },
+      "frame_age_ms": {
+        "accept": 9.0,
+        "match": 8.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 10,
+      "outcome": "Up",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 111.982421875,
+      "send_to_http_ms": 135.898343,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 3177.3134444444445,
+        "accept": 180.099,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -3.0,
+        "match": 3.0
+      },
+      "side_move_cents": {
+        "to_accept": 0.0,
+        "to_match": 6.0,
+        "after_1s": 6.0
+      },
+      "frame_age_ms": {
+        "accept": 45.0,
+        "match": 35.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 11,
+      "outcome": "Down",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 200.966064453125,
+      "send_to_http_ms": 249.394022,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 2656.2269,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 8.0,
+        "match": 11.0
+      },
+      "side_move_cents": {
+        "to_accept": 11.0,
+        "to_match": 14.0,
+        "after_1s": 13.0
+      },
+      "frame_age_ms": {
+        "accept": 33.0,
+        "match": 32.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 12,
+      "outcome": "Up",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 133.001708984375,
+      "send_to_http_ms": 185.598353,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 45.78,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 6.0,
+        "match": 8.0
+      },
+      "side_move_cents": {
+        "to_accept": 9.0,
+        "to_match": 11.0,
+        "after_1s": 12.0
+      },
+      "frame_age_ms": {
+        "accept": 44.0,
+        "match": 41.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 13,
+      "outcome": "Up",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 53.506591796875,
+      "send_to_http_ms": 88.115674,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 616.25,
+        "accept": 44.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -2.0,
+        "match": 13.0
+      },
+      "side_move_cents": {
+        "to_accept": 1.0,
+        "to_match": 16.0,
+        "after_1s": 22.0
+      },
+      "frame_age_ms": {
+        "accept": 19.0,
+        "match": 16.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 14,
+      "outcome": "Down",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 81.525634765625,
+      "send_to_http_ms": 112.5206,
+      "accept_to_end_ms": 152.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 3756.61105,
+        "accept": 313.34105,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -3.0,
+        "match": 2.0
+      },
+      "side_move_cents": {
+        "to_accept": 0.0,
+        "to_match": 5.0,
+        "after_1s": 4.0
+      },
+      "frame_age_ms": {
+        "accept": 14.0,
+        "match": 17.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 15,
+      "outcome": "Up",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 1064.378173828125,
+      "send_to_http_ms": 1087.875948,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 1322.029246,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 10.0,
+        "match": 10.0
+      },
+      "side_move_cents": {
+        "to_accept": 13.0,
+        "to_match": 13.0,
+        "after_1s": 13.0
+      },
+      "frame_age_ms": {
+        "accept": 22.0,
+        "match": 10.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 16,
+      "outcome": "Up",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 155.343505859375,
+      "send_to_http_ms": 209.109771,
+      "accept_to_end_ms": 150.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 3790.660496395617,
+        "accept": 366.43,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -3.0,
+        "match": 5.0
+      },
+      "side_move_cents": {
+        "to_accept": 0.0,
+        "to_match": 8.0,
+        "after_1s": 4.0
+      },
+      "frame_age_ms": {
+        "accept": 2.0,
+        "match": 12.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 17,
+      "outcome": "Down",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 255.173828125,
+      "send_to_http_ms": 314.598053,
+      "accept_to_end_ms": 152.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 411.8979,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 8.0,
+        "match": 9.0
+      },
+      "side_move_cents": {
+        "to_accept": 11.0,
+        "to_match": 12.0,
+        "after_1s": 13.0
+      },
+      "frame_age_ms": {
+        "accept": 49.0,
+        "match": 2.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 18,
+      "outcome": "Down",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 137.130126953125,
+      "send_to_http_ms": 170.55818,
+      "accept_to_end_ms": 151.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 1505.0412280701755,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 3.0,
+        "match": 4.0
+      },
+      "side_move_cents": {
+        "to_accept": 6.0,
+        "to_match": 7.0,
+        "after_1s": 7.0
+      },
+      "frame_age_ms": {
+        "accept": 43.0,
+        "match": 37.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 19,
+      "outcome": "Up",
+      "cls": "GONE_IN_HOLD",
+      "send_to_accept_ms": 173.245849609375,
+      "send_to_http_ms": 210.773798,
+      "accept_to_end_ms": 152.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 2970.04,
+        "accept": 100.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": -3.0,
+        "match": 7.0
+      },
+      "side_move_cents": {
+        "to_accept": 0.0,
+        "to_match": 10.0,
+        "after_1s": 7.0
+      },
+      "frame_age_ms": {
+        "accept": 118.0,
+        "match": 68.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    },
+    {
+      "n": 20,
+      "outcome": "Up",
+      "cls": "GONE_BEFORE_ACCEPT",
+      "send_to_accept_ms": 56.197998046875,
+      "send_to_http_ms": 97.417207,
+      "accept_to_end_ms": 150.0,
+      "lock_minus_accept_ms": 150.0,
+      "shares_within_limit": {
+        "decision": 63.0,
+        "accept": 0.0,
+        "match": 0.0,
+        "after_1s": 0.0
+      },
+      "best_past_limit_cents": {
+        "accept": 5.0,
+        "match": 6.0
+      },
+      "side_move_cents": {
+        "to_accept": 8.0,
+        "to_match": 9.0,
+        "after_1s": 12.0
+      },
+      "frame_age_ms": {
+        "accept": 18.0,
+        "match": 17.0
+      },
+      "plan_book_is_a_recorded_frame": true,
+      "plan_book_is_the_latest_received": true
+    }
+  ]
+}

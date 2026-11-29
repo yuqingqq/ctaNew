@@ -1,3 +1,27 @@
+<!-- STAGE4_RUN1_READ_20261129_CLAUDE -->
+## 2026-11-29 — taker, stage 4's first run read: no BUY matched because Predict's price moved past the limit before the venue's match (20/20 the way the line bet); the silence was the venue's; every live decision reproduces; at this run's acceptance delays the 7-day price is +$28 (3/7 days)
+
+USER: "Ok read the new commits". Tokyo's receipt pmmmrust `d489282`, data `0c0b144`.
+- **Script and results:** `chase_pilot_read.py` (`bc4444b6c` before use; final `566679d4d`). Results: `chase_pilot_read_run1_{orders,silence,reprice}.json` and `chase_pilot_read_run1b_decisions.json`. The run1 decisions file counted the D rows wrongly (pandas NaN against 'nan'); run1b supersedes it.
+- **Tokyo's numbers reproduce from the raw record:** 20 BUYs, all `NotAccepted(NoMarketMatch)`; send to accepted median 139.7 ms (range 53.5–1,064.4).
+- **Why none matched** (Tokyo's own books; venue clock):
+  - shares were within the limit for 20 BUYs at the decision, 10 at the acceptance, and 0 at the match attempt (acceptance + 150 ms);
+  - 10 lost their quotes before the acceptance, 10 during the hold;
+  - at the match attempt the side was a median 8.0c past the limit;
+  - the side moved the bet's way in all 20 (median +11.0c by the match).
+  - Controls: planted 20/20, no-acceptance 20/20.
+- **The silence:** Tokyo had 5,895 ms without a frame while Binance kept flowing. This server's collector has no frame stamped inside it, and its own longest gap in that minute was 12.6 s. The venue's pause, not Tokyo's socket.
+- **Decisions:** research's frozen model reproduces all 81,791 live rows (prediction, MOVE, decision); its 20 acts are the BUYs sent. The live D columns are empty.
+- **Price at this run's acceptance delays:**
+  - R_PILOT is +$28 over 7 days (3/7, Sharpe 0.28, 4.6% filled; draws -$25 to +$73). The mean acceptance is 227.1 ms, against R1's +$210 at 94.5 ms.
+  - R_PILOT_BURST: +$13 (3/7 days, Sharpe 0.13, 4.6% filled; draws -$36 to +$66).
+  - By delay, the price falls as acceptance slows (+$279 at 54 ms, +$65 at 142 ms, +$39 at 160 ms, -$23 at 173 ms, -$308 at 1,064 ms). Break-even falls between 160 and 173 ms; 6 of the 20 delays are past it.
+  - This run's BUYs came at moves like the big-move probe's (median $4.4 against $4.00; burst after 2.5 against 2.5), but were accepted later (median 139.7 against 71.2 ms). This is open with Tokyo.
+- **CPU:** 7.6 min.
+- **Days read:** Tokyo's run (11-29 01:14–02:39Z); this server's Predict collector, 11-29 02:38–02:40Z; the forward days 11-20..26 (consumed by this line).
+- **Limits:** one run, 20 BUYs. The price is a replay with this run's delays; this run had no fills of its own.
+<!-- /STAGE4_RUN1_READ_20261129_CLAUDE -->
+
 <!-- STAGE4_RUN1_REPORTED_20261129_CLAUDE -->
 ## 2026-11-29 — taker, as reported by Tokyo (research's check pending): stage 4's first run ended after 1.4 h on the feed-silence stop; 20 BUYs, none matched (pmmmrust `d489282`)
 

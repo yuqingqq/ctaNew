@@ -1,0 +1,76 @@
+{
+  "asof": "2026-11-29T03:35:09.763496+00:00",
+  "tag": "run1",
+  "inputs": {
+    "decisions_sha256": "402800eeb3805832c8b2f23ab81000e9b797f3262a5973042b87dc819a2cd3c4"
+  },
+  "rows": 81791,
+  "rows_reproduce_tokyo": true,
+  "G2": {
+    "rows": 81791,
+    "pred_exact": 81791,
+    "move_exact": 81791,
+    "decisions_equal": 81791,
+    "mismatches": [],
+    "actions": 20,
+    "file_actions": 20
+  },
+  "G2_ok": true,
+  "known_bad_changed": 48696,
+  "actions": {
+    "file": 20,
+    "rederived": 20,
+    "buys_sent": 20,
+    "acts_that_are_buys": 20,
+    "buys_that_are_acts": 20
+  },
+  "d_columns": {
+    "rows_with_d": 81791,
+    "d_acts": 0,
+    "both": 0,
+    "frame_only": 20,
+    "d_only": 0,
+    "decisions": {
+      "nan": 81791
+    }
+  },
+  "file_decisions": {
+    "WarmUp": 1073,
+    "BelowThreshold": 64821,
+    "act": 20,
+    "MoveActed": 2286,
+    "WindowEnding": 6,
+    "OffPath": 8744,
+    "InvalidBook": 4647,
+    "HourEdge": 194
+  },
+  "latency": {
+    "decide_us": {
+      "n": 81791,
+      "p10": 9.7,
+      "p25": 10.2,
+      "p50": 10.9,
+      "p75": 11.5,
+      "p90": 13.9,
+      "mean": 12.752742966830091
+    },
+    "lag_us": {
+      "n": 81791,
+      "p10": 40.8,
+      "p25": 93.5,
+      "p50": 198.2,
+      "p75": 380.8,
+      "p90": 646.1,
+      "mean": 288.97101881625116
+    }
+  },
+  "row_dec_minus_leg_decided_us": {
+    "n": 20,
+    "p10": -157.3501,
+    "p25": -148.566,
+    "p50": -142.6155,
+    "p75": -139.01850000000002,
+    "p90": -137.84810000000002,
+    "mean": -144.9391
+  }
+}

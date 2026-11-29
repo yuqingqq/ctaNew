@@ -1,3 +1,17 @@
+<!-- STAGE4_RUN1_READ_20261129_CLAUDE -->
+## 2026-11-29 — taker: research's read of stage 4's first run (pmmmrust `d82d21c`); a new run is the USER's call
+
+See FINDINGS STAGE4_RUN1_READ (same date).
+- **Fills:** no BUY matched; the price moved past the limit before the venue's match. Nothing to fix in the port or the orders.
+- **The stop:** the silence was the venue's.
+- **The price:** at this run's acceptance delays the line prices +$28 over 7 days (3/7).
+
+Next:
+- **The USER decides** whether to run again (at this speed the line expects about zero; it priced +$210 at the probe's delays), and whether to keep the 5 s feed-silence stop.
+- **Tokyo is asked** why this run's acceptances were slower than the probe's at similar moves.
+- **Expected fills:** a 200-BUY run expects about 9 at these delays.
+<!-- /STAGE4_RUN1_READ_20261129_CLAUDE -->
+
 <!-- DOCS_INDEX_20261129_CLAUDE -->
 ## 2026-11-29 — docs: an index of every study and dated report (`reviews/INDEX.md`, `handoffs/INDEX.md`), notes on docs that read as current; taker: stage 4's first run ended after 1.4 h with no fill (pmmmrust `d489282`; not yet read by research)
 

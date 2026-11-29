@@ -1,3 +1,13 @@
+stage4_run1_read_20261129_claude:
+  session: 1622c91e
+  script_commits: [bc4444b6c, 566679d4d]
+  pmmmrust: {tokyo_receipt: d489282, data: 0c0b144, research_answer: d82d21c}
+  orders: {buys: 20, matched: 0, gone_before_accept: 10, gone_in_hold: 10, present_at_match: 0, moved_the_bets_way: 20, past_limit_at_match_p50_cents: 8.0}
+  silence: {reading: venue_silent_both_hosts, tokyo_ms: 5895, collector_stamped_inside: 0, collector_longest_gap_ms: 12633}
+  decisions: {rows: 81791, reproduced: true, acts_are_buys: true, d_columns_live: empty}
+  price_at_run_delays: {r_pilot_usd: 28.35, days_positive: 3, sharpe: 0.276, filled_share: 0.0465, mean_accept_ms: 227.1}
+  days_read: [tokyo_pilot_run1_20261129, collector_20261129_0238_0240, 20261120, 20261121, 20261122, 20261123, 20261124, 20261125, 20261126]
+  next: [user_decides_a_new_run, user_decides_the_feed_silence_stop]
 docs_index_20261129_claude:
   session: 1622c91e
   script_commit: fdc9311ed
