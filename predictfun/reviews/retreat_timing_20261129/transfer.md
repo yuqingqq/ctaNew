@@ -1,0 +1,3 @@
+# Current-policy transfer
+
+Apply the same strict inside-spread retreat pull, without tuning, to the latest confirmed guard on every eligible market on November 25. The date is selected because it was previously a losing day for both policies. Stress check only. Require per-market reproduction of the signed confirmed arm, its nine metrics and exact fills-to-payout accounting. Measure paired settlement, FIFO, residual, order counts and both signs of +1s markout. No new-day inference. Baseline and overlay both retain all earlier cancels, slot rules, notice timing and limits. Feed receipt, activation or grid can trigger the pull; original actions take precedence. At non-grid receipt times only the qualifying gid is requested.
