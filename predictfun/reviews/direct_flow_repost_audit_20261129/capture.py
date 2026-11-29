@@ -20,6 +20,8 @@ def capture():
     rises=D.rises
     def states(x):
         f=currentframe().f_back
+        if f.f_code is not D.prep.__code__:
+            return rises(x)
         ticks=f.f_locals['ticks']; m=f.f_locals['m']
         assert len(ticks)==len(x) and np.all(np.diff(ticks)>0)
         idx=np.r_[True,x[1:]!=x[:-1]]
