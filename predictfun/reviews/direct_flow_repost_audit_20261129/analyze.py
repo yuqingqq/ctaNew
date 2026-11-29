@@ -70,6 +70,8 @@ def market(m,ref):
             post=state_at(sub,'right')
             ft=first.get(h)
             out.update(gid=h,dt=sub-t,effect_to_submit=sub-orders[g,5],same_price=orders[g,3]==orders[h,3],
+                       old_filled_by_pull=g in first and first[g]<=t,
+                       first_clear_ms=(c[j+1]-t if j+1<len(c) and c[j+1]<=end else np.nan),
                        submit_state=post,act_state=state_at(act,'left'),refused=bool(orders[h,8]),hit=ft is not None,
                        fill_state=state_at(ft,'left') if ft is not None else 'no_fill',submit_to_fill=ft-sub if ft is not None else None)
             assert ft is None or (ft>=act and not orders[h,8])
@@ -79,6 +81,9 @@ def market(m,ref):
     f['fill_state']=[episode(i,s,int(side)+1,idxs[g]) if g in link else 'unlinked'
                      for g,i,side in zip(f.gid,c.searchsorted(f.t,'left')-1,f.side)]
     assert not ((f.submit_state!='original')&(f.fill_state=='original')).any()
+    req=orders[f.gid,4]; rem=orders[f.gid,5]
+    pending=(req<f.t)&(f.t<rem)
+    f['in_direct_cancel']=pending & f.gid.isin(direct)
     assert len(direct)==ref.direct_pulls and len(link)==sum(x['status']=='reposted' for x in records)
     rows=[]
     for (sub,st),z in f.groupby(['submit_state','fill_state']):
@@ -88,12 +93,13 @@ def market(m,ref):
             metrics=dict(shares=x.sum(),win_sh=x[z.v1>0].sum(),loss_sh=x[z.v1<0].sum(),flat_sh=x[z.v1.eq(0)].sum(),censored=x[z.v1.isna()].sum(),
                          favorable=(x*z.v1.clip(lower=0)).sum(),adverse=(x*z.v1.clip(upper=0)).sum(),
                          mark30=(x*z.v30).sum(),q30=x[z.v30.notna()].sum(),payout_win=(x*z.payout.clip(lower=0)).sum(),
-                         payout_loss=(x*z.payout.clip(upper=0)).sum())
+                         payout_loss=(x*z.payout.clip(upper=0)).sum(),
+                         direct_pending_loss_sh=x[z.in_direct_cancel & z.v1.lt(0)].sum())
             item.update({name+'_'+k:v for k,v in metrics.items()})
         rows.append(item)
     tab=pd.DataFrame(rows)
     for prefix,tag in [('q','direct'),('added','added')]:
-        for k in metrics:
+        for k in metrics.keys()-{'direct_pending_loss_sh'}:
             assert abs(tab[prefix+'_'+k].sum()-ref[tag+'_'+k])<1e-6,(m,tag,k)
     return records,rows,ambiguous
 def main():
@@ -119,6 +125,10 @@ def main():
     out={'pulls':len(r),'status':r.status.value_counts().to_dict(),'median_repost_ms':z.dt.median(),
          'median_repost_ms_filled':h.dt.median(),'median_repost_to_fill_ms':h.submit_to_fill.median(),
          'submit_before_removal':int((z.effect_to_submit<0).sum()),'same_price':int(z.same_price.sum()),
+         'old_and_repost_both_filled':int(h.old_filled_by_pull.sum()),
+         'old_partfilled_by_pull_with_repost':int(z.old_filled_by_pull.sum()),
+         'median_first_clear_ms_linked':z.first_clear_ms.median(),
+         'linked_without_observed_clear':int(z.first_clear_ms.isna().sum()),
          'ambiguously_allocated_added_shares':amb,'hit':len(h)}
     more=z.groupby(['submit_state','fill_state']).size().to_dict()
     out['first_fill_counts']={f'{a}/{b}':n for (a,b),n in more.items()}
