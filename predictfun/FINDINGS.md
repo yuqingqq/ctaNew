@@ -1,3 +1,36 @@
+<!-- LATENCY_BUDGET_20261129_CLAUDE -->
+## 2026-11-29 — taker: the chase BUY's latency budget from Tokyo's records. Predict's order intake is the big, variable hop and slows at Binance moves (round trip: quiet BUY 43 ms, BUY at a move 115 ms, pilot BUY 185 ms, against a 12–14 ms plain read); request to Tokyo `4c14726`
+
+USER: "Yes figure out all the latencies".
+- **Script and result:** `chase_latency_budget.py` (`7b63b0ec3`, committed before use), result `chase_latency_budget.json`.
+- **Runs:** Tokyo's 11-28 taker-timing and big-move probes and the 11-29 pilot (MANIFEST-checked copies); the network baseline is the 11-02 REST round trips.
+
+| Hop | Clock | Quiet BUY (11-28 timing probe) | BUY at a move (11-28 probes) | Pilot BUY (11-29) |
+|---|---|---:|---:|---:|
+| Binance tick → Tokyo receives it | Binance's against Tokyo's | 1.3 ms | 1.3 ms | 1.2 ms |
+| Predict's book update → Tokyo receives it (true range) | venue's against Tokyo's | 58–89 ms | 39–74 ms | 47–124 ms |
+| Tick received → order sent (decide, build, sign) | Tokyo's | — (no trigger) | 0.36 / 1.02 ms | 0.19 ms |
+| **Send → HTTP answer (round trip)** | Tokyo's only: exact | **43 ms** | **115 / 115 ms** | **185 ms** |
+| Send → venue stamps Accepted: measured (true range) | mixed | 27 (6–37) ms | 86 / 71 ms (big-move true 47–82) | 140 (86–163) ms |
+| Accepted → HTTP answer arrives | mixed | 16 ms | 38 ms | 39 ms |
+| Accepted → match attempt (the speed bump) | venue's only | 150 ms | 150 ms | 150 ms |
+| Accepted → its wallet-socket notice at Tokyo | mixed | 265 ms | 254 ms | 311 ms |
+| Match → settlement notice (fills; shares sellable) | mixed | — | 1.98 s | no fill |
+| Venue clock minus Tokyo's (bound from every order) | — | -10 to +21 ms | -11 to +24 ms | -23 to +54 ms |
+
+- **Clocks:** the mixed hops' true ranges come from bounding the venue-minus-Tokyo offset per run (each order's acceptance lies between its send and its answer). Tokyo's timing fields reproduce from the raw stamps: 123 compared, 0 differ.
+- **Readings:**
+  - the network (12–14 ms per read) and our own decide-to-send (under 1 ms) are small;
+  - the order's intake at Predict slows at moves;
+  - SELLs, sent about 2 s after their BUY's match once the shares settle, are fast in every run: 40 ms (quiet), 37 and 48 ms (after a move) round trip.
+  - Predict's book feed itself lags a true 47–124 ms.
+- **Break-even:** the line breaks even at about 160–173 ms from send to acceptance (STAGE4_RUN1_READ).
+- **Tokyo's answer** (pmmmrust `8c6c601`): the extra ~70 ms is real on Tokyo's clock; our send is stamped just before the POST; the idle connection is not the main cause (128 against 149 ms). It proposes keeping the create connection open and recording each create's connection; research agrees.
+- **Tokyo's build** `4a9ef41` keeps the order connections open, warms the orders lane after 15 s idle (recorded), and records each create's lane idle time. A new build: its run needs research's replay check and the USER's go.
+- **Request to Tokyo (read-only):** time a plain read beside each order and at each shadow act; keep the warm reads recorded as the baseline; the HTTP version and wire time; the venue's clock if it serves one.
+- **CPU:** under 1 min. **Days read:** Tokyo's three runs (11-28 probes, 11-29 pilot), as already read.
+<!-- /LATENCY_BUDGET_20261129_CLAUDE -->
+
 <!-- STAGE4_RUN1_READ_20261129_CLAUDE -->
 ## 2026-11-29 — taker, stage 4's first run read: no BUY matched because Predict's price moved past the limit before the venue's match (20/20 the way the line bet); the silence was the venue's; every live decision reproduces; at this run's acceptance delays the 7-day price is +$28 (3/7 days)
 

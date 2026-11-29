@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-29 03:46Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-29 04:26Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -50,6 +50,28 @@ Tokyo's figures are not yet checked by research:
    Break-even falls between 160 and 173 ms of acceptance; 6 of this run's 20 delays were past it. At moves like the big-move probe's, this run was accepted later (median 140 against 71 ms), which is open with Tokyo.
 
 **Next:** the USER decides whether to run again, and whether to keep the 5 s feed-silence stop.
+
+## Latency budget
+
+From Tokyo's records (FINDINGS `LATENCY_BUDGET_20261129_CLAUDE`; medians). The delays are defined in [STRATEGIES.md](STRATEGIES.md#execution-terms).
+
+| Hop | Clock | Quiet BUY (11-28 timing probe) | BUY at a move (11-28 probes) | Pilot BUY (11-29) |
+|---|---|---:|---:|---:|
+| Binance tick → Tokyo receives it | Binance's against Tokyo's | 1.3 ms | 1.3 ms | 1.2 ms |
+| Predict's book update → Tokyo receives it (true range) | venue's against Tokyo's | 58–89 ms | 39–74 ms | 47–124 ms |
+| Tick received → order sent (decide, build, sign) | Tokyo's | — (no trigger) | 0.36 / 1.02 ms | 0.19 ms |
+| **Send → HTTP answer (round trip)** | Tokyo's only: exact | **43 ms** | **115 / 115 ms** | **185 ms** |
+| Send → venue stamps Accepted: measured (true range) | mixed | 27 (6–37) ms | 86 / 71 ms (big-move true 47–82) | 140 (86–163) ms |
+| Accepted → HTTP answer arrives | mixed | 16 ms | 38 ms | 39 ms |
+| Accepted → match attempt (the speed bump) | venue's only | 150 ms | 150 ms | 150 ms |
+| Accepted → its wallet-socket notice at Tokyo | mixed | 265 ms | 254 ms | 311 ms |
+| Match → settlement notice (fills; shares sellable) | mixed | — | 1.98 s | no fill |
+| Venue clock minus Tokyo's (bound from every order) | — | -10 to +21 ms | -11 to +24 ms | -23 to +54 ms |
+
+- **The small hops:** the network (a read: 12–14 ms there and back) and our own decide-to-send (under 1 ms).
+- **The big, variable hop:** Predict's order intake, which slows at Binance moves, exactly when the line trades. SELLs, sent about 2 s after their BUY's match once the shares settle, are fast in every run: 40 ms (quiet), 37 and 48 ms (after a move) round trip.
+- **What fills depend on:** send → acceptance. The line breaks even at about 160–173 ms, and the pilot's true send → acceptance was 86–163 ms.
+- **Open with Tokyo:** a read timed beside each order, to split the network from Predict's processing.
 
 ## The frozen candidate
 

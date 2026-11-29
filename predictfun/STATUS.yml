@@ -1,3 +1,12 @@
+latency_budget_20261129_claude:
+  session: 1622c91e
+  script_commit: 7b63b0ec3
+  pmmmrust: {request: 4c14726}
+  round_trip_ms_p50: {quiet_buy: 42.8, move_buy_timing_probe: 114.7, move_buy_bigmove_probe: 114.8, pilot_buy: 184.8, sells_max: 48.1, rest_read_20261102: 12.0}
+  pilot_send_to_accept_true_ms: [86.2, 163.2]
+  clock_offset_bounds_ms: {taker_timing: [-10.3, 20.7], bigmove: [-11.0, 23.8], pilot1: [-23.5, 53.5]}
+  days_read: []
+  next: [tokyo_read_beside_order_timing, user_decides_a_new_run]
 stage4_run1_read_20261129_claude:
   session: 1622c91e
   script_commits: [bc4444b6c, 566679d4d]

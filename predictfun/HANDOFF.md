@@ -1,3 +1,12 @@
+<!-- LATENCY_BUDGET_20261129_CLAUDE -->
+## 2026-11-29 — taker: the latency budget (FINDINGS LATENCY_BUDGET), and a read-only request to Tokyo to time the network beside each order (pmmmrust `4c14726`)
+
+- **The slow hop:** send → acceptance is the hop that decides fills, and it is Predict's intake under load. The pilot's round trip was 185 ms, against 43 ms for a quiet BUY and 12–14 ms for a read.
+- **Next:**
+  - Tokyo's read-beside-order timing (no orders needed);
+  - then the USER's decision on a new run.
+<!-- /LATENCY_BUDGET_20261129_CLAUDE -->
+
 <!-- STAGE4_RUN1_READ_20261129_CLAUDE -->
 ## 2026-11-29 — taker: research's read of stage 4's first run (pmmmrust `d82d21c`); a new run is the USER's call
 

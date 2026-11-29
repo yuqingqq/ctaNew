@@ -178,7 +178,8 @@ threshold, margin and limit value is model info, kept in pmmmrust.
 
 | Term | Meaning |
 |---|---|
-| speed bump | the venue holds every taker order 150 ms (`speedBump.delayMs`, removal locked) before it can match |
-| acceptance delay | from the send to the venue's acceptance. The match follows the hold |
+| speed bump | the venue holds every taker order 150 ms (`speedBump.delayMs`, removal locked) from its acceptance; then it tries the match |
+| acceptance delay | from our send (Tokyo's clock) to the venue's own "Accepted" stamp (the venue's clock, reported later over the wallet socket). It holds the one-way trip in, Predict's processing before it accepts, and the two clocks' offset; per-run bounds on that offset give its true range. The match is attempted 150 ms after it |
+| round trip | from our send to the HTTP answer arriving, on Tokyo's clock only: exact. A plain read takes 12–14 ms; an order, 40–185 ms depending on load |
 | settlement | a match's shares can be sold only after settlement, about 1.9 s after the match on Tokyo's measurements |
 | decision delay | from the Binance tick to the port's decision (mean 2.8 ms in Tokyo's shadow) |
