@@ -21,9 +21,13 @@ Hops, as quantiles per run and per leg (side x the pair's kind):
             max(Accepted - answer) <= offset <= min(Accepted - send). Each mixed hop also gets its offset-free range.
 Tokyo's own timing fields are recomputed from the raw stamps and must agree (send_to_accept_ms, send_to_http_answer_ms, accept_to_end_ms).
 Out: chase_latency_budget.json here: quantiles and counts, no order hashes or wallet ids. Write-once.
+Stage reads <shadow dir> <tag> (v3, after Tokyo's 88988da): a shadow's timed reads (summary.json orders_lane_timed), the warm ones and the one at each
+act (joined to its act's row by the move key; sent how soon after the act's tick), against Tokyo's numbers (pmmmrust 32b103f), which must
+reproduce -> chase_latency_budget_reads_<tag>.json.
 Usage: PF_SLOT=claude predictfun/research/run_light.sh <tag> -- python3 predictfun/reviews/take_reprice_20261125/chase_latency_budget.py \
        <taker_timing run dir> <bigmove run dir> <pilot1 dir>
 """
+import collections
 import datetime as dt
 import gzip
 import json
@@ -196,6 +200,47 @@ def main(dirs):
                                        rt={g: v['by_leg'][g]['send_to_answer'].get('p50') for g in v['by_leg']}) for k, v in out['runs'].items()})), flush=True)
 
 
+TOKYO_READS = dict(warm=dict(n=55, p50=9.8, max=29.8), act=dict(n=13, p50=9.6, min=8.1, max=12.9))   # pmmmrust 32b103f, as written there
+
+
+def read_rows(t, acts):
+    """The timed reads of a shadow (summary.json orders_lane_timed) -> (warm, act reads with their act's tick receipt). Every read's ms must
+    equal its stamps; every act read must join one act row by its move key."""
+    for x in t:
+        C.require(abs((x['answered_ns'] - x['sent_ns']) / 1e6 - float(x['ms'])) < .01, f"a timed read's ms differs from its stamps: {x['tag']}")
+    warm = [x for x in t if x['tag'] == 'warm']
+    act = [x for x in t if str(x['tag']).startswith('act ')]
+    C.require(len(warm) + len(act) == len(t), 'a timed read that is neither warm nor an act')
+    C.require(acts.index.is_unique and sorted(x['tag'][4:] for x in act) == sorted(acts.index), "the act reads are not the shadow's acts")
+    return warm, [dict(x, tick_recv_ns=int(acts.loc[x['tag'][4:], 'recv_ns'])) for x in act]
+
+
+def stage_reads(d, tag):
+    """The shadow's timed reads (Tokyo's 88988da): the warm reads (idle 15 s) and the read at each act, against Tokyo's numbers."""
+    fp = H / f'chase_latency_budget_reads_{tag}.json'
+    C.require(not fp.exists(), f'{fp.name} exists (write-once)')
+    d = Path(d)
+    t = json.loads((d / 'summary.json').read_text())['orders_lane_timed']['timed']
+    T = pd.read_csv(d / 'decisions.csv.gz', usecols=['recv_ns', 'key', 'decision'])
+    warm, act = read_rows(t, T[T.decision.astype(str) == 'act'].set_index('key'))
+    wq, aq = quant([x['ms'] for x in warm]), quant([x['ms'] for x in act])
+    got = dict(warm=dict(n=wq['n'], p50=wq['p50'], max=wq['max']), act=dict(n=aq['n'], p50=aq['p50'], min=aq['min'], max=aq['max']))
+    ok = {f'{g}_{k}': (got[g][k] == v if k == 'n' else abs(got[g][k] - v) <= .05) for g, kv in TOKYO_READS.items() for k, v in kv.items()}
+    C.require(all(ok.values()), f"Tokyo's read numbers do not reproduce: {ok} {got}")
+    JB = json.loads(RESULT.read_text())
+    B = JB['runs']
+    cnt = lambda xs, k: dict(collections.Counter(str(x[k]) for x in xs))  # noqa: E731
+    out = dict(asof=dt.datetime.now(dt.timezone.utc).isoformat(), tag=tag, tokyo_reproduced=ok,
+               warm=dict(ms=wq, idle_ms=quant([x['idle_ms'] for x in warm]), status=cnt(warm, 'status'), version=cnt(warm, 'version'), jwt=cnt(warm, 'jwt')),
+               act=dict(ms=aq, sent_after_tick_ms=quant([(x['sent_ns'] - x['tick_recv_ns']) / 1e6 for x in act]), status=cnt(act, 'status'),
+                        version=cnt(act, 'version'), jwt=cnt(act, 'jwt'), above_warm_p90=int(sum(x['ms'] > wq['p90'] for x in act))),
+               compare=dict(read_20261102_ms_p50=JB['network_baseline_20261102'][0]['rest_rtt_ms_p50'],
+                            order_round_trip_ms_p50={f'{r}:{g}': B[r]['by_leg'][g]['send_to_answer']['p50'] for r in B for g in B[r]['by_leg'] if g.startswith('BUY')}))
+    TR.dump(fp, out)
+    print(json.dumps(TR.clean(dict(reproduced=all(ok.values()), warm=wq.get('p50'), act=aq.get('p50'), sent_after_tick=out['act']['sent_after_tick_ms'].get('p50'),
+                                   above_warm_p90=out['act']['above_warm_p90']))), flush=True)
+
+
 def selftest():
     L = dict(sent_ns=1_000_000_000, answered_ns=1_185_000_000, decided_ns=999_990_000, amount_filled='0', trigger_to_send_us=170,
              create=dict(Created=dict(locked_until_ms=1290.)), timing=dict(send_to_accept_ms=140., send_to_http_answer_ms=185., accept_to_end_ms=151.),
@@ -213,6 +258,17 @@ def selftest():
     q_ = leg_times('BUY', 'Line', dict(L, sent_ns=1_135_000_000, answered_ns=1_190_000_000))   # Accepted 5 ms after its send: offset <= +5
     C.require(clock_bound([p_, q_]) == dict(legs=2, lo_ms=10., hi_ms=5., consistent=False), f'an inconsistent pair must be flagged {clock_bound([p_, q_])}')
     C.require(quant([1., None, float('nan'), 3.])['n'] == 2, 'quant drops None / NaN')
+    rd = lambda tag, s0, a0, ms: dict(tag=tag, sent_ns=s0, answered_ns=a0, ms=ms)  # noqa: E731
+    acts = pd.DataFrame(dict(recv_ns=[5_000_000], key=['7:up'])).set_index('key')
+    w_, a_ = read_rows([rd('warm', 0, 9_000_000, 9.), rd('act 7:up', 5_200_000, 15_000_000, 9.8)], acts)
+    C.require(len(w_) == 1 and a_[0]['tick_recv_ns'] == 5_000_000, 'read_rows')
+    for bad_, why in (([rd('warm', 0, 9_000_000, 7.)], 'differs from its stamps'), ([rd('act 8:up', 0, 9_000_000, 9.)], "not the shadow's acts"),
+                      ([rd('other', 0, 9_000_000, 9.)], 'neither warm nor an act')):
+        try:
+            read_rows(bad_, acts)
+            raise AssertionError(f'read_rows accepted a bad input ({why})')
+        except ValueError as e_:
+            assert why in str(e_), e_
     with tempfile.NamedTemporaryFile(suffix='.json') as tf:
         global RESULT
         keep, RESULT = RESULT, Path(tf.name)
@@ -229,5 +285,7 @@ def selftest():
 if __name__ == '__main__':
     if sys.argv[1] == 'selftest':
         selftest()
+    elif sys.argv[1] == 'reads':
+        stage_reads(*sys.argv[2:])
     else:
         main(sys.argv[1:])
