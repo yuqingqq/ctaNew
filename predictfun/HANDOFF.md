@@ -1,3 +1,28 @@
+<!-- DOCS_INDEX_20261129_CLAUDE -->
+## 2026-11-29 — docs: an index of every study and dated report (`reviews/INDEX.md`, `handoffs/INDEX.md`), notes on docs that read as current; taker: stage 4's first run ended after 1.4 h with no fill (pmmmrust `d489282`; not yet read by research)
+
+USER: "We make the docs clear first".
+- **Indexes:** `docs_index.py` (`fdc9311ed`, committed before each run) writes `reviews/INDEX.md` and `handoffs/INDEX.md`.
+  - Coverage: 10 taker and 389 maker studies, and 225 dated reports.
+  - Each row gives the date, the line, and the title and opening line quoted from the study's own doc.
+  - It never quotes untracked files and masks data-day paths.
+  - Any study dated 11-25 or later must be classified, or the script refuses. `--check` refuses stale indexes.
+  - Re-run it after adding a study.
+- **Notes on docs that read as current:**
+  - the 11-25 maker decision note: **superseded**. Its preferred size and its reserved November block no longer hold;
+  - the 11-09 to-do list, the 11-20 round plan and the root `docs/PREDICT_FUN_RESEARCH.md`: historical;
+  - pmmmrust `1b0fdd2`: research's status notes at the top of `PREDICT_FUN_PLAN.md`, `PREDICT_TOKYO_RUNBOOK.md` and `PREDICT_PASSIVE_URGENCY_100.md`. Procedures are unchanged.
+- **Taker, stage 4's first run** (Tokyo's receipt `d489282`, data `0c0b144` on `origin/data/tokyo-chase-stage1-20261128`, `pilot1/`; Tokyo's figures, not yet checked by research):
+  - **Stop:** at about 02:39:06Z, by the feed-silence stop (Predict silent 5,895 ms). The stop ran as specified.
+  - **Line:** 81,791 decision points and 20 actions.
+  - **Orders:** 20 MARKET BUYs. All were accepted, then ended `NotAccepted(NoMarketMatch)` at the venue's 150 ms delay.
+  - **Result:** no fill, no position; the balance is unchanged.
+  - **Tokyo asks:** why none matched; whether the silence was the venue or our socket; whether to run again.
+- **Next:**
+  - research reads the first run once the docs are done (`TAKER.md`, State now);
+  - a new run needs the USER's go.
+<!-- /DOCS_INDEX_20261129_CLAUDE -->
+
 <!-- DOCS_STAGE4_20261129_CLAUDE -->
 ## 2026-11-29 — both lines: one state page per strategy (`TAKER.md`, `MAKER.md`), `README.md` rewritten as the front door; taker: stage 4 of the chase pilot started on Tokyo (pmmmrust `84b6e44`)
 

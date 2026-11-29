@@ -1,3 +1,11 @@
+docs_index_20261129_claude:
+  session: 1622c91e
+  script_commit: fdc9311ed
+  indexes: {reviews: predictfun/reviews/INDEX.md, handoffs: predictfun/handoffs/INDEX.md, taker_studies: 10, maker_studies: 389, dated_reports: 225}
+  notes: {superseded: [predictfun/handoffs/20261125_mm_profitability_decision.md], historical: [predictfun/handoffs/20261109_TODO.md, predictfun/reviews/automatic/20261120_r2d_bundled_round/plan.md, docs/PREDICT_FUN_RESEARCH.md], pmmmrust: 1b0fdd2}
+  taker_stage4_run1_reported: {pmmmrust: d489282, data: 0c0b144, start_utc: '2026-11-29T01:14:28Z', stop_utc_approx: '2026-11-29T02:39:06Z', stop: feed_silence_predict_5895ms, decision_points: 81791, actions: 20, buys: 20, matched: 0, position: none, checked_by_research: false}
+  days_read: []
+  next: [research_reads_stage4_run1, user_go_for_a_new_run]
 docs_stage4_20261129_claude:
   session: 1622c91e
   docs: {front_door: predictfun/README.md, taker: predictfun/TAKER.md, maker: predictfun/MAKER.md, names: predictfun/STRATEGIES.md}

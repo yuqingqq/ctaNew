@@ -1,3 +1,16 @@
+<!-- STAGE4_RUN1_REPORTED_20261129_CLAUDE -->
+## 2026-11-29 — taker, as reported by Tokyo (research's check pending): stage 4's first run ended after 1.4 h on the feed-silence stop; 20 BUYs, none matched (pmmmrust `d489282`)
+
+- **Source:** Tokyo's receipt `d489282`. The data are `0c0b144` on `origin/data/tokyo-chase-stage1-20261128`, `pilot1/`.
+- **The run:** 2026-11-29 01:14:28Z to about 02:39:06Z, on the live wallet, build `f608e51`.
+  - **Stop:** the feed-silence stop fired with Predict silent for 5,895 ms; Binance and the wallet socket stayed up.
+  - **Line:** 81,791 decision points and 20 actions.
+  - **Orders:** 20 MARKET BUYs at the line's limit. Each ended `NotAccepted(NoMarketMatch)` at the venue's 150 ms delay.
+  - **Result:** no fill, no position, net 0.
+- **Not a result yet.** Research has not read the record. The read will check the decisions against research's pipeline, the books at each match and why none filled, and the Predict silence.
+- **Next:** a new run needs the USER's go.
+<!-- /STAGE4_RUN1_REPORTED_20261129_CLAUDE -->
+
 <!-- DOCS_20261129_CLAUDE -->
 ## 2026-11-29 — no new result: each strategy line has a state page (`TAKER.md`, `MAKER.md`), and `README.md` is the front door
 

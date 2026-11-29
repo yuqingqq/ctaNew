@@ -14,7 +14,7 @@ For example, the December 1–5 block is the maker study's; the taker pilot runs
 |---|---|---|
 | What it does | posts a passive ladder of quotes on both sides, earns the spread, and pulls quotes when the book turns against them | buys the side a Binance futures move favours while the move is under way, before Predict reprices; sells it back at the first 1 s of Binance calm |
 | State page | [MAKER.md](MAKER.md) | [TAKER.md](TAKER.md) |
-| State, 2026-11-29 | not trading: `pfmm live` is stopped while the taker pilot uses the wallet (last traded 11-08/09). Research's candidate is the near-open passive-urgency rule, shadow only; its 11-19..23 holdout did not pass. The December 1–5 forward block is unread | **stage 4 live pilot running** since 11-29 01:14:28Z (caps: 200 BUYs or 12 h) |
+| State, 2026-11-29 | not trading: `pfmm live` is not running, stopped for the taker pilot (it last traded 11-08/09). Research's candidate is the near-open passive-urgency rule, shadow only; its 11-19..23 holdout did not pass. The December 1–5 forward block is unread | **stage 4's first run stopped** on 11-29 at about 02:39Z after 1.4 h, on the feed-silence stop: 20 BUYs, none matched, no position. Research reads the run next; a new run needs the USER's go |
 | Live engine (pmmmrust) | `pfmm live`: installed build `pm_ladder_v3_basis_v1` (tag `pfmm-ladder-v3-basis-tokyo-1`). The urgency profiles are shadow-only, on `feature/pfmm-passive-urgency-100` | `pfmm probe --chase-model`, build `f608e51` |
 | Research code | `research/` (the shared pipeline), `reviews/<study>/` | `reviews/take_reprice_20261125/` |
 | Names and metrics | [STRATEGIES.md § Maker](STRATEGIES.md#maker-strategies-the-2026-11-16-scorecard) | [STRATEGIES.md § Taker](STRATEGIES.md#taker-strategies-the-chase-line) |
@@ -29,8 +29,9 @@ For example, the December 1–5 block is the maker study's; the taker pilot runs
 | `HANDOFF.md` | the dated hand-off log, newest first, both lines | done / next / watch-out per step |
 | `STATUS.yml` | one machine-readable block per step, with `days_read` | the record of every day read |
 | `STRATEGIES.md` | strategy names and the metrics to quote, per family | |
-| `reviews/<study>/` | one study each: script, protocol, results, `report.md` | the maker line's studies from 11-25 on are registered mainly here, in their `report.md` |
-| `handoffs/` | dated reports, 11-09 on | |
+| `reviews/<study>/` | one study each: script, protocol, results, `report.md` | every study by line and date: [reviews/INDEX.md](reviews/INDEX.md). The maker line's studies from 11-25 on are registered mainly here, in their `report.md` |
+| `handoffs/` | dated reports, 11-09 on (the maker line's) | [handoffs/INDEX.md](handoffs/INDEX.md). A note at the top marks a superseded or historical report |
+| `docs_index.py` | writes the two indexes from each doc's own title and opening line | re-run after adding a study: `python3 -m predictfun.docs_index` (`--check` refuses stale indexes) |
 | `research/` | the shared pipeline (`pf_step*`, engines) and `run_light.sh` | |
 | `freeze/` | freeze builders. Receipts are ignored here and kept in pmmmrust | |
 | `automation/` | the former scheduled commit review | removed 2026-11-18 at the USER's request |

@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-29 01:59Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-29 03:18Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -20,16 +20,30 @@ Thresholds, margins, the model and its hash are model info and live only in pmmm
 
 ## State now
 
-**Stage 4, the signed pilot, is running on Tokyo.** It started 2026-11-29 01:14:28Z (pmmmrust `84b6e44`, appended to
-`docs/receipts/20261128_tokyo_chase_live_pilot_request/tokyo/README.md`).
+**Stage 4's first run stopped after 1.4 hours with no fill.**
+- **Receipts:** Tokyo's start receipt is pmmmrust `84b6e44`, and its run receipt is `d489282`. Both are appended to
+  `docs/receipts/20261128_tokyo_chase_live_pilot_request/tokyo/README.md`.
+- **Data:** `0c0b144` on `origin/data/tokyo-chase-stage1-20261128`, folder `pilot1/`.
+
+Tokyo's figures are not yet checked by research:
 
 | | |
 |---|---|
-| Build | `f608e51`, the build of research's go; the frozen `move_model.json` |
-| Wallet | the live wallet, with `pfmm live` (the maker) not running |
+| Run | 2026-11-29 01:14:28Z → about 02:39:06Z, ended by the feed-silence stop: Predict was silent 5.9 s while Binance and the wallet socket stayed up. The stop ran as specified: no open orders, no positions |
+| Build | `f608e51`, the build of research's go, with the frozen `move_model.json` |
+| Wallet | the live wallet, with `pfmm live` (the maker) not running. The balance is unchanged |
 | Caps (the USER's, at research's proposal) | 200 BUYs or 12 hours; 2–3 USDT a BUY; one BUY in flight; at most 2 positions; stop at a 20 USDT net loss (shares held to settlement count at 0) |
 | Stops | an unexpected venue answer, an order left resting, 5 s of feed silence, a clock bound over 1 ms |
-| Next | research's stage-4 check when Tokyo's record lands (below) |
+| Line | 81,791 decision points and 20 actions (14.2 an hour). From tick receipt to decision: median 0.20 ms |
+| Orders | 20 MARKET BUYs at the line's limit, 11 Down and 9 Up. The venue accepted each one a median 140 ms after sending (range 54–1,064 ms); then every one ended `NotAccepted(NoMarketMatch)` at the venue's 150 ms delay |
+| Result | no fill, no position, net 0 |
+
+**Next:** research reads this run before anything else. Tokyo asks three questions:
+1. why none of the 20 BUYs matched;
+2. whether the Predict silence came from the venue or from our socket;
+3. whether to run again.
+
+A new run needs the USER's go.
 
 ## The frozen candidate
 
@@ -65,7 +79,8 @@ Thresholds, margins, the model and its hash are model info and live only in pmmm
 | 11-28 | Port fixes replayed (pmmmrust `ba5aae4`; research `e1b80f2`) | at D, the port equals research's rows exactly. The line that trades (the frame line) keeps 27 of 28 moves (stress R1 +$164) | `REPLAY_FIXES_20261128_CLAUDE` (`9205f4cb3`) |
 | 11-28 | The USER's stage-4 terms (pmmmrust `3d13206`) | any date; the live wallet; the USER sets the caps | `PILOT_TERMS_20261128_CLAUDE` (`d96d11044`) |
 | 11-28 | Stage 3, a 2-hour live shadow (pmmmrust `3d9756a`) | research's GO (pmmmrust `14b25bf`): G1–G5 hold, R1 +$189 / R5 +$127 on the live delays (7/7) | `STAGE3_GATE_20261128_CLAUDE` (`050be3208`) |
-| 11-29 | Stage 4 started (pmmmrust `84b6e44`) | running | the 2026-11-29 block in HANDOFF |
+| 11-29 | Stage 4 started (pmmmrust `84b6e44`) | the USER's go and caps | the 2026-11-29 blocks in HANDOFF |
+| 11-29 | Stage 4's first run (pmmmrust `d489282`) | stopped after 1.4 h by the feed-silence stop. 20 BUYs, all `NotAccepted(NoMarketMatch)` at the 150 ms delay; no fill. Not yet checked by research | the 2026-11-29 blocks in HANDOFF |
 
 **Readings.** Each prices the frozen line on the forward days with measured Predict acceptance delays.
 - **R1** uses the 20 big-move delays, the same for every action.
@@ -87,8 +102,9 @@ They differ when the frame line decides on a provisional frame, an intermediate 
 | 2, 2b | research's export; research's pipeline on Tokyo's hour against the port | done (pmmmrust `9cc9321`, `ffc2101`) |
 | Port fixes | research's Predict path; decide at the frame | done (pmmmrust `3efb306`; checked `e1b80f2`) |
 | 3 | 2-hour live shadow, no orders | done 11-28 16:00–18:00Z; GO `14b25bf` |
-| 4 | signed pilot, small size | **running** since 11-29 01:14:28Z |
-| 4 check | research's check of the pilot's record | waiting for the record |
+| 4 | signed pilot, small size | **first run stopped** 11-29 at about 02:39Z (feed-silence stop): 20 BUYs, none matched |
+| 4 check | research's check of the pilot's record | **next:** the first run's record is in (`0c0b144`) |
+| 4, again | a new run | needs research's reading of the first run and the USER's go |
 
 **The stage-4 check:**
 - the decisions against research's pipeline (`chase_tokyo_shadow.py`: convert, run, check);
@@ -130,7 +146,8 @@ Don't re-explore these without a new reason.
 
 ## Where things are
 
-- **Code and results:** `reviews/take_reprice_20261125/`. The chase line's scripts:
+- **Code and results:** `reviews/take_reprice_20261125/`. This line's ten study folders are listed in
+  [reviews/INDEX.md](reviews/INDEX.md) (Taker). The chase line's scripts:
   - `chase_*.py` for the line itself;
   - `tokyo_*_check.py` for the checks on Tokyo's answers;
   - `chase_tokyo_shadow.py`, the pilot gate (commands in HANDOFF `SHADOW_GATE_20261128_CLAUDE`).
@@ -154,5 +171,5 @@ Don't re-explore these without a new reason.
 
 - **Before the pilot:** three Tokyo hours of port evidence (stage 1 and the 2-hour shadow) and one 7-day forward block.
 - **Unpriced moves:** the frame line's extra moves are not in the price. Pooled churn is 8 of 64; the stress puts R1 at +$166.
-- **Replays, not live:** every dollar figure above is a replay on the forward days with measured delays. Stage 4 is the first
-  live measurement.
+- **Replays, not live:** every dollar figure above is a replay on the forward days with measured delays. Stage 4's first run is
+  the first live measurement: 20 BUYs and no fill. Research has not read it yet.

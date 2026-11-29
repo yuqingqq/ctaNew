@@ -1,6 +1,6 @@
 # Maker strategy: the passive ladder
 
-Current state of P-2026-005's maker strategy, as of 2026-11-29 02:14Z. The dated history is in the registers and, since
+Current state of P-2026-005's maker strategy, as of 2026-11-29 03:18Z. The dated history is in the registers and, since
 11-25, mainly in each study's own `reviews/<study>/report.md`; this page points into them. The taker strategy is on
 [TAKER.md](TAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -30,7 +30,8 @@ Rule values (sizes, caps, guard thresholds, fitted lookups) are model info and l
 
 ## State now
 
-- **Not trading.** `pfmm live` is stopped while the taker pilot uses the live wallet (TAKER.md).
+- **Not trading.** `pfmm live` is not running: it was stopped for the taker pilot, whose first run ended 11-29 at about
+  02:39Z (TAKER.md). Restarting it is the USER's call.
 - **Installed live build:**
   - strategy `pm_ladder_v3_basis_v1`;
   - tag `pfmm-ladder-v3-basis-tokyo-1` (pmmmrust `3c724fe`);
@@ -147,8 +148,8 @@ Don't re-explore these without a new reason:
 
 ## Where things are
 
-- **Studies:** `reviews/<study>/`. Since 11-25 this line records its studies mainly in each study's `report.md` and
-  `protocol.md`, not in the registers. The families:
+- **Studies:** `reviews/<study>/`, all listed by date in [reviews/INDEX.md](reviews/INDEX.md). Since 11-25 this line records
+  its studies mainly in each study's `report.md` and `protocol.md`, not in the registers. The families:
   - `urgency_*`, `inventory_*`, `maker3_*`;
   - `event_pressure_*`, `near_holdout_nov19_23_20261127`;
   - `book_alert_replay_20261128`, `local_book_confirm_20261128`, `pressure_market_sharpe_20261128`,
@@ -156,7 +157,7 @@ Don't re-explore these without a new reason:
   - `tokyo_*_20261126`.
 - **Registers:** in FINDINGS, mostly this line's blocks lie below the taker's, from `INVENTORY_EXIT_ATTRIBUTION_20261125_CODEX`
   down; the standing sections §§ 1–4 are at the end. HANDOFF is the same, below the taker blocks.
-- **Dated reports:** `handoffs/` (11-09 on). `handoffs/20261125_mm_profitability_decision.md` stops on 11-26 and is superseded:
+- **Dated reports:** `handoffs/` (11-09 on), listed in [handoffs/INDEX.md](handoffs/INDEX.md). `handoffs/20261125_mm_profitability_decision.md` stops on 11-26 and is superseded:
   its preferred size and its "November block reserved" no longer hold.
 - **pmmmrust:**
   - **Code:** branch `feature/pfmm-passive-urgency-100` (with `feature/pfmm-urgency-near50`). Profiles:
