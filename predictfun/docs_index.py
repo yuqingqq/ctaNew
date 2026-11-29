@@ -42,6 +42,7 @@ MAKER_FROM_1125 = frozenset({
     'urgency_drift_time_20261127', 'urgency_early_strong_20261127', 'urgency_far_extension_20261127', 'urgency_far_taper_20261127',
     'urgency_near_selected_20261127', 'urgency_soft128_20261127',
     'book_alert_replay_20261128', 'cancel_loss_clock_20261128', 'local_book_confirm_20261128', 'pressure_market_sharpe_20261128'})
+NOTES = {'take_reprice_20261125': "also the chase line's home from 11-27 on: its scripts, results and the pilot gate ([TAKER.md](../TAKER.md))"}
 DOC_ORDER = ('report.md', 'README.md', 'CONCLUSION.md', 'summary.md', 'protocol.md', 'plan.md')
 MASK = re.compile(r'\S*(?:day=|/coverage/)\S*|\S*/\S*mask\S*')
 NOT_PROSE = ('#', '|', '<!--', '```', '---', '![', '[!')
@@ -76,8 +77,12 @@ def last_commit(folder):
     return FOLDER_LAST.get(folder, '')
 
 
+LINK = re.compile(r'!?\[([^\]]*)\]\([^)]*\)')
+
+
 def cell(s):
-    return MASK.sub('[data path]', ' '.join(s.split())).replace('|', '\\|')
+    """A table cell from a doc's text: links to their text (they are relative to the doc, not this index), data paths masked."""
+    return MASK.sub('[data path]', LINK.sub(r'\1', ' '.join(s.split()))).replace('|', '\\|')
 
 
 def head(md):
@@ -182,6 +187,8 @@ def reviews_index(trk, stamp):
             title, opening, banner = head(doc)
             link = Path('..').joinpath(doc.relative_to(PF)).as_posix() if doc.parent == HOF else doc.relative_to(REV).as_posix()
         note = ' (superseded)' if 'supersed' in banner.lower() else (' (historical)' if 'historical' in banner.lower() else '')
+        if rel in NOTES:
+            note += f'. Note: {NOTES[rel]}'
         rows[line_of(rel, d)].append((d, rel, f'| {iso} | `{rel}` | [{cell(title)}]({link}){note} | {cell(opening)} | `{last_commit(f)}` |'))
     for k in TAKER | MAKER_FROM_1125:
         if not (REV / k).is_dir():
