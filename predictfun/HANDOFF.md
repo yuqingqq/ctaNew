@@ -1,3 +1,9 @@
+<!-- TIMED_READS_20261129_CLAUDE -->
+## 2026-11-29 — taker: research's check of Tokyo's timed reads (pmmmrust `18f4073`). The new build 88988da passes the gate; the order's time at moves is Predict's order intake
+
+See FINDINGS TIMED_READS (same date). Next: the USER decides whether to run with orders on `88988da`. Such a run would show reads beside real creates and the intake's time at moves across hours; at the pilot's speed the line expects about zero.
+<!-- /TIMED_READS_20261129_CLAUDE -->
+
 <!-- LATENCY_BUDGET_20261129_CLAUDE -->
 ## 2026-11-29 — taker: the latency budget (FINDINGS LATENCY_BUDGET), and a read-only request to Tokyo to time the network beside each order (pmmmrust `4c14726`)
 

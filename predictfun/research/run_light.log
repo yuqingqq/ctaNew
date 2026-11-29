@@ -10815,3 +10815,7 @@
 2026-11-29T03:44:28Z tag=cpr_reprice rc=0 peak_rss_mib=512 wall_s=12.93 cpu_user_s=11.99 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
 2026-11-29T04:22:03Z tag=clb_budget rc=1 peak_rss_mib=208 wall_s=0.99 cpu_user_s=0.81 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
 2026-11-29T04:22:22Z tag=clb_budget_v2 rc=0 peak_rss_mib=278 wall_s=17.84 cpu_user_s=17.56 memavail_start_gib=23 disk_free_gib=337->337 slot=claude
+2026-11-29T05:22:50Z tag=cts_timed_convert rc=0 peak_rss_mib=275 wall_s=5.76 cpu_user_s=5.50 memavail_start_gib=23 disk_free_gib=336->336 slot=claude
+2026-11-29T05:22:56Z tag=cts_timed_run rc=0 peak_rss_mib=272 wall_s=3.29 cpu_user_s=2.94 memavail_start_gib=23 disk_free_gib=336->336 slot=claude
+2026-11-29T05:23:00Z tag=cts_timed_check rc=0 peak_rss_mib=287 wall_s=3.26 cpu_user_s=2.97 memavail_start_gib=23 disk_free_gib=336->336 slot=claude
+2026-11-29T05:24:21Z tag=clb_reads rc=0 peak_rss_mib=222 wall_s=1.07 cpu_user_s=0.89 memavail_start_gib=23 disk_free_gib=336->336 slot=claude

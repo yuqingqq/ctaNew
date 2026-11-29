@@ -1,3 +1,18 @@
+<!-- TIMED_READS_20261129_CLAUDE -->
+## 2026-11-29 — taker: Tokyo's timed-read shadow. At the line's moves a plain read takes 9.6 ms (warm 9.8), so the order's 115–185 ms at moves is Predict's order intake; the new build 88988da passes research's stage-3 gate
+
+USER: "Have done the shadow test and committed the result". Tokyo pmmmrust `32b103f`, data `35ec730` (`shadow-timed/`, MANIFEST checked).
+- **The build `88988da`:**
+  - only `chase_line.rs`'s act bookkeeping changed in decision code;
+  - the gate (`chase_tokyo_shadow.py`, tag `shadow_timed_20261129`): G1–G4 hold. At D the port equals 463 research rows; 13/13 actions; 10,534 live and replay rows exact; live = replay; moves 12 same tick, 1 a tick later, 0 lost or added.
+- **The reads** (`chase_latency_budget.py` `a666e7498`, stage `reads`; Tokyo's numbers reproduce):
+  - warm reads: 55, median 9.8 ms;
+  - reads at the 13 acts: median 9.6 ms (8.1–12.9), sent a median 0.13 ms after the act's tick; 2 above the warm p90.
+- **Reading:** the network and the API's read path stay near 10 ms at moves. An order's round trip is 43 ms quiet and 115–185 ms at moves. The difference is Predict's order intake under load. Reads beside real creates (a run with orders) would show the same instant.
+- **CPU:** 0.2 min.
+- **Days read:** Tokyo's timed shadow, 11-29 04:32–04:47Z.
+<!-- /TIMED_READS_20261129_CLAUDE -->
+
 <!-- LATENCY_BUDGET_20261129_CLAUDE -->
 ## 2026-11-29 — taker: the chase BUY's latency budget from Tokyo's records. Predict's order intake is the big, variable hop and slows at Binance moves (round trip: quiet BUY 43 ms, BUY at a move 115 ms, pilot BUY 185 ms, against a 12–14 ms plain read); request to Tokyo `4c14726`
 

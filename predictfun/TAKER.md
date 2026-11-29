@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-29 04:26Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-29 05:26Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -49,7 +49,7 @@ Tokyo's figures are not yet checked by research:
    The mean acceptance was 227 ms, against the big-move probe's 94 ms, where the line priced +$210.
    Break-even falls between 160 and 173 ms of acceptance; 6 of this run's 20 delays were past it. At moves like the big-move probe's, this run was accepted later (median 140 against 71 ms), which is open with Tokyo.
 
-**Next:** the USER decides whether to run again, and whether to keep the 5 s feed-silence stop.
+**Next:** the USER decides whether to run again (Tokyo's kept-open build `88988da` passes research's gate), and whether to keep the 5 s feed-silence stop.
 
 ## Latency budget
 
@@ -71,7 +71,8 @@ From Tokyo's records (FINDINGS `LATENCY_BUDGET_20261129_CLAUDE`; medians). The d
 - **The small hops:** the network (a read: 12–14 ms there and back) and our own decide-to-send (under 1 ms).
 - **The big, variable hop:** Predict's order intake, which slows at Binance moves, exactly when the line trades. SELLs, sent about 2 s after their BUY's match once the shares settle, are fast in every run: 40 ms (quiet), 37 and 48 ms (after a move) round trip.
 - **What fills depend on:** send → acceptance. The line breaks even at about 160–173 ms, and the pilot's true send → acceptance was 86–163 ms.
-- **Open with Tokyo:** a read timed beside each order, to split the network from Predict's processing.
+- **Tokyo's timed shadow** (11-29; FINDINGS `TIMED_READS_20261129_CLAUDE`): at the line's moves a plain read took 9.6 ms (warm 9.8). So the order's 115–185 ms at moves is Predict's order intake. The kept-open build `88988da` passes research's gate.
+- **Next:** the USER decides whether to run with orders on `88988da` (reads beside real creates, and the intake's time at moves across hours).
 
 ## The frozen candidate
 

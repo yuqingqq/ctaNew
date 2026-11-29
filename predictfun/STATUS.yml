@@ -1,3 +1,12 @@
+timed_reads_20261129_claude:
+  session: 1622c91e
+  script_commits: [a666e7498, 04983a7c3]
+  pmmmrust: {tokyo: 32b103f, data: 35ec730, build: 88988da, research_answer: 18f4073}
+  build_gate: {G1: true, G2: true, G3: true, G4: true, research_rows: 463, actions: 13, live_rows: 10534}
+  reads_ms_p50: {warm: 9.75, at_acts: 9.58}
+  order_round_trip_ms_p50: {quiet: 42.8, move_probe: 114.8, pilot: 184.8}
+  days_read: [tokyo_shadow_timed_20261129_0432_0447]
+  next: [user_decides_a_run_with_orders_on_88988da]
 latency_budget_20261129_claude:
   session: 1622c91e
   script_commit: 7b63b0ec3
