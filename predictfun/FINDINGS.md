@@ -35,6 +35,9 @@ USER: "read Tokyo's pmmmrust commits after 18f4073 (stage 4 runs 2 and 3) and up
     poll, each BUY's stage times recorded.
   - **`99309f8`:** MARKET signing in 36 µs (libsecp256k1, a cached domain separator, the body written directly).
   - **Tokyo's checks:** the same bytes on 3,000 random orders and the SDK vectors; `f608e51`'s rows on all 243,422 of `shadow2h/`.
+  - **Research's read of the code diff** `88988da..99309f8`: `crates/pf-engine` (the model, inputs and decision rule) is unchanged.
+    `chase_line.rs` keeps each row's raw columns and renders them on a writer thread; the rest is the order path (`probe/`, `pf-exec`,
+    `pf-venue`).
 - **Not a result yet.** Research's read of run 2 is pending:
   - the decisions against research's frozen model, which is the live check of `ae9ba8c`;
   - the books at the match for the 44 unmatched BUYs;

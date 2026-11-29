@@ -83,6 +83,7 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
 1. **Research's read of run 2:** the stage-4 check below.
    - `chase_pilot_read.py` holds run 1's receipt numbers and requires no fill. It also reads gzip strictly, so run 2 needs a v2.
 2. **Research's check of build `99309f8`.** Tokyo's replay of `shadow2h/` gives `f608e51`'s rows on all 243,422. Research's check needs a recording from the new build, such as run 3's `decisions.csv.gz`.
+   - Research's read of the code diff from `88988da`: the decision code (`crates/pf-engine`) is unchanged. `chase_line.rs` changes only how rows are written; the rest is the order path (`probe/`, `pf-exec`, `pf-venue`).
 3. **Run 3 should end on its caps or stops.** A signal would lose its summary and timed reads, as in run 2.
 
 ## Latency budget
