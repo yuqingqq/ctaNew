@@ -70,7 +70,7 @@ def market(m,ref):
             post=state_at(sub,'right')
             ft=first.get(h)
             out.update(gid=h,dt=sub-t,effect_to_submit=sub-orders[g,5],same_price=orders[g,3]==orders[h,3],
-                       old_filled_by_pull=g in first and first[g]<=t,
+                       old_filled_by_pull=g in first and first[g]<=t,old_ever_filled=g in first,
                        first_clear_ms=(c[j+1]-t if j+1<len(c) and c[j+1]<=end else np.nan),
                        submit_state=post,act_state=state_at(act,'left'),refused=bool(orders[h,8]),hit=ft is not None,
                        fill_state=state_at(ft,'left') if ft is not None else 'no_fill',submit_to_fill=ft-sub if ft is not None else None)
@@ -117,15 +117,22 @@ def main():
     groups=v.drop(columns='m').groupby(['submit_state','fill_state']).sum()
     groups.to_csv(HERE/'fill_groups.csv')
     z=r[r.status=='reposted'].copy()
+    for key in ['hit','refused','same_price','old_filled_by_pull','old_ever_filled']:
+        assert z[key].notna().all()
+        z[key]=z[key].astype(bool)
+        assert int(z[key].sum())==sum(1 for b in z[key] if b)
     h=z[z.hit.eq(True)]
     funnel=z.groupby('submit_state').agg(reposted=('gid','size'),accepted=('refused',lambda s:s.eq(False).sum()),exact_price=('same_price','sum'),
              filled=('hit','sum'),median_ms=('dt','median'))
     funnel['repeat_with_original_on']=[(h[h.submit_state==s].fill_state=='original').sum() for s in funnel.index]
+    assert int(funnel.exact_price.sum())==len(z[z.same_price])
     funnel.to_csv(HERE/'funnel.csv')
     out={'pulls':len(r),'status':r.status.value_counts().to_dict(),'median_repost_ms':z.dt.median(),
          'median_repost_ms_filled':h.dt.median(),'median_repost_to_fill_ms':h.submit_to_fill.median(),
          'submit_before_removal':int((z.effect_to_submit<0).sum()),'same_price':int(z.same_price.sum()),
-         'old_and_repost_both_filled':int(h.old_filled_by_pull.sum()),
+         'old_and_repost_both_filled':int(h.old_ever_filled.sum()),
+         'old_filled_by_pull_and_repost_filled':int(h.old_filled_by_pull.sum()),
+         'same_price_original_first_fill':int((h.same_price & h.fill_state.eq('original')).sum()),
          'old_partfilled_by_pull_with_repost':int(z.old_filled_by_pull.sum()),
          'median_first_clear_ms_linked':z.first_clear_ms.median(),
          'linked_without_observed_clear':int(z.first_clear_ms.isna().sum()),

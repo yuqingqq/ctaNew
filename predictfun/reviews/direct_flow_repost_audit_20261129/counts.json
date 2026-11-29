@@ -1,0 +1,33 @@
+{
+  "pulls": 66200,
+  "status": {
+    "reposted": 62640,
+    "overlap_unlinked": 3424,
+    "no_successor": 136
+  },
+  "median_repost_ms": 163.0,
+  "median_repost_ms_filled": 160.0,
+  "median_repost_to_fill_ms": 203.0,
+  "submit_before_removal": 5099,
+  "same_price": 35468,
+  "old_and_repost_both_filled": 109,
+  "old_filled_by_pull_and_repost_filled": 80,
+  "same_price_original_first_fill": 104,
+  "old_partfilled_by_pull_with_repost": 973,
+  "median_first_clear_ms_linked": 54.0,
+  "linked_without_observed_clear": 0,
+  "ambiguously_allocated_added_shares": 0.0,
+  "hit": 2898,
+  "first_fill_counts": {
+    "off/no_fill": 33212,
+    "off/off": 1034,
+    "off/returned": 235,
+    "original/no_fill": 14697,
+    "original/off": 581,
+    "original/original": 345,
+    "original/returned": 92,
+    "returned/no_fill": 11833,
+    "returned/off": 336,
+    "returned/returned": 275
+  }
+}
