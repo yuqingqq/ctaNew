@@ -156,8 +156,8 @@ def by_leg(T):
 def network_baseline():
     raw = subprocess.run(['git', '-C', str(REPO / 'pmmmrust'), 'show', f'origin/main:{NET_RECEIPT}'], capture_output=True, text=True, check=True).stdout
     R = json.loads(raw)
-    rows = [dict(run=r.get('run'), rest_rtt_ms_p50=r.get('rest_rtt_ms_p50'), sign_us_p50=r.get('sign_us_p50'))
-            for r in R.get('latency_runs', []) if r.get('rest_rtt_ms_p50')]
+    rows = [dict(run=r.get('run'), samples=r.get('samples'), rest_rtt_ms_p50=(r.get('result') or {}).get('rest_rtt_ms_p50'),
+                 sign_us_p50=(r.get('result') or {}).get('sign_us_p50')) for r in R.get('latency_runs', []) if (r.get('result') or {}).get('rest_rtt_ms_p50')]
     C.require(rows, 'the 11-02 receipt has no REST round trips')
     return rows
 
