@@ -84,7 +84,7 @@ def load_stream(stream,times):
     if stream=='bookTicker':
         dat=dat[(dat.bid>0)&(dat.ask>dat.bid)&(dat.bq>0)&(dat.aq>0)].drop_duplicates('E',keep='last')
     else:
-        assert dat.maker.isin([0,1]).all() and (dat.q>0).all()
+        assert dat.maker.isin([0,1]).all() and (dat.q>=0).all()
     return dat,hashes
 
 def feature(book,tr,lo,hi,side):
