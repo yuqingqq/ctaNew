@@ -357,16 +357,16 @@ def stage_decisions(pilot, tag):
     sent = {b['tick_recv_ns'] for b in B}                                    # an act's row is its trigger tick's (recv_ns = the plan's tick receipt)
     dn = act.recv_ns.astype(np.int64).to_numpy()
     lead = [int(act.dec_ns[act.recv_ns == b['tick_recv_ns']].iloc[0]) - b['decided_ns'] for b in B if b['tick_recv_ns'] in set(dn.tolist())]
-    D = T.D_decision.astype(str).to_numpy()
+    D = T.D_decision.to_numpy(object)                                        # NaN stays NaN (pandas 3 astype(str)); counted with pd.isna
     a = T.decision.to_numpy() == 'act'
     lat = dict(decide_us=CMS.quant(T.decide_us.to_numpy(float)), lag_us=CMS.quant(T.lag_us.to_numpy(float)))
     out = dict(asof=dt.datetime.now(dt.timezone.utc).isoformat(), tag=tag, inputs=dict(decisions_sha256=CTRF.sha(pilot / 'decisions.csv.gz')),
                rows=int(len(T)), rows_reproduce_tokyo=int(len(T)) == TOKYO['decision_points'], G2=o, G2_ok=ok, known_bad_changed=kb,
                actions=dict(file=int(a.sum()), rederived=int(np.sum(der == 'act')), buys_sent=len(B), acts_that_are_buys=int(np.isin(dn, list(sent)).sum()),
                             buys_that_are_acts=int(sum(d in set(dn.tolist()) for d in sent))),
-               d_columns=dict(rows_with_d=int(np.sum(D != 'nan')), d_acts=int(np.sum(D == 'act')), both=int(np.sum(a & (D == 'act'))),
+               d_columns=dict(rows_with_d=int(np.sum(~pd.isna(T['D_decision']).to_numpy())), d_acts=int(np.sum(D == 'act')), both=int(np.sum(a & (D == 'act'))),
                               frame_only=int(np.sum(a & (D != 'act'))), d_only=int(np.sum(~a & (D == 'act'))),
-                              decisions=dict(collections.Counter(D.tolist()))),
+                              decisions=dict(collections.Counter('missing' if pd.isna(x) else str(x) for x in D.tolist()))),
                file_decisions=dict(collections.Counter(T.decision.tolist())), latency=lat,
                row_dec_minus_leg_decided_us=CMS.quant(np.array(lead, float) / 1e3) if lead else None)
     C.require(out['actions']['acts_that_are_buys'] == out['actions']['file'] == len(B), f"the live acts are not the BUYs sent: {out['actions']}")
