@@ -65,7 +65,7 @@ def market(m,path,info,z,pubs):
         stop=rc.searchsorted(finish,'left'); obs=display[j+1:stop]
         half=np.flatnonzero(obs<=birth/2) if np.isfinite(birth) and birth>0 else []
         book=rc[j+1+half[0]] if len(half) and not refused else np.inf
-        pub=np.asarray(increments.get(int(p),[]),float)
+        pub=np.unique(np.asarray(increments.get(int(p),[]),float))
         ix=pub.searchsorted(act)
         trade=cue(pub[ix],min(req,info['end_rel'])) if ix<len(pub) and not refused else np.inf
         notice=cue(first_t+100,req)
@@ -78,7 +78,7 @@ def market(m,path,info,z,pubs):
         rem=sum(x[0] for x in own.values())
         j=vt.searchsorted(act,'right')-1
         init=depth[j] if np.isfinite(depth[j]) else 0.
-        ahead=init; prior_times=set(); clamps=0.; last_time=-np.inf
+        ahead=low_shown=init; prior_times=set(); last_time=-np.inf; past_through=False
         ii=by_side[s]; st=tt[ii]; ix0=st.searchsorted(act); ix1=st.searchsorted(tt[max(own)],'right')
         first=True; n_initial=None
         for it in ii[ix0:ix1]:
@@ -89,10 +89,10 @@ def market(m,path,info,z,pubs):
                 # Simultaneously stamped legs cannot give advance notice of another leg in the group.
                 nj=max(j,vt.searchsorted(t,'left')-1)
                 for a in depth[j+1:nj+1]:
-                    if np.isfinite(a) and a<ahead:
-                        clamps+=ahead-a; ahead=a
+                    if np.isfinite(a):
+                        low_shown=min(low_shown,a)
                 j=nj; last_time=t
-                history=hist(len(prior_times),clamps,init)
+                history='prior_through' if past_through else hist(len(prior_times),init-low_shown,init)
             actual=own.get(it)
             left=vol-sum(q for priority,q in prior_used.get(it,()) if priority<key)
             assert left>=-EPS
@@ -103,7 +103,7 @@ def market(m,path,info,z,pubs):
                 if drain>EPS: prior_times.add(t)
                 q=min(max(left-drain,0),rem)
             elif through:
-                q=min(max(left,0),rem);ahead=0.
+                q=min(max(left,0),rem);ahead=0.;past_through=True
             else:
                 q=0.
             assert abs(q-(actual[0] if actual else 0))<1e-7,(m,g,it,q,actual)
