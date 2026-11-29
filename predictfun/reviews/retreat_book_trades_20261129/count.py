@@ -25,7 +25,7 @@ if __name__=='__main__':
     nov=df[(df.day==20261125)&df.kind.eq('retreat')]
     g=nov[nov.measure=='lead50']
     late=g[g.first_fill.ge(g.signal)&g.first_fill.lt(g.signal+37)]
-    timed=late[late.evaluable&late.joint&(late.asof+4>=late.act)&(late.asof+4+37<late.first_fill)&(late.asof+4<late.signal)]
+    timed=late[late.evaluable&late.joint&(late['asof']+4>=late.act)&(late['asof']+4+37<late.first_fill)&(late['asof']+4<late.signal)]
     ans=dict(all=stats(g),quiet=stats(g[g.quiet]),flat=stats(g[g.flat]),quiet_flat=stats(g[g.quiet&g.flat]),late=stats(late),
              timely=int(len(timed)),pre_first_adverse_mid=stats(nov[nov.measure=='pre_mid']),
              paired=matched(df[(df.day==20261125)&df.measure.eq('lead50')]))

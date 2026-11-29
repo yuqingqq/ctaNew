@@ -1,0 +1,73 @@
+{
+  "all": {
+    "n": 698,
+    "valid": 698,
+    "book": 469,
+    "trade": 408,
+    "joint": 309
+  },
+  "quiet": {
+    "n": 519,
+    "valid": 519,
+    "book": 328,
+    "trade": 304,
+    "joint": 224
+  },
+  "flat": {
+    "n": 334,
+    "valid": 334,
+    "book": 209,
+    "trade": 141,
+    "joint": 101
+  },
+  "quiet_flat": {
+    "n": 258,
+    "valid": 258,
+    "book": 148,
+    "trade": 109,
+    "joint": 74
+  },
+  "late": {
+    "n": 52,
+    "valid": 52,
+    "book": 37,
+    "trade": 22,
+    "joint": 19
+  },
+  "timely": 7,
+  "pre_first_adverse_mid": {
+    "n": 340,
+    "valid": 340,
+    "book": 299,
+    "trade": 245,
+    "joint": 224
+  },
+  "paired": {
+    "n": 171,
+    "markets": 55,
+    "joint_case": 78,
+    "joint_control": 36,
+    "book_case": 131,
+    "book_control": 79,
+    "trade_case": 92,
+    "trade_control": 61,
+    "case_only": 62,
+    "control_only": 20,
+    "diff_pp": 24.56140350877193,
+    "swap_p95_pp": 9.35672514619883
+  },
+  "bid": {
+    "n": 367,
+    "valid": 367,
+    "book": 247,
+    "trade": 226,
+    "joint": 169
+  },
+  "ask": {
+    "n": 331,
+    "valid": 331,
+    "book": 222,
+    "trade": 182,
+    "joint": 140
+  }
+}
