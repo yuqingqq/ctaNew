@@ -1,3 +1,51 @@
+<!-- AGGRESSOR_SEQUENCE_20261129_CLAUDE -->
+## 2026-11-29 — taker, the USER's order-flow forecast (item a): the rhythm of large aggressive orders does not announce the sweep after the top taker's ahead fires. Before them Binance has slightly fewer large trades than at look-alike moments (trees on 44 sequence inputs: AUC 0.54); the sweep after them is larger (median 1.20 vs 0.58–0.67 BTC) and arrives on a same-size series' schedule 0.1% of the time; at ordinary moments the inputs add +1.4 points to the top 1% (26.9% → 28.4%, 4/4 days), below the declared +3; the next 150 ms of net flow forecasts at Spearman 0.12 and ranks moves below the move model (top 1%: 17.6% vs 28.4%). Verdict SEPARATES_ONLY (declared rule)
+
+[aggressor_sequence](reviews/take_reprice_20261125/aggressor_sequence.json) (script `aggressor_sequence.py`, `dc0a66e62`, committed before the read; the inputs per point in OUT/aggressor_sequence_points.parquet, not in git). USER: "可以 先做a", item a of research's answer the same day to "你觉得我们按照这个思路来 会不会追上他们" (forecast the net buy / sell flow over the next ~150 ms from the past flow's distribution and the book). Points = SIGNAL_VS_NOISE's: the top taker's 4,425 ahead fires (its groups 1 + 2: no Binance move its way in the 300 ms before; the 61% followed by one are group 2) and 232,001 random moments; look-alikes = each fire's 5 random moments with the nearest held-out public score. Four consumed days; development evidence; point estimates.
+
+- **Inputs (44, new):** aggressor groups on the Binance futures trade tape (one side's trades in one millisecond), its way and against:
+  - for groups ≥ 0.5 and ≥ 2 BTC: the count over 60 s, the time since the last, the last 5's interval cv and due-ness (|ln(time since / median interval)|), their size cv, two Hawkes sums;
+  - for same-size series (10% size buckets, groups ≥ 0.1 BTC): the most regular series, its due-ness, size and count, and the most due regular series.
+  - Causal at t: unchanged when later trades are dropped or moved; a builder leaking 100 ms was refused. Never read across a day: 750 points lookback-censored, 858 at a trade-id gap (statuses).
+- **Checks:** the look-alikes, both move rates and the public score's top 1% reproduce SIGNAL_VS_NOISE exactly (4,425 / 22,125 / 17,030; 61.2% / 7.8%; 27.6% on 2,322). The groups' 300 ms volume equals public_score's `t_v300_its` (max difference 1.1e-9 BTC).
+- **Positive control:** 300 synthetic algorithms injected into 11-01's tape, 10 children each of 0.6 / 1.5 / 3.0 BTC every 8–40 s.
+  - The inputs find the children: two-fold trees AUC 0.90 / 0.94 / 0.94; the best single input (the most due regular series) AUC 0.12–0.18; 21 inputs beyond the stratified null.
+  - **The bar was revised after the 3% rehearsal, before the read, on the synthetic control only.** The declared single-input bar (|AUC − 0.5| ≥ 0.40) reached 0.32–0.38, because natural flow holds a same-size series its way at 91% of random moments (a regular one, cv ≤ 0.5, at 64%).
+
+| stage | result |
+|---|---|
+| fires vs look-alikes (4,267 complete sets) | 18 of 44 inputs beyond the null (p95 \|AUC − 0.5\| 0.014), the largest 0.044. Before its fires there are fewer large trades: groups ≥ 0.5 BTC its way in 60 s median 8 vs 9; since the last ≥ 2 BTC 25.6 vs 21.4 s. The input that finds injected algorithms is not among the 15 strongest (\|AUC − 0.5\| ≤ 0.018). Trees on the 44: held-out AUC 0.542 (SE 0.005; shuffled 0.500), against 0.748 for the 298 book and flow inputs (SIGNAL_VS_NOISE) |
+| ordinary moments, within score strata (230,431; moves 2.48%) | 31 inputs beyond the null (p95 0.013), the largest 0.038: the number of large trades in the last 60 s, either side (an activity effect) |
+| trees: public_score3's 62 inputs vs + the 44 | AUC 0.840 → 0.845; top 1% 26.9% → 28.4% (higher 4/4 days); top 0.1% 43.1% → 47.0% (232 moments); hits leaving ≥ 75 ms 59% → 57% |
+| decision (declared) | top-1% gain +1.43 points < 3.0: not OPEN; inputs beyond the separation null: SEPARATES_ONLY |
+
+| the sweep after a move (the largest its-way group in the 300 ms after t) | moves | median size, BTC | its size seen ≥ 2 times in the 60 s before | on a regular series' schedule |
+|---|---:|---:|---:|---:|
+| after its fires | 2,619 | 1.20 | 14.7% | 0.1% |
+| after look-alikes | 976 | 0.58 | 23.9% | 0.1% |
+| after random moments | 5,726 | 0.67 | 21.1% | 0.3% |
+
+| the USER's flow forecast: net its-way aggressive BTC in the next 150 ms (230,431 moments; zero at 61%) | held-out Spearman | by day | moves in the top 1% by forecast flow |
+|---|---:|---|---:|
+| past trades (public_score's 8) + the 44 | 0.121 | 0.108–0.142 | 9.5% |
+| every input (62 + 44) | 0.127 | 0.100–0.151 | 17.6% |
+| for comparison: the move model on the same moments | | | 28.4% |
+
+- **Reading:**
+  - The sweep after the top taker's ahead fires is not the next child of a visible series:
+    - it is larger than other sweeps;
+    - its size was seen less often in the minute before (partly because larger sizes are rarer);
+    - it almost never arrives on a series' schedule;
+    - before its fires Binance is, if anything, quieter in large trades.
+  - Natural flow is full of algorithmic series (91% of moments), so an active algorithm is no sign of a coming move.
+  - Forecasting the flow first is a detour. The next 150 ms of net flow forecasts weakly (Spearman 0.12) and ranks moves worse than predicting the move directly.
+  - The sequences add a small, steady lift to our own move ranking (+1.4 points at the top 1%). That is far from its 61% and below the declared bar. At that precision, taking ahead of the move lost in the venue replay (SCORE_REPLAY, −1.12 c/sh).
+  - The route from the public flow we record to its groups 1–2 is closed. What it acts on stays outside the data we record (FIRE_ACTIVITY's reading).
+- **Next:** Tokyo's intake-load request (item c), pmmmrust `365dc50`. Part 1 is read-only; Part 2 (non-filling probes around Binance moves) needs the USER's go and caps.
+- **CPU:** 139 s for the read, 52 s for selftests, rehearsals and control probes, in `run_light.sh`.
+- **Days read:** 20261023, 20261031, 20261101 and 20261102, all consumed (Binance futures trades and the public-score points tables).
+<!-- /AGGRESSOR_SEQUENCE_20261129_CLAUDE -->
+
 <!-- STAGE4_RUN2_REPORTED_20261129_CLAUDE -->
 ## 2026-11-29 — taker, as reported by Tokyo with research's spot check (the read pending): stage 4's second run sent 46 BUYs, 2 filled and sold, net −0.52 USDT, accepted a median 109 ms after sending (true 78–132); the third run started on build 99309f8 (pmmmrust `5479eae`, `b6bad05`)
 

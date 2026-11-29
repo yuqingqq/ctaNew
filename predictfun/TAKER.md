@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-29 10:18Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-29 14:53Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -85,6 +85,10 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
 2. **Research's check of build `99309f8`.** Tokyo's replay of `shadow2h/` gives `f608e51`'s rows on all 243,422. Research's check needs a recording from the new build, such as run 3's `decisions.csv.gz`.
    - Research's read of the code diff from `88988da`: the decision code (`crates/pf-engine`) is unchanged. `chase_line.rs` changes only how rows are written; the rest is the order path (`probe/`, `pf-exec`, `pf-venue`).
 3. **Run 3 should end on its caps or stops.** A signal would lose its summary and timed reads, as in run 2.
+4. **Tokyo's intake-load test** (the USER's item c; request pmmmrust `365dc50`): is Predict's order intake slow at moves because everyone reacts at once?
+   - Part 1 is read-only, on the existing records.
+   - Part 2 sends non-filling probes around Binance moves; it needs the USER's go and caps.
+   - If only the crowd's reaction slows the intake, an order sent ahead of a move gets the quiet 27 ms.
 
 ## Latency budget
 
@@ -112,6 +116,9 @@ From Tokyo's records (FINDINGS `LATENCY_BUDGET_20261129_CLAUDE`; medians). The d
   - the two SELLs accepted 31.6 and 31.8 ms after sending;
   - match → settlement notice 3.21 and 2.13 s.
 - **Reads beside real creates are still unmeasured:** run 2's timed reads were lost at its stop (SIGTERM). Run 3 records them if it ends on its caps or stops.
+- **Is the intake slow because everyone reacts at once?** That is the USER's reading; it fits but is not shown. Requested from Tokyo on 11-29 (pmmmrust `365dc50`):
+  - Part 1 relates each order's delay to the Binance move, Predict's book activity and other takers' arrivals;
+  - Part 2 maps the delay from 500 ms before to 500 ms after a move with non-filling probes.
 
 ## The frozen candidate
 
@@ -214,6 +221,7 @@ Don't re-explore these without a new reason.
 | 11-27 | Regimes; drift + time left as a fair value | no regime makes taking pay; Predict already prices the drift | `REGIME_TAKES_20261127_CLAUDE`, `DRIFT_VALUE_20261127_CLAUDE` |
 | 11-27 | Chasing every move | every move loses. The model's top deciles pay on the conservative book, which became the forward candidate | `CHASE_TAKES_20261127_CLAUDE`, `FILL_AWARE_20261127_CLAUDE` |
 | 11-27 | Exits for the chase | selling back after 1 s had the best Sharpe in 6 of 8 cells. Maker exits don't beat taking at the same calm. The freeze made taking at the first 1 s calm (`TAKE_C1000`) the primary exit | `SHARPE_EXITS_…`, `EXIT_MAKER*_…`, `EXIT_FIXED_READING_20261127_CLAUDE` |
+| 11-29 | Anticipating the top taker's ahead fires (its groups 1–2) by forecasting the flow: large-order sequences, the next 150 ms of net flow | SEPARATES_ONLY. The sweep after its fires is not the next child of a visible series: on a series' schedule 0.1% of the time. Natural flow holds such series at 91% of moments. The sequences add +1.4 points to our top 1% (declared bar +3). The 150 ms flow forecasts at Spearman 0.12 | `AGGRESSOR_SEQUENCE_20261129_CLAUDE` |
 
 ## Where things are
 
@@ -224,7 +232,7 @@ Don't re-explore these without a new reason.
   - `chase_tokyo_shadow.py`, the pilot gate (commands in HANDOFF `SHADOW_GATE_20261128_CLAUDE`).
 
   Outputs that carry model values stay untracked (see `.gitignore`).
-- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `STAGE4_RUN2_REPORTED_20261129_CLAUDE`, plus this line's
+- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `AGGRESSOR_SEQUENCE_20261129_CLAUDE`, plus this line's
   HANDOFF blocks and its `*_claude` STATUS keys from 11-25 on.
   - Blocks written before 2026-11-28 cite pre-rewrite hashes; map them with `commit_map_20261128.tsv`, then
     `commit_map_20261128_public.tsv`.

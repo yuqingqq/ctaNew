@@ -1,3 +1,19 @@
+aggressor_sequence_20261129_claude:
+  session: 4ea7711c
+  user: "可以 先做a, 再commit request 让Tokyo做c"
+  script: {path: predictfun/reviews/take_reprice_20261125/aggressor_sequence.py, commit: dc0a66e62, committed_before_read: true}
+  result: predictfun/reviews/take_reprice_20261125/aggressor_sequence.json
+  verdict: SEPARATES_ONLY
+  control: {passes: true, trees_auc_by_size: {'0.6': 0.901, '1.5': 0.936, '3.0': 0.940}, bar_revised_after_rehearsal: synthetic_only, natural_same_size_series_share: 0.907}
+  checks: {lookalikes_reproduce: true, public_score_top1_reproduces: true, volume_max_abs_diff_btc: 1.1e-09, causality: pass, leaking_builder_refused: true}
+  separation: {sets: 4267, beyond_null: 18, max_abs_dev: 0.044, trees_auc: 0.542}
+  prediction: {moments: 230431, stratified_beyond_null: 31, top1: {base: 0.2692, plus_seq: 0.2835, days_higher: 4}, top01: {base: 0.431, plus_seq: 0.470}}
+  sweep: {fires: {n: 2619, size_median_btc: 1.20, visible: 0.147, on_schedule: 0.001}, lookalikes: {n: 976, size_median_btc: 0.58, visible: 0.239, on_schedule: 0.001}, random: {n: 5726, size_median_btc: 0.67, visible: 0.211, on_schedule: 0.003}}
+  flow_150ms: {spearman: {trades_plus_seq: 0.121, all_plus_seq: 0.127}, move_top1: {trades_plus_seq: 0.095, all_plus_seq: 0.176, move_model: 0.284}}
+  tokyo_request_c: {pmmmrust: 365dc50, part1: read_only, part2: needs_user_go_and_caps}
+  cpu_s: {read: 139, checks: 52}
+  days_read: ['20261023', '20261031', '20261101', '20261102']
+  next: [tokyo_part1_intake_load, user_go_for_part2_probes, research_reads_stage4_run2, research_checks_build_99309f8]
 stage4_run2_reported_20261129_claude:
   session: 4ea7711c
   pmmmrust: {after: 18f4073, commits: [ae9ba8c, 5479eae, 995a2e9, 99309f8, b6bad05], data: 4fa16d6}

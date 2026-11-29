@@ -1,3 +1,19 @@
+<!-- AGGRESSOR_SEQUENCE_20261129_CLAUDE -->
+## 2026-11-29 — taker, item a (the USER's flow forecast): large-order sequences do not announce the sweep after the top taker's ahead fires; SEPARATES_ONLY (top-1% gain +1.4 points < 3); the 150 ms flow forecasts at Spearman 0.12. Item c: Tokyo asked whether the order intake is slow at moves because of the crowd (pmmmrust `365dc50`)
+
+See FINDINGS AGGRESSOR_SEQUENCE (same date).
+- **Done:**
+  - `aggressor_sequence.py` (`dc0a66e62`, committed before the read) and its result `aggressor_sequence.json`;
+  - the request to Tokyo, `docs/receipts/20261129_tokyo_order_intake_load_request/README.md` (pmmmrust `365dc50`, pushed).
+- **Next:**
+  - Tokyo's Part 1 (read-only): the acceptance delay against the Binance move, Predict's book activity and maker pulls, other takers' arrivals, and our own state.
+  - Part 2 (non-filling probes around moves) needs the USER's go and caps, and never runs beside a pilot run on the same wallet. Research reads both.
+  - Still open from STAGE4_RUN2_REPORTED: run 2's full read, and `99309f8`'s check on run 3's record.
+- **Watch-out:**
+  - The control's bar was revised after the rehearsal, on synthetic data only. The script and the FINDINGS block say so.
+  - Natural flow holds a same-size series at 91% of moments, so any "algorithm active" input fires at random moments too.
+<!-- /AGGRESSOR_SEQUENCE_20261129_CLAUDE -->
+
 <!-- STAGE4_RUN2_REPORTED_20261129_CLAUDE -->
 ## 2026-11-29 — taker: Tokyo's stage-4 runs 2 and 3 (pmmmrust `ae9ba8c`..`b6bad05`). Run 2's 46 BUYs got 2 fills, net −0.52 USDT; run 3 is running on `99309f8`; TAKER.md updated, research's read of run 2 pending
 
