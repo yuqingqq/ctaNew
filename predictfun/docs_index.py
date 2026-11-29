@@ -81,7 +81,11 @@ def cell(s):
 
 
 def head(md):
-    """(title, opening line, banner) of a markdown file. The banner is a leading quote block's text (e.g. a superseded note)."""
+    """(title, opening line, banner) of a markdown file. The banner is a leading quote block's text (e.g. a superseded note).
+    An HTML page gives its <title> and no opening line."""
+    if md.suffix == '.html':
+        m = re.search(r'<title>([^<]*)</title>', md.read_text(errors='replace'))
+        return (m.group(1).strip() if m else md.name), '', ''
     title, opening, banner = None, None, []
     for raw in md.read_text(errors='replace').splitlines():
         s = raw.strip()
@@ -140,15 +144,29 @@ def line_of(rel, d):
 
 
 def doc_of(folder, trk, d):
+    """The study's own doc: a standard markdown name, else any markdown, else an HTML page, else the one dated report in
+    handoffs/ about it (<date>_<study>_results.md, <date>_<study>.md, or the only report of that date whose name holds the
+    study's name)."""
     for n in DOC_ORDER:
         if folder / n in trk:
             return folder / n
-    mds = sorted(t for t in BY_DIR.get(folder, ()) if t.suffix == '.md')
-    if mds:
-        return mds[0]
+    own = BY_DIR.get(folder, ())
+    for suffix in ('.md', '.html'):
+        hits = sorted(t for t in own if t.suffix == suffix)
+        if hits:
+            return hits[0]
     prefix = re.sub(r'_?2026\d{4}.*$', '', folder.name)
-    hits = sorted(t for t in BY_DIR.get(HOF, ()) if t.suffix == '.md'
-                  and (t.name.startswith(f'{d}_{prefix}_') or t.name == f'{d}_{prefix}.md'))
+    if not prefix:
+        return None
+    for want in (f'{d}_{prefix}_results.md', f'{d}_{prefix}.md'):
+        if HOF / want in trk:
+            return HOF / want
+    tok = prefix.split('_')
+
+    def names_it(stem):
+        s = stem.split('_')[1:]
+        return any(s[i:i + len(tok)] == tok for i in range(len(s) - len(tok) + 1))
+    hits = sorted(t for t in BY_DIR.get(HOF, ()) if t.suffix == '.md' and t.name.startswith(f'{d}_') and names_it(t.stem))
     return hits[0] if len(hits) == 1 else None
 
 
@@ -159,7 +177,7 @@ def reviews_index(trk, stamp):
         iso, d = date_of(f.name)
         doc = doc_of(f, trk, d)
         if doc is None:
-            title, opening, banner, link = '(no doc in the folder)', '', '', f'{rel}/'
+            title, opening, banner, link = f"(no doc in the folder; see the {iso} reports)", '', '', '../handoffs/INDEX.md'
         else:
             title, opening, banner = head(doc)
             link = Path('..').joinpath(doc.relative_to(PF)).as_posix() if doc.parent == HOF else doc.relative_to(REV).as_posix()
