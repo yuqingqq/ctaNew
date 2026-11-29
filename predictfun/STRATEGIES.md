@@ -1,15 +1,26 @@
 # Strategy names and performance accounting
 
-Use this naming scheme for new comparisons. Historical filenames and frozen
-artifacts retain their original names. The completed comparison is in
+P-2026-005 has two strategy families, each with its own names and metrics:
+- **Maker:** passive quotes on a ladder. See [Maker strategies](#maker-strategies-the-2026-11-16-scorecard) below; current
+  state in [MAKER.md](MAKER.md).
+- **Taker:** taking Predict's quotes when Binance moves. See [Taker strategies](#taker-strategies-the-chase-line) below;
+  current state in [TAKER.md](TAKER.md).
+
+Use these names for new comparisons. Historical filenames and frozen artifacts keep their original names. A result never
+mixes the two families' metrics: a maker P&L at a 60.2 s endpoint and a taker P&L per action are different quantities.
+
+## Maker strategies (the 2026-11-16 scorecard)
+
+The completed comparison is in
 [the strategy scorecard](handoffs/20261116_strategy_scorecard.md); its
 [registry](reviews/strategy_scorecard_20261116/freeze_v1.json) pins the cases,
 model versions, clock settings, metrics and source hashes.
 Machine-readable results are in the
 [strategy totals](reviews/strategy_scorecard_20261116/results_v1/strategy_totals.csv)
 and [per-date table](reviews/strategy_scorecard_20261116/results_v1/strategy_by_day.csv).
+Later maker work (ladder rules, inventory, urgency, event pressure) is listed in [MAKER.md](MAKER.md).
 
-## Strategy names
+### Strategy names
 
 | ID | What decides entry? | What decides keep/cancel? | Historical alias |
 |---|---|---|---|
@@ -39,7 +50,7 @@ study: its 250ms decision schedule and recalibrated thresholds differ from the
 The original stale-gate STOP-EV-PLAY replay was superseded and is not a current
 strategy result.
 
-## A strategy name is not an execution scenario
+### A strategy name is not an execution scenario
 
 Every quoted result must specify the strategy, model version, clock, review
 cadence, fill-clock/queue assumption, order size and valuation endpoint.
@@ -60,7 +71,7 @@ side, no cap, and no fixed repost cooldown are shared by these cases.
 
 Example: **STOP_EV / v3 / recorded58 / review50 / M50 / queueM / 6×30 per side**.
 
-## Metrics to quote together
+### Metrics to quote together
 
 Use gross values and filled shares, then report both dollars and cents per
 filled share. These quantities describe different aspects of a strategy:
@@ -109,7 +120,7 @@ spread capture, short-horizon markouts and inventory exposure. Existing queue,
 timing and counterfactual-fill limitations still apply; these consumed-data
 comparisons do not establish live profitability.
 
-## Future comparison records
+### Future comparison records
 
 Keep entry and cancellation changes explicit in the strategy description.
 Attach a clock ID to each result, even when the policy is unchanged. Use a
@@ -123,3 +134,51 @@ inventory and availability. Reconcile these against the engine before
 aggregating. Present the same dates and windows for every comparator,
 include all fills, and state exclusions and valuation endpoints alongside
 the table. Dollar totals and cents per filled share belong together.
+
+## Taker strategies (the chase line)
+
+Names come from the frozen forward test (`reviews/take_reprice_20261125/chase_forward.py`) and the pilot's checks. Every
+threshold, margin and limit value is model info, kept in pmmmrust.
+
+### Strategy names
+
+| Name | Part | What it is |
+|---|---|---|
+| `MOVE` | score | the model's predicted Predict mid move over the next second, minus the cost of taking at the order's limit: the price through the mid, plus the taker fee |
+| `MOVE_top10`, `MOVE_top1` | entry | act when `MOVE` is in the top 10% (or 1%) of the training days' scores. `MOVE_top10` is the frozen primary |
+| `DIRECT_TB_s3_top10`, `DECOMP_s10_top1` | entry | the forward race's other selections: the take-back value, directly; and fill probability × net per filled share. Not traded |
+| `CONTROL_onset` | control | random Binance move onsets |
+| `AB_s<c>` | book and price | the conservative entry book (bracketed by the snapshot after the match), with the order's limit `c` cents through the best |
+| `TAKE_C1000` | exit | take at the first 1,000 ms Binance calm after the settlement notice. The frozen primary |
+| `TB1S`, `FAV_ONLY`, `HOLD` | exit | sell back after 1 s; keep the favourites to settlement and sell the rest; hold everything to settlement |
+| maker exit (`EXIT_FIXED`) | exit | post at the calm, cancel when the trend continues, re-post. The forward test's challenger |
+| `R1_BIG` … `R5_BOTH_BURST` | reading | the frozen line priced with Tokyo's measured acceptance delays. R1 uses the 20 big-move delays for every action; R5 uses all 30, matched on the Binance burst in the 200 ms after the send. R2–R4: see `chase_forward_bigmove.py` |
+| the frame line | live rule | decides at each tick frame's receipt plus compute, on what has been received. This is the line that trades |
+| the D line | comparator | decides at D = max(t + 3.5 ms, the frame's receipt + 2 ms) |
+| provisional frame | live rule | a frame that a later frame of the same millisecond supersedes. Research's rows hold each millisecond's last state |
+| `EARLY` scope | population | actions that leave the exit its time before the window's end (`exit_maker2.EARLY_MS`) |
+
+### Metrics to quote together
+
+1. **Total over the forward days** in USD, with the **days > 0** (of 7), on the declared cell and book.
+2. **Day-equivalent Sharpe:** computed per 5-minute window over every window, with no action counted as 0. It is
+   mean / sd × √(windows a day) and assumes independent windows (`sharpe_exits.py`).
+3. **Actions and filled:** the actions taken against those that got shares, plus cents per intended share when a per-share
+   figure is quoted.
+4. **The execution it was priced under:**
+   - the order latency or measured acceptance delays, and which reading;
+   - the decision rule (frame or D);
+   - the exit's settlement gate.
+5. **Fees:** the taker fee, 0.02 × min(p, 1 − p) per share, is inside every P&L.
+6. **Uncertainty:** 200 seeded draws where quoted; a day-clustered t on the 7 days.
+7. **Membership, for a live line:** the moves it adds or loses against research's rows, and the stress in which each changed
+   move loses a mean action's gain.
+
+### Execution terms
+
+| Term | Meaning |
+|---|---|
+| speed bump | the venue holds every taker order 150 ms (`speedBump.delayMs`, removal locked) before it can match |
+| acceptance delay | from the send to the venue's acceptance. The match follows the hold |
+| settlement | a match's shares can be sold only after settlement, about 1.9 s after the match on Tokyo's measurements |
+| decision delay | from the Binance tick to the port's decision (mean 2.8 ms in Tokyo's shadow) |

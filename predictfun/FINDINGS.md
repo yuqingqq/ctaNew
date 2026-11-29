@@ -1,3 +1,13 @@
+<!-- DOCS_20261129_CLAUDE -->
+## 2026-11-29 — no new result: each strategy line has a state page (`TAKER.md`, `MAKER.md`), and `README.md` is the front door
+
+This register stays chronological for both lines.
+- **Read the line's page first.** One line's rules, held-out days and plans never carry over to the other; the December 1–5 block is the maker study's.
+- **Standing sections:** § 1 Checklist, § 2 Data and code pitfalls, § 3 Findings and § 4 Only live can answer are at the end of this file.
+- **Maker studies:** since 11-25 they are recorded in their own `reviews/<study>/report.md`.
+- **Taker:** stage 4 of the chase pilot started 2026-11-29 01:14:28Z (pmmmrust `84b6e44`).
+<!-- /DOCS_20261129_CLAUDE -->
+
 <!-- STAGE3_GATE_20261128_CLAUDE -->
 ## 2026-11-28 — stage 3 gate on Tokyo's 2-hour live shadow: GO for stage 4. G1-G5 hold; R1 +$189 / R5 +$127 on the live delays (7/7 days); signed orders wait for the USER's caps and go
 

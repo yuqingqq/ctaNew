@@ -1,3 +1,10 @@
+docs_stage4_20261129_claude:
+  session: 1622c91e
+  docs: {front_door: predictfun/README.md, taker: predictfun/TAKER.md, maker: predictfun/MAKER.md, names: predictfun/STRATEGIES.md}
+  pmmmrust_freeze_copies: 0b824e1
+  taker_stage4: {started_utc: '2026-11-29T01:14:28Z', pmmmrust: 84b6e44, build: f608e51, wallet: live, pfmm_live_running: false, caps: {buys: 200, hours: 12, usdt_per_buy: '2-3', in_flight: 1, max_positions: 2, net_loss_stop_usdt: 20}}
+  days_read: []
+  next: [research_stage4_check_when_the_record_lands]
 stage3_gate_20261128_claude:
   pmmmrust: {tokyo_shadow: 3d9756a, data: 1d263f8, research_go: 14b25bf}
   result_commit: 980eea335

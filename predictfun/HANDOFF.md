@@ -1,3 +1,26 @@
+<!-- DOCS_STAGE4_20261129_CLAUDE -->
+## 2026-11-29 — both lines: one state page per strategy (`TAKER.md`, `MAKER.md`), `README.md` rewritten as the front door; taker: stage 4 of the chase pilot started on Tokyo (pmmmrust `84b6e44`)
+
+USER: "We have a taker strategy and a maker strategy here, can you check our docs to make it clear and organized".
+- **Docs:**
+  - `README.md`: the front door. The two strategies side by side, where things are, the rules for both, the venue facts.
+  - `TAKER.md`, `MAKER.md`: each line's current state, rules, evidence, next steps and file map, with current hashes.
+  - `STRATEGIES.md`: the maker names now sit under § Maker (text unchanged); taker names and metrics added under § Taker.
+  - `CLAUDE.md`: the P-2026-005 paragraphs point to the pages.
+  - pmmmrust `0b824e1`: the taker freeze receipts (chase_forward v1–v5, take_exit_floor_v1), byte-identical, in `docs/ctanew_freezes/predictfun/` beside the maker's. Until now they were only on disk here.
+- **Taker, stage 4** (pmmmrust `84b6e44`):
+  - the USER gave the go and set the caps at research's proposal: 200 BUYs or 12 hours, 2–3 USDT a BUY, one BUY in flight, at most 2 positions, a 20 USDT net-loss stop;
+  - started 2026-11-29 01:14:28Z, build `f608e51`, the live wallet with `pfmm live` not running;
+  - next: research's stage-4 check when Tokyo's record lands (`TAKER.md`).
+- **Maker, from the survey** (no new result; listed in `MAKER.md`, Next):
+  - the near rule's 11-19..23 holdout did not pass, and no decision follows it;
+  - two tests share the unread December 1–5 block, and one protocol says "The user removed the December wait";
+  - research has not reviewed Tokyo's near50 shadow, book-silence replay or event-pair answers.
+- **Watch out:**
+  - one line's rules, held-out days and plans never carry over to the other;
+  - since 11-25 the maker line's studies are recorded in their own `report.md`, not in these registers. `MAKER.md` lists them.
+<!-- /DOCS_STAGE4_20261129_CLAUDE -->
+
 <!-- STAGE3_GATE_20261128_CLAUDE -->
 ## 2026-11-28 — research's GO for stage 4 (pmmmrust `14b25bf`); the pilot waits for the USER's caps and go
 

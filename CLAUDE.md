@@ -216,7 +216,8 @@ This is a standing workflow requirement for reviewer and development sessions.
 
 For Predict.fun, maintain the consolidated checklist and next measurement in
 `predictfun/HANDOFF.md`; development owns fixes and the research session owns
-the combined review. The current package is
+the combined review. Each strategy line's current state and next measurement are also
+on its page (`predictfun/MAKER.md`, `predictfun/TAKER.md`). The 2026-11-20 package was
 `predictfun/reviews/automatic/20261120_r2d_bundled_round/plan.md`.
 
 ## Public repo: no model info or credentials
@@ -252,8 +253,9 @@ research (code, analyses, results) can be pushed here.
   validates v6_clean predictions transport from backtest data to real-time.
 - `movewatch/` (P-2026-004, added 2026-09-28) — multi-exchange sudden-move
   detection + Telegram alerts. Public market data only; no order placement.
-- `predictfun/` (P-2026-005, added 2026-11-01) — Predict.fun BTC 5m MM research.
-  Public market data only; no order placement.
+- `predictfun/` (P-2026-005, added 2026-11-01) — Predict.fun BTC 5m research: a maker
+  line and a taker line. Public market data and our own Tokyo runs' records; no order
+  placement from this repo (live runs are pmmmrust's, from Tokyo).
 
 **Out of scope** (don't add):
 - Live trading code, exchange adapters, execution servers
@@ -275,10 +277,13 @@ state is `movewatch/STATUS.yml` + `movewatch/HANDOFF.md` — read that HANDOFF a
 session start too, and update both after each completed step.
 
 **P-2026-005 predictfun** (added 2026-11-01) is the same kind of self-contained,
-single-seat folder: Predict.fun BTC 5m market-making research (D1 transfer), public
-data only. State is `predictfun/STATUS.yml` + `predictfun/HANDOFF.md`; standing findings, known simulator defects and the
+single-seat folder: Predict.fun BTC 5m research with two strategy lines, the **maker** (the passive ladder)
+and the **taker** (the chase line). Start at `predictfun/README.md`, then the line's page (`predictfun/MAKER.md`,
+`predictfun/TAKER.md`); one line's rules, held-out days and plans never carry over to the other.
+State is `predictfun/STATUS.yml` + `predictfun/HANDOFF.md`; standing findings, known simulator defects and the
 checklist every result must pass are in `predictfun/FINDINGS.md` (read it at session start; update it with every result). Exploratory mode
-(no held-out rules yet, by user decision); launch jobs via `predictfun/research/run_light.sh`.
+by user decision (2026-11-01); a line that freezes a candidate names its untouched days in the freeze receipt. Launch jobs via
+`predictfun/research/run_light.sh`.
 
 **Exception — P-2026-003 is multi-seat and its state files have ONE writer.**
 Read `orchestrator/PROGRAMS/P-2026-003-polymarket-5min/workspace/SEAT_PROTOCOL.md`
