@@ -1,5 +1,6 @@
 """Direct joint-flow alert on the recorded Binance event clock."""
 import json
+from inspect import getclosurevars
 from pathlib import Path
 import sys
 import tempfile
@@ -104,6 +105,9 @@ def measure(tape):
         path,info,ident,_,_,payout=args
         key=ident['tape_id']; m=reference.at[key,'m']
         base,bf=native(args,limits,feed)
+        baseline_log=getclosurevars(prior_cancel).nonlocals["log"]
+        base_requests=len(baseline_log)
+        assert base_requests==reference.at[key,"pulls"]
         for k in KEYS:
             assert abs(base[k]-reference.at[key,'retreat_'+k])<1e-6
         start,end=info['t_start'],info['end_rel']
@@ -132,6 +136,9 @@ def measure(tape):
         events=sorted(existing|{a for a in alerts if a[0]%50})
         with patch.object(E,'cancel_live',offgrid),patch.object(T.cls,'live',ongrid):
             cand,cf=native(args,limits,events)
+        candidate_retreats=baseline_log[base_requests:]
+        assert len(candidate_retreats)==len(set(g for g,t in candidate_retreats))
+        del baseline_log[base_requests:]
         assert len(sent)==len(set(g for g,t,s in sent)) and all((t,s) in alerts for g,t,s in sent)
         row=dict(m=m,tape_id=key,alerts=len(alerts),direct_pulls=len(sent))
         a,b=E.exposures(bf,path),E.exposures(cf,path)
