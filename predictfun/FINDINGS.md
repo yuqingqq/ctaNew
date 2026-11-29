@@ -1,3 +1,51 @@
+<!-- STAGE4_RUN2_REPORTED_20261129_CLAUDE -->
+## 2026-11-29 — taker, as reported by Tokyo with research's spot check (the read pending): stage 4's second run sent 46 BUYs, 2 filled and sold, net −0.52 USDT, accepted a median 109 ms after sending (true 78–132); the third run started on build 99309f8 (pmmmrust `5479eae`, `b6bad05`)
+
+USER: "read Tokyo's pmmmrust commits after 18f4073 (stage 4 runs 2 and 3) and update TAKER.md".
+- **Source:** pmmmrust `ae9ba8c`, `5479eae`, `995a2e9`, `99309f8`, `b6bad05`, the commits after `18f4073`. The data is `4fa16d6` on
+  `origin/data/tokyo-chase-stage1-20261128`, `pilot2/`; its `MANIFEST.sha256` hash is the receipt's.
+- **Run 2:** 05:57:20 to 07:02:41Z, on the live wallet with the first run's caps (the USER's go).
+  - **Build `ae9ba8c`:** the kept-open orders lane (`4a9ef41`), a timed read beside each create (`88988da`), and a shorter path from
+    decision to POST (k256 tables, the book walk only to the order's shares, row text deferred).
+  - **The stop:** Tokyo sent SIGTERM at a moment with nothing open or held, to restart on a faster build at the USER's ask. The probe has
+    no signal handler, so there is no summary, the timed reads beside each create are lost, and the gzip files end without a trailer.
+  - **Decisions:** 55,627 readable rows (to 07:02:17Z) and 46 acts, 42.5 an hour (run 1: 14.2). One move was blocked by a BUY in flight,
+    one by a SELL in flight.
+  - **BUYs:** 46, 24 Up and 22 Down, 2.00–2.40 USDT each. 44 ended `NotAccepted(NoMarketMatch)` 150–152 ms after the acceptance;
+    2 filled and were sold. The net is −0.522 USDT.
+  - **Fills:**
+    - Down, 5 shares at 33c (limit 40c), sold 4.9 at 27c: −0.353 USDT;
+    - Down, 9 shares at 23c (limit 24c), sold 8.82 at 22c: −0.168 USDT.
+
+    Match → settlement notice took 3.21 and 2.13 s. Each SELL was decided 0.85 and 0.30 s after its notice and accepted 31.6 and 31.8 ms
+    after sending.
+  - **BUY delays:**
+    - send → accepted: median 109 ms, mean 135, p10 / p90 59 / 278 (median-unbiased), range 35–418;
+    - send → HTTP answer: median 157 ms;
+    - tick receipt → POST: median 198 µs (129–452).
+- **Research's spot check** (scratch code, not committed; the read will recompute in committed code):
+  - `probe.jsonl` and `decisions.csv.gz` match the MANIFEST;
+  - every figure above reproduces from them;
+  - the 46 act rows are the 46 BUYs' trigger ticks;
+  - the venue-minus-Tokyo offset is bounded at −22.5 to +31.6 ms by `chase_latency_budget.py`'s rule (the same code gives run 1's −23.5
+    to +53.5), so the true median send → acceptance is 78–132 ms;
+  - 10 of the 46 delays are past 173 ms and 12 past 160 ms (run 1: 6 of 20 past the break-even).
+- **Run 3:** started 07:03:06Z on build `99309f8`, with 201.81 USDT and the same caps. It was running at `b6bad05` (07:04:57Z).
+  - **`995a2e9`:** rows on their own thread, the clock read off the loop, the read beside a create spawned after the create's first
+    poll, each BUY's stage times recorded.
+  - **`99309f8`:** MARKET signing in 36 µs (libsecp256k1, a cached domain separator, the body written directly).
+  - **Tokyo's checks:** the same bytes on 3,000 random orders and the SDK vectors; `f608e51`'s rows on all 243,422 of `shadow2h/`.
+- **Not a result yet.** Research's read of run 2 is pending:
+  - the decisions against research's frozen model, which is the live check of `ae9ba8c`;
+  - the books at the match for the 44 unmatched BUYs;
+  - the 2 fills against the replay's fill rule, and the exit timing and value;
+  - the price at run 2's delays.
+
+  `99309f8` needs a recording for research's check. The action rate, three times run 1's, is unexplained.
+- **CPU:** under 1 min, outside `run_light.sh` (scratch reads of two files).
+- **Days read:** Tokyo's run 2 record (11-29 05:57–07:02Z: `probe.jsonl`, `decisions.csv.gz`); run 1's `probe.jsonl` again.
+<!-- /STAGE4_RUN2_REPORTED_20261129_CLAUDE -->
+
 <!-- TIMED_READS_20261129_CLAUDE -->
 ## 2026-11-29 — taker: Tokyo's timed-read shadow. At the line's moves a plain read takes 9.6 ms (warm 9.8), so the order's 115–185 ms at moves is Predict's order intake; the new build 88988da passes research's stage-3 gate
 

@@ -1,3 +1,20 @@
+<!-- STAGE4_RUN2_REPORTED_20261129_CLAUDE -->
+## 2026-11-29 — taker: Tokyo's stage-4 runs 2 and 3 (pmmmrust `ae9ba8c`..`b6bad05`). Run 2's 46 BUYs got 2 fills, net −0.52 USDT; run 3 is running on `99309f8`; TAKER.md updated, research's read of run 2 pending
+
+See FINDINGS STAGE4_RUN2_REPORTED (same date).
+- **Done:**
+  - read the five commits and run 2's record. Research's spot check: Tokyo's numbers reproduce;
+  - updated TAKER.md (state, latency, evidence, stages, limits) and README's taker cell.
+- **Next:**
+  - **research's read of run 2:** decisions (the live check of `ae9ba8c`), the 44 unmatched, the 2 fills against the replay's fill
+    rule, the exit, and the price at run 2's delays. `chase_pilot_read.py` holds run 1's receipt numbers, requires no fill and reads gzip
+    strictly, so run 2 needs a v2 that takes run 2's numbers, allows fills and reads the cut files;
+  - **research's check of `99309f8`** once a recording from it lands (run 3's);
+  - **run 3 should end on its caps or stops:** a signal loses the summary and the timed reads.
+- **Watch out:** the action rate (42 an hour, against 14.2 in run 1 and ~16 on the forward days) is unexplained. Check it in the decisions
+  stage before pricing run 2.
+<!-- /STAGE4_RUN2_REPORTED_20261129_CLAUDE -->
+
 <!-- TIMED_READS_20261129_CLAUDE -->
 ## 2026-11-29 — taker: research's check of Tokyo's timed reads (pmmmrust `18f4073`). The new build 88988da passes the gate; the order's time at moves is Predict's order intake
 

@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-29 05:26Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-29 10:18Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -20,36 +20,70 @@ Thresholds, margins, the model and its hash are model info and live only in pmmm
 
 ## State now
 
-**Stage 4's first run stopped after 1.4 hours with no fill.**
-- **Receipts:** Tokyo's start receipt is pmmmrust `84b6e44`, and its run receipt is `d489282`. Both are appended to
-  `docs/receipts/20261128_tokyo_chase_live_pilot_request/tokyo/README.md`.
-- **Data:** `0c0b144` on `origin/data/tokyo-chase-stage1-20261128`, folder `pilot1/`.
+**Stage 4 has run three times on 11-29. Runs 1 and 2 sent 66 BUYs: 2 filled, both lost, net −0.52 USDT. Run 3 is running on
+build `99309f8`.** Research has read run 1; run 2 has only research's spot check so far.
 
-Tokyo's figures are not yet checked by research:
+| | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Time (UTC) | 01:14:28 → about 02:39:06 (1.4 h) | 05:57:20 → 07:02:41 (1.1 h) | from 07:03:06; ends at 200 BUYs, or at 19:03 by the 12-hour cap |
+| Build | `f608e51`, research's go | `ae9ba8c`: the orders lane kept open, a timed read beside each create, a shorter path from decision to POST | `99309f8`: as `ae9ba8c`, plus rows written on their own thread, the clock read off the loop, faster MARKET signing |
+| Ended by | the feed-silence stop: Predict silent 5.9 s (the venue's pause) | Tokyo (SIGTERM), at a moment with nothing open or held, to restart on the faster build at the USER's ask | running at Tokyo's last commit (`b6bad05`, 07:04:57Z) |
+| Decision points; acts | 81,791; 20 (14.2 an hour) | 55,627 readable; 46 (42 an hour) | |
+| BUYs | 20, all `NotAccepted(NoMarketMatch)` | 46: 44 `NotAccepted(NoMarketMatch)`, 2 filled and sold | |
+| Send → accepted, median (true range) | 140 ms (86–163) | 109 ms (78–132) | |
+| Send → HTTP answer, median | 185 ms | 157 ms | |
+| Tick receipt → POST, median | 0.19 ms | 0.20 ms | |
+| Net | 0 | −0.522 USDT | |
+| Tokyo's receipt; data | `d489282`; `0c0b144`, `pilot1/` | `b6bad05`; `4fa16d6`, `pilot2/` | `b6bad05` (the start) |
+| Research | read (`d82d21c`) | spot check only | |
 
-| | |
-|---|---|
-| Run | 2026-11-29 01:14:28Z → about 02:39:06Z, ended by the feed-silence stop: Predict was silent 5.9 s while Binance and the wallet socket stayed up. The stop ran as specified: no open orders, no positions |
-| Build | `f608e51`, the build of research's go, with the frozen `move_model.json` |
-| Wallet | the live wallet, with `pfmm live` (the maker) not running. The balance is unchanged |
-| Caps (the USER's, at research's proposal) | 200 BUYs or 12 hours; 2–3 USDT a BUY; one BUY in flight; at most 2 positions; stop at a 20 USDT net loss (shares held to settlement count at 0) |
-| Stops | an unexpected venue answer, an order left resting, 5 s of feed silence, a clock bound over 1 ms |
-| Line | 81,791 decision points and 20 actions (14.2 an hour). From tick receipt to decision: median 0.20 ms |
-| Orders | 20 MARKET BUYs at the line's limit, 11 Down and 9 Up. The venue accepted each one a median 140 ms after sending (range 54–1,064 ms); then every one ended `NotAccepted(NoMarketMatch)` at the venue's 150 ms delay |
-| Result | no fill, no position, net 0 |
+- **Common to the three runs:**
+  - the live wallet, with `pfmm live` (the maker) not running. Run 3 started at 201.81 USDT, run 2's −0.52 below the first two starts;
+  - the frozen `move_model.json`;
+  - the USER's caps, at research's proposal: 200 BUYs or 12 hours; 2–3 USDT a BUY; one BUY in flight; at most 2 positions; stop at a 20 USDT net loss (shares held to settlement count at 0);
+  - the stops: an unexpected venue answer, an order left resting, 5 s of feed silence, a clock bound over 1 ms.
+- **Receipts:** Tokyo's are appended to pmmmrust `docs/receipts/20261128_tokyo_chase_live_pilot_request/tokyo/README.md` (starts `84b6e44`, `5479eae`, `b6bad05`). The data is on `origin/data/tokyo-chase-stage1-20261128`.
 
-**Research's read** (11-29; pmmmrust `d82d21c`, FINDINGS `STAGE4_RUN1_READ_20261129_CLAUDE`):
-1. **No BUY matched, because Predict's price moved past the limit before the venue's match.**
-   - Shares were within the limit for all 20 BUYs at the decision, 10 at the venue's acceptance, and none at the match attempt (acceptance + 150 ms).
-   - The side moved the way the line bet in all 20, a median +11.0c by the match attempt.
-   - Nothing needs fixing in how the orders are sent.
-2. **The silence was the venue's.** This server's collector has no book frame stamped inside Tokyo's 5.9 s silence.
+**Run 2's two fills** (Tokyo's record; both Down):
+
+| | Fill 1 (06:02:42Z) | Fill 2 (06:18:27Z) |
+|---|---|---|
+| BUY | 5 shares at 33c, limit 40c | 9 shares at 23c, limit 24c |
+| Send → accepted; accepted → match | 193 ms; 151 ms | 101 ms; 168 ms |
+| Match → settlement notice | 3.21 s | 2.13 s |
+| SELL | 4.9 shares at 27c, decided 0.85 s after the notice | 8.82 shares at 22c, 0.30 s after |
+| SELL send → accepted | 31.6 ms | 31.8 ms |
+| Net | −0.353 USDT | −0.168 USDT |
+
+A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than bought.
+
+**Research's spot check of run 2** (11-29, scratch code on the raw record; FINDINGS `STAGE4_RUN2_REPORTED_20261129_CLAUDE`):
+- the files' hashes match Tokyo's `MANIFEST.sha256`;
+- Tokyo's counts, net, delays and tick → POST reproduce from `probe.jsonl`. Its p10 / p90 of 59 / 278 ms are median-unbiased quantiles;
+- the 46 act rows of `decisions.csv.gz` are the 46 BUYs' trigger ticks;
+- the venue-minus-Tokyo clock offset is bounded at −22.5 to +31.6 ms, by the latency budget's rule (the same code gives run 1's bound). So the true median send → acceptance is 78–132 ms.
+
+**What run 2 shows so far:**
+- **Acceptance was faster than in run 1, still slower than the probe's.** Median 109 against 140 ms, mean 135 against 227; the big-move probe's were 71 and 94.5.
+  - Run 1's read priced the line at +$28 over 7 days at run 1's delays, and +$210 at the probe's.
+  - The price at run 2's delays is part of the read.
+- **10 of 46 delays were past 173 ms** (12 past 160 ms). In run 1's read the per-delay price turned negative between 160 and 173 ms; 6 of run 1's 20 delays were past it.
+- **The line acted 42 times an hour,** three times run 1's 14.2 and the forward days' ~16. This is open: the decisions check will show whether research's model acts on the same rows.
+- **Our side is not where the time goes.** Tick receipt → POST took 0.2 ms in both runs. The BUY then waits about 110 ms for acceptance and the venue's 150 ms delay.
+  - Run 3's build cuts tick → decision over all decision points (median 205 → 92 µs on a 10-minute shadow) and a MARKET BUY's build and signature (144 → 36 µs).
+- **Lost at run 2's stop:** the probe has no SIGTERM handler. So there is no summary, the timed reads beside each create (kept for the end) are gone, and the gzip files have no trailer (the decision rows are readable to 07:02:17Z). Reads beside real creates are still unmeasured.
+
+**Run 1, research's read** (pmmmrust `d82d21c`, FINDINGS `STAGE4_RUN1_READ_20261129_CLAUDE`):
+1. **No BUY matched, because Predict's price moved past the limit before the venue's match.** Shares were within the limit for all 20 BUYs at the decision, 10 at the acceptance, and none at the match attempt (acceptance + 150 ms). The side moved the way the line bet in all 20, a median +11.0c by the match attempt.
+2. **The 5.9 s silence was the venue's.**
 3. **Every live decision reproduces** with research's frozen model (81,791 rows), and the 20 acts are the BUYs sent.
-4. **The price at this run's acceptance delays:** +$28 over the 7 forward days (3/7 days), with 4.6% of actions filled.
-   The mean acceptance was 227 ms, against the big-move probe's 94 ms, where the line priced +$210.
-   Break-even falls between 160 and 173 ms of acceptance; 6 of this run's 20 delays were past it. At moves like the big-move probe's, this run was accepted later (median 140 against 71 ms), which is open with Tokyo.
+4. **At run 1's acceptance delays** the line prices +$28 over the 7 forward days (3/7 days, 4.6% of actions filled), against +$210 at the big-move probe's.
 
-**Next:** the USER decides whether to run again (Tokyo's kept-open build `88988da` passes research's gate), and whether to keep the 5 s feed-silence stop.
+**Next:**
+1. **Research's read of run 2:** the stage-4 check below.
+   - `chase_pilot_read.py` holds run 1's receipt numbers and requires no fill. It also reads gzip strictly, so run 2 needs a v2.
+2. **Research's check of build `99309f8`.** Tokyo's replay of `shadow2h/` gives `f608e51`'s rows on all 243,422. Research's check needs a recording from the new build, such as run 3's `decisions.csv.gz`.
+3. **Run 3 should end on its caps or stops.** A signal would lose its summary and timed reads, as in run 2.
 
 ## Latency budget
 
@@ -72,7 +106,11 @@ From Tokyo's records (FINDINGS `LATENCY_BUDGET_20261129_CLAUDE`; medians). The d
 - **The big, variable hop:** Predict's order intake, which slows at Binance moves, exactly when the line trades. SELLs, sent about 2 s after their BUY's match once the shares settle, are fast in every run: 40 ms (quiet), 37 and 48 ms (after a move) round trip.
 - **What fills depend on:** send → acceptance. The line breaks even at about 160–173 ms, and the pilot's true send → acceptance was 86–163 ms.
 - **Tokyo's timed shadow** (11-29; FINDINGS `TIMED_READS_20261129_CLAUDE`): at the line's moves a plain read took 9.6 ms (warm 9.8). So the order's 115–185 ms at moves is Predict's order intake. The kept-open build `88988da` passes research's gate.
-- **Next:** the USER decides whether to run with orders on `88988da` (reads beside real creates, and the intake's time at moves across hours).
+- **Stage 4's run 2** (build `ae9ba8c`, which carries `88988da`; Tokyo's figures with research's spot check, not yet in the budget script's table):
+  - BUY send → HTTP answer 157 ms; send → accepted 109 ms (true 78–132); accepted → HTTP answer 41 ms; tick receipt → POST 0.20 ms (medians);
+  - the two SELLs accepted 31.6 and 31.8 ms after sending;
+  - match → settlement notice 3.21 and 2.13 s.
+- **Reads beside real creates are still unmeasured:** run 2's timed reads were lost at its stop (SIGTERM). Run 3 records them if it ends on its caps or stops.
 
 ## The frozen candidate
 
@@ -111,6 +149,9 @@ From Tokyo's records (FINDINGS `LATENCY_BUDGET_20261129_CLAUDE`; medians). The d
 | 11-29 | Stage 4 started (pmmmrust `84b6e44`) | the USER's go and caps | the 2026-11-29 blocks in HANDOFF |
 | 11-29 | Stage 4's first run (pmmmrust `d489282`) | stopped after 1.4 h by the feed-silence stop. 20 BUYs, all `NotAccepted(NoMarketMatch)` at the 150 ms delay; no fill | `STAGE4_RUN1_REPORTED_20261129_CLAUDE` |
 | 11-29 | Research's read of the first run (pmmmrust `d82d21c`) | the price moved past the limit before the match (20/20 the bet's way); the venue's silence; the decisions reproduce; at this run's delays +$28 (3/7) | `STAGE4_RUN1_READ_20261129_CLAUDE` |
+| 11-29 | Tokyo's timed-read shadow (pmmmrust `32b103f`; research `18f4073`) | a plain read at the line's moves takes 9.6 ms, so the order's time at moves is Predict's intake; build `88988da` passes the gate | `TIMED_READS_20261129_CLAUDE` |
+| 11-29 | Stage 4's second run (pmmmrust `5479eae`, `b6bad05`; data `4fa16d6`) | build `ae9ba8c`. 46 BUYs: 44 `NotAccepted(NoMarketMatch)`, 2 filled and sold, net −0.52 USDT; accepted a median 109 ms after sending. Stopped by Tokyo to restart on a faster build. Research's spot check: Tokyo's numbers reproduce | `STAGE4_RUN2_REPORTED_20261129_CLAUDE` |
+| 11-29 | Stage 4's third run started (pmmmrust `b6bad05`) | build `99309f8` (`995a2e9`, `99309f8`: our side's path cut; Tokyo's replay gives the same rows). Running | the same block |
 
 **Readings.** Each prices the frozen line on the forward days with measured Predict acceptance delays.
 - **R1** uses the 20 big-move delays, the same for every action.
@@ -132,9 +173,8 @@ They differ when the frame line decides on a provisional frame, an intermediate 
 | 2, 2b | research's export; research's pipeline on Tokyo's hour against the port | done (pmmmrust `9cc9321`, `ffc2101`) |
 | Port fixes | research's Predict path; decide at the frame | done (pmmmrust `3efb306`; checked `e1b80f2`) |
 | 3 | 2-hour live shadow, no orders | done 11-28 16:00–18:00Z; GO `14b25bf` |
-| 4 | signed pilot, small size | **first run stopped** 11-29 at about 02:39Z (feed-silence stop): 20 BUYs, none matched |
-| 4 check | research's read of the first run | done 11-29 (pmmmrust `d82d21c`) |
-| 4, again | a new run | the USER's call |
+| 4 | signed pilot, small size | run 1 (`f608e51`) stopped 11-29 at about 02:39Z on the feed-silence stop: 20 BUYs, none matched. Run 2 (`ae9ba8c`) stopped by Tokyo at 07:02Z: 46 BUYs, 2 filled, net −0.52 USDT. **Run 3 (`99309f8`) running** since 07:03Z |
+| 4 check | research's read of each run | run 1 done 11-29 (pmmmrust `d82d21c`); run 2 spot check only, the read pending; run 3 when its record lands |
 
 **The stage-4 check:**
 - the decisions against research's pipeline (`chase_tokyo_shadow.py`: convert, run, check);
@@ -183,7 +223,7 @@ Don't re-explore these without a new reason.
   - `chase_tokyo_shadow.py`, the pilot gate (commands in HANDOFF `SHADOW_GATE_20261128_CLAUDE`).
 
   Outputs that carry model values stay untracked (see `.gitignore`).
-- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `STAGE3_GATE_20261128_CLAUDE`, plus this line's
+- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `STAGE4_RUN2_REPORTED_20261129_CLAUDE`, plus this line's
   HANDOFF blocks and its `*_claude` STATUS keys from 11-25 on.
   - Blocks written before 2026-11-28 cite pre-rewrite hashes; map them with `commit_map_20261128.tsv`, then
     `commit_map_20261128_public.tsv`.
@@ -195,11 +235,13 @@ Don't re-explore these without a new reason.
   - `docs/receipts/20261128_tokyo_chase_port_fixes_request/`
 
   The data branches are `origin/data/tokyo-taker-timing-20261128`, `origin/data/tokyo-bigmove-acceptance-20261128` and
-  `origin/data/tokyo-chase-stage1-20261128`, which also holds the replay-fixes and stage-3 data.
+  `origin/data/tokyo-chase-stage1-20261128`, which also holds the replay-fixes, stage-3 and timed-shadow data and stage 4's
+  runs (`pilot1/`, `pilot2/`).
 
 ## Limits
 
 - **Before the pilot:** three Tokyo hours of port evidence (stage 1 and the 2-hour shadow) and one 7-day forward block.
 - **Unpriced moves:** the frame line's extra moves are not in the price. Pooled churn is 8 of 64; the stress puts R1 at +$166.
-- **Replays, not live:** every dollar figure above is a replay on the forward days with measured delays. Stage 4's first run is
-  the first live measurement: 20 BUYs and no fill. At its acceptance delays the replay fills 4.6% of actions.
+- **Replays, not live:** every dollar figure above is a replay on the forward days with measured delays. Stage 4's runs 1 and 2
+  are the live measurements so far: 66 BUYs, 2 fills, both lost (net −0.52 USDT). At run 1's acceptance delays the replay
+  fills 4.6% of actions; run 2's have not been priced yet.

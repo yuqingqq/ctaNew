@@ -1,3 +1,12 @@
+stage4_run2_reported_20261129_claude:
+  session: 4ea7711c
+  pmmmrust: {after: 18f4073, commits: [ae9ba8c, 5479eae, 995a2e9, 99309f8, b6bad05], data: 4fa16d6}
+  run2: {start_utc: '2026-11-29T05:57:20Z', stop_utc: '2026-11-29T07:02:41Z', build: ae9ba8c, stop: tokyo_sigterm_nothing_open_or_held, decision_rows_readable: 55627, acts: 46, buys: 46, not_matched: 44, filled_and_sold: 2, net_usdt: -0.522, send_to_accept_ms: {p50: 109.35, mean: 134.9, true_p50: [77.8, 131.8]}, clock_offset_bound_ms: [-22.5, 31.6], send_to_http_ms_p50: 156.5, tick_to_post_us_p50: 197.5, delays_past_ms: {'160': 12, '173': 10}}
+  run3: {start_utc: '2026-11-29T07:03:06Z', build: 99309f8, wallet_usdt: 201.81, state_at_b6bad05: running}
+  spot_check: {manifest_hashes: match, tokyo_numbers_reproduce: true, acts_are_buys: true, committed_code: false}
+  checked_by_research: spot_check_only
+  days_read: [tokyo_pilot_run2_20261129, tokyo_pilot_run1_20261129]
+  next: [research_reads_stage4_run2, research_checks_build_99309f8_on_a_recording, run3_ends_on_caps_or_stops]
 timed_reads_20261129_claude:
   session: 1622c91e
   script_commits: [a666e7498, 04983a7c3]
