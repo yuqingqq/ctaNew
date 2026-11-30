@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-30 16:19Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-30 17:36Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -100,6 +100,7 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
    - Public feeds arrive 1 s or more after the fill (Binance 1.0 s, OKX 1.2–1.9 s). A liquidation can label the sweep after a fire, but cannot trigger an order sent before the move, ours or the top taker's.
    - Binance liquidations fill 50–300 ms after each whole-second mark-price update (91% of 126 BTC / ETH). The moves after its ahead fires are not on that clock: 26.2% start in the window, against 26.6% after nearby moments (`LIQUIDATION_CLOCK_20261130_CLAUDE`, NOT_CLOCKED). Anticipating liquidations does not explain groups 1–2.
    - The direct label test on 12-01..12-05 stays as a low-prior confirmation: do the sweeps after its ahead fires carry a liquidation more often than other sweeps?
+8. **Predict's top taker stopped trading on 11-18 about 21Z** (no match records since). The Polymarket line is private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`.
 7. **Ask Predict whether any account or order type skips the 150 ms hold** (`HOLD_VISIBILITY_20261130_CLAUDE`). Held taker orders are not in the feed, so the top taker's acceptance is inferred from the hold. Without the hold it would be a fast reactor (about +10 ms after the move), not an anticipator.
 6. **Cross-venue flow, recorded from 11-30 10:02Z** (`data_collectors/xflow_recorder.py`, `ec238471e`; the USER's go): Binance BTCUSDC perp, COIN-M BTCUSD_PERP, Deribit BTC options trades, and Hyperliquid BTC trades with both addresses.
    - Added from 13:20Z (`3067657bd`): Binance spot BTCUSDT / BTCFDUSD / BTCUSDC, Upbit and Bithumb KRW-BTC, Aster BTCUSDT perp and Lighter BTC perp.
@@ -252,7 +253,7 @@ Don't re-explore these without a new reason.
   - `chase_tokyo_shadow.py`, the pilot gate (commands in HANDOFF `SHADOW_GATE_20261128_CLAUDE`).
 
   Outputs that carry model values stay untracked (see `.gitignore`).
-- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `PM_TAKERS_20261130_CLAUDE`, plus this line's
+- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `PM_CAPTURE_20261130_CLAUDE`, plus this line's
   HANDOFF blocks and its `*_claude` STATUS keys from 11-25 on.
   - Blocks written before 2026-11-28 cite pre-rewrite hashes; map them with `commit_map_20261128.tsv`, then
     `commit_map_20261128_public.tsv`.
