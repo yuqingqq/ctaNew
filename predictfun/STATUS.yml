@@ -1,3 +1,16 @@
+liquidation_sources_20261130_claude:
+  session: 4ea7711c
+  user: "你看一下除了tardis,我们能不能拿到一些liquidation来回测"
+  findings: LIQUIDATION_SOURCES_20261130_CLAUDE
+  recorder: {path: data_collectors/liquidation_recorder.py, commit: a9e90d8c9, unit: liquidation-collector.service, started_utc: '2026-11-30T02:24:25Z', out: data/liquidations/, selftest: pass, mutants_refused: 6}
+  past_days_free_source: {binance: none, binance_vision_um: none, binance_vision_cm_liquidationSnapshot: ends_2023, okx_rest_back_h: 22, bybit: none_and_blocked_here, deribit: {complete: true, liq_trades_20261101: 9, usd: 15480}}
+  public_after_fill_ms: {binance_forceOrder_E_minus_T_p50: 1004, binance_events: 139, okx_ws_recv_minus_ts_p50: 1859, okx_events: 38}
+  binance_trade_X_flags_liquidations: false
+  binance_forceOrder_path: routed_market_only
+  okx_backfill_records: {BTC-USDT: 2485, ETH-USDT: 2285, BTC-USD: 35, from_utc: '2026-11-29T04:04:08Z'}
+  reading: liquidations_can_label_sweeps_not_trigger_49ms_ahead
+  days_read: [deribit_public_trades_20261101]
+  next: [declare_item_b_label_test_before_read, read_after_5_complete_days_20261201_20261205, user_decides_tardis_for_past_days, optional_tokyo_records_bybit_allLiquidation]
 aggressor_sequence_20261129_claude:
   session: 4ea7711c
   user: "可以 先做a, 再commit request 让Tokyo做c"

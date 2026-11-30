@@ -1,3 +1,22 @@
+<!-- LIQUIDATION_SOURCES_20261130_CLAUDE -->
+## 2026-11-30 — taker, item b: no free source holds Binance liquidations for past days, and public liquidation feeds arrive 1 s or more after the fill. They can label sweeps, not trigger orders. Recorded from 11-30 02:24Z
+
+See FINDINGS LIQUIDATION_SOURCES (same date).
+- **Done:**
+  - the source check: Binance's WS, its trade stream's X field, Binance Vision, OKX REST and WS, Bybit, Deribit;
+  - `data_collectors/liquidation_recorder.py` (`a9e90d8c9`) as the user unit `liquidation-collector.service`, running since 11-30 02:24:25Z. It records Binance's all-market stream, and OKX's BTC-USDT, BTC-USD and ETH-USDT swaps backfilled from 11-29 04:04Z.
+- **Next:**
+  - Declare and commit item b's label test before its read: do the sweeps after the top taker's ahead fires carry a Binance liquidation more often than sweeps at look-alikes and at random moments?
+  - Read it after 5 complete recorded days (12-01..12-05).
+  - For past days, tardis or another vendor is the only route: the USER's call.
+  - Optional: Bybit's `allLiquidation` can only be recorded from Tokyo (blocked here).
+- **Watch-out:**
+  - Binance's `!forceOrder@arr` delivers only on the routed `/market` path. The legacy paths connect and stay silent.
+  - Binance keeps the latest liquidation per symbol per second: a label is complete as presence per second, not as a count.
+  - A span without an open connection (`conn.jsonl`), or a poll with `reached_known: false` (`polls.jsonl`), is a gap, never "no liquidations".
+  - Check the unit: `systemctl --user status liquidation-collector.service`.
+<!-- /LIQUIDATION_SOURCES_20261130_CLAUDE -->
+
 <!-- AGGRESSOR_SEQUENCE_20261129_CLAUDE -->
 ## 2026-11-29 — taker, item a (the USER's flow forecast): large-order sequences do not announce the sweep after the top taker's ahead fires; SEPARATES_ONLY (top-1% gain +1.4 points < 3); the 150 ms flow forecasts at Spearman 0.12. Item c: Tokyo asked whether the order intake is slow at moves because of the crowd (pmmmrust `365dc50`)
 

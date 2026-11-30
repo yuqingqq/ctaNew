@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-29 14:53Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-30 02:26Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -89,6 +89,10 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
    - Part 1 is read-only, on the existing records.
    - Part 2 sends non-filling probes around Binance moves; it needs the USER's go and caps.
    - If only the crowd's reaction slows the intake, an order sent ahead of a move gets the quiet 27 ms.
+5. **Liquidations (item b), recorded from 11-30 02:24Z** (`data_collectors/liquidation_recorder.py`, `a9e90d8c9`; FINDINGS `LIQUIDATION_SOURCES_20261130_CLAUDE`).
+   - No free source holds Binance liquidations for past days. tardis, or another vendor, is the only route there.
+   - Public feeds arrive 1 s or more after the fill (Binance 1.0 s, OKX 1.2–1.9 s). A liquidation can label the sweep after a fire, but cannot trigger an order 49 ms before the move, ours or the top taker's.
+   - The test, declared before its read: do the sweeps after its ahead fires carry a liquidation more often than other sweeps? It needs 5 complete recorded days (12-01..12-05).
 
 ## Latency budget
 

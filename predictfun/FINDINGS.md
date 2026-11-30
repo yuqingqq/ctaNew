@@ -1,3 +1,30 @@
+<!-- LIQUIDATION_SOURCES_20261130_CLAUDE -->
+## 2026-11-30 — taker, item b (liquidations): no free source holds Binance liquidations for past days, and every public liquidation feed arrives at least 1 s after the fill (Binance 1.0 s, OKX 1.2–1.9 s). A liquidation can label the sweep after the top taker's fire; it cannot be the trigger of an order that reaches Predict 49 ms before the move. Recorded from 11-30 02:24Z
+
+USER: "你看一下除了tardis,我们能不能拿到一些liquidation来回测". Checked from this host with short scratch listeners on public streams (no `run_light` job), and recorded from now on with `data_collectors/liquidation_recorder.py` (`a9e90d8c9`).
+
+| Source | Past days | Complete? | Public after the fill | From this host |
+|---|---|---|---|---|
+| Binance `!forceOrder@arr` (WS) | none | the latest order per symbol per second | E − o.T median 1,004 ms (q10 902; 139 events) | yes, but only on the routed `/market` path; the legacy `/stream` and `/ws` paths stay silent |
+| Binance `@trade` | — | no liquidation flag: X is MARKET, RPI or NA; 61 of 61 matched liquidations printed as MARKET or RPI in their own ms | — | yes |
+| Binance Vision | none for USD-M; COIN-M `liquidationSnapshot` ends in 2023 | — | — | yes |
+| OKX REST `liquidation-orders` | about 22 h back (oldest 11-29 04:04Z when read 11-30 01:58Z) | every filled order, ms `ts` (1,880 of 2,260 gaps under 1 s) | its WS pushes 1.2–1.9 s after `ts` (median 1,859 ms; 38 events) | yes |
+| Bybit `allLiquidation` (WS) | none | not checked | not measured | no: CloudFront 403 here; Tokyo could record it |
+| Deribit history API (trade `liquidation` flag) | all | every trade | — | yes; 11-01: 9 liquidation trades, $15,480, of 190,938: negligible |
+| tardis | yes | Binance's own stream: the latest per symbol per second, about 1 s late | — | — |
+
+- **No public feed can be the trigger.** The top taker's orders reach Predict a median 49 ms before the Binance move (TIMELINE). A liquidation is public 1 s or more after its fill. If the sweeps after its fires are liquidations, it predicts them or knows them privately; it does not read them. Our own trigger cannot use them either, beyond "a cascade has started".
+- **What the data can do:** label each sweep. A Binance liquidation's `o.T` is its fill ms, so a sweep carries a liquidation when one shares its ms and side. Binance's stream is complete as presence per symbol per second (it pushes one order whenever any happened), not as a count or size. OKX's REST is complete.
+- **Recorded from 11-30 02:24:25Z** (user unit `liquidation-collector.service`), under `data/liquidations/`:
+  - Binance's all-market stream, raw, with `recv_ns` before parsing;
+  - OKX BTC-USDT, BTC-USD and ETH-USDT swaps, polled every 10 min, backfilled from 11-29 04:04Z (BTC-USDT 2,485 records, ETH-USDT 2,285, BTC-USD 35);
+  - gaps are statuses: connection spans in `conn.jsonl`, and `polls.jsonl` flags a poll whose history ran out before the held records.
+  - Selftest: every writer end to end; six mutants refused.
+- **The test (to be declared and committed before its read):** on 5 complete recorded days (12-01..12-05), the share of the sweeps after the top taker's ahead fires that carry a Binance liquidation, against sweeps at look-alikes and at random moments. If they are not over-represented, item b closes.
+- **Side finding:** `@trade` marks fills against RPI orders (X = RPI: 2,348 of 341,101 trades over 5 min on 22 symbols) and masked prints (X = NA, p = q = 0). `collect_hf.py` drops X, so our tape cannot tell RPI fills apart.
+- **Days read:** no research tape. Public venue data only: Deribit's 11-01 trades (a consumed day) and the live streams.
+<!-- /LIQUIDATION_SOURCES_20261130_CLAUDE -->
+
 <!-- AGGRESSOR_SEQUENCE_20261129_CLAUDE -->
 ## 2026-11-29 — taker, the USER's order-flow forecast (item a): the rhythm of large aggressive orders does not announce the sweep after the top taker's ahead fires. Before them Binance has slightly fewer large trades than at look-alike moments (trees on 44 sequence inputs: AUC 0.54); the sweep after them is larger (median 1.20 vs 0.58–0.67 BTC) and arrives on a same-size series' schedule 0.1% of the time; at ordinary moments the inputs add +1.4 points to the top 1% (26.9% → 28.4%, 4/4 days), below the declared +3; the next 150 ms of net flow forecasts at Spearman 0.12 and ranks moves below the move model (top 1%: 17.6% vs 28.4%). Verdict SEPARATES_ONLY (declared rule)
 
