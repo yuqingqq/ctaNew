@@ -93,7 +93,7 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
      - At every $3.5 move the pilot's MARKET BUY was accepted in 50 ms and filled 35%. At the line's picks: 109–141 ms and 3.4%.
      - The line picks the crowded moves: 17–24 other takers around its sends against 7.
      - LIMIT is not faster; it fills more at the probe's moves.
-     - Next: Tokyo's proposed A-or-C pilot at the line's moves (research's replay check of the build; the USER's go and caps).
+     - Tokyo proposed an A-or-C pilot at the line's moves. Research's response (pmmmrust `f69bff3`): not recommended now. The USER decides, and research checks any build by replay first.
    - If only the crowd's reaction slows the intake, an order sent ahead of a move gets the quiet 27 ms.
 5. **Liquidations (item b), recorded from 11-30 02:24Z** (`data_collectors/liquidation_recorder.py`, `a9e90d8c9`; FINDINGS `LIQUIDATION_SOURCES_20261130_CLAUDE`).
    - No free source holds Binance liquidations for past days. tardis, or another vendor, is the only route there.
