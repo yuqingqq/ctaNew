@@ -1,3 +1,20 @@
+liquidation_clock_20261130_claude:
+  session: 4ea7711c
+  user: "Then how do we get these liquidation predictions? 我看有一些liquidation map, 这数据是怎么拿到的"
+  findings: LIQUIDATION_CLOCK_20261130_CLAUDE
+  script: {path: predictfun/reviews/take_reprice_20261125/liquidation_clock.py, v1: 3e477c7f8, v2: 37606a32b, committed_before_read: true}
+  result: predictfun/reviews/take_reprice_20261125/liquidation_clock_v2.json
+  supersedes: {file: liquidation_clock.json, reason: v1_negative_control_vacuous_one_group_empty}
+  clock: {markprice_push_E_mod_1000_ms: [0, 2], window_ms: [50, 300], recorder_isolated_btc_eth: 126, in_window: 0.913}
+  onsets: {fires: 1799, nearby: 1353, random_fire_days: 3473, fire_days: ['20261031', '20261101', '20261102']}
+  share_in_window: {fires: 0.2618, nearby: 0.2661, random: 0.2712, uniform: 0.25}
+  vs_nearby: {diff: -0.0043, p: 0.5445, days_higher: 1}
+  vs_random: {diff: -0.0094, p: 0.7772, days_higher: 0}
+  controls: {positive: {verdict: CLOCKED, diff: 0.1191, p: 0.001}, negative: {verdict: NOT_CLOCKED, diff: 0.015, p: 0.1668}}
+  verdict: NOT_CLOCKED
+  cpu_s: {reads: 1.4, selftests: 1.0}
+  days_read: ['20261023', '20261031', '20261101', '20261102', liquidation_recorder_20261130]
+  next: [recorder_label_test_20261201_20261205_low_prior, no_tardis_needed_for_item_b]
 liquidation_sources_20261130_claude:
   session: 4ea7711c
   user: "你看一下除了tardis,我们能不能拿到一些liquidation来回测"

@@ -1,3 +1,40 @@
+<!-- LIQUIDATION_CLOCK_20261130_CLAUDE -->
+## 2026-11-30 — taker, item b: Binance liquidations run on a clock (the mark price updates on each whole second; 91% of 126 BTC / ETH liquidations fill 50–300 ms after it), but the moves after the top taker's ahead fires are not on that clock: 26.2% of them start in the window, against 26.6% after nearby moments and 27.1% after random ones (uniform 25%). NOT_CLOCKED: anticipating liquidations does not explain its groups 1–2
+
+[liquidation_clock_v2](reviews/take_reprice_20261125/liquidation_clock_v2.json) (script `liquidation_clock.py`: v1 `3e477c7f8`, v2 `37606a32b`, each committed before its read). USER: "Then how do we get these liquidation predictions? 我看有一些liquidation map, 这数据是怎么拿到的".
+
+- **The clock (forward data, 11-30):**
+  - Binance's markPrice@1s pushes at E mod 1000 = 0–2 ms (300 pushes; only on the routed `/market` path).
+  - Liquidations fill right after it. Of the recorder's isolated BTCUSDT / ETHUSDT liquidations (E − o.T ≥ 900 ms, so the pushed order was its window's first), 91% of 126 filled 50–300 ms into the second (BTC median 132 ms). The window [50, 300) ms was fixed from these alone.
+  - Mark-price stop orders trigger on the same clock.
+- **The test, four consumed days (fires on 10-31, 11-01 and 11-02 only):**
+  - Units: unique move onsets (the first best-price change their way, bookTicker E).
+  - Fires sharing an onset count once: 2,709 moved fires give 1,799 onsets. Nearby moments give 1,353 onsets, random moments on the fire days 3,473.
+
+| Onsets after | n | Share in [50, 300) ms | Difference | p (1,000 within-day permutations) | Fire days higher |
+|---|---:|---:|---:|---:|---:|
+| its ahead fires | 1,799 | 26.2% | — | — | — |
+| nearby moments (the same fires ±5–30 s) | 1,353 | 26.6% | −0.4 points | 0.54 | 1 of 3 |
+| random moments | 3,473 | 27.1% | −0.9 points | 0.78 | 0 of 3 |
+
+- **Controls:**
+  - Positive: 20% of the fire onsets moved to recorded liquidation phases gives CLOCKED at +11.9 points, p 0.001.
+  - Negative: random onsets split in two gives +1.5 points, p 0.17, NOT_CLOCKED.
+  - v1's negative control split nearby at the fire size, which left one group empty. Its difference was NaN and could never flag. v2 refuses an empty group or a non-finite difference, and v1's json stays as provenance. The real test's numbers are the same in both.
+- **The phases are flat:**
+  - The fire onsets' 50 ms bins are 4.3–6.3% (5% each if uniform), and so are nearby and random.
+  - The fires' own times are flat too (Predict's clock).
+  - Mark-clock flow drives few Binance moves at this scale: 1 point above 25% is about 1.5% of moves.
+- **Reading:**
+  - The sweep after its ahead fires is not liquidation- or stop-timed. So predicting liquidations, from a liquidation map or from the mark price, does not reach its groups 1–2.
+  - Hyperliquid's liquidations follow its own oracle, not this clock. The USER's nine-venue report found no venue, Hyperliquid included, moving first at its fires.
+- **Limits:**
+  - The onset is the first best-price change. A sweep preceded by a cancel in the previous second would start outside the window and dilute an effect. The fire bins show no bump at 50–300 ms at all.
+  - The window comes from one night (126 events). The mechanism, a whole-second mark update, does not depend on volatility.
+- **Next:** the recorder keeps running for item b's direct label test on 12-01..12-05. It is a cheap confirmation with a low prior now; tardis is not needed for it. CPU: reads 0.7 s each, selftests 0.5 s.
+- **Days read:** 20261023, 20261031, 20261101, 20261102 (consumed; the derived points table only) and the recorder's 11-30 liquidations.
+<!-- /LIQUIDATION_CLOCK_20261130_CLAUDE -->
+
 <!-- LIQUIDATION_SOURCES_20261130_CLAUDE -->
 ## 2026-11-30 — taker, item b (liquidations): no free source holds Binance liquidations for past days, and every public liquidation feed arrives at least 1 s after the fill (Binance 1.0 s, OKX 1.2–1.9 s). A liquidation can label the sweep after the top taker's fire; it cannot be the trigger of an order that reaches Predict 49 ms before the move. Recorded from 11-30 02:24Z
 

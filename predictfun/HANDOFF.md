@@ -1,3 +1,16 @@
+<!-- LIQUIDATION_CLOCK_20261130_CLAUDE -->
+## 2026-11-30 — taker, item b: Binance liquidations fill 50–300 ms after each whole-second mark-price update, but the moves after the top taker's ahead fires are not on that clock (26.2% in the window vs 26.6% nearby). NOT_CLOCKED
+
+See FINDINGS LIQUIDATION_CLOCK (same date).
+- **Done:** `liquidation_clock.py` v1 (`3e477c7f8`) and v2 (`37606a32b`), each committed before its read. The result is `liquidation_clock_v2.json`; v1's json is kept as provenance.
+- **Next:**
+  - Anticipating liquidations does not explain groups 1–2. The recorder keeps running for the direct label test on 12-01..12-05, as a low-prior confirmation.
+  - No tardis purchase is needed for item b.
+- **Watch-out:**
+  - v1's negative control was vacuous: one group was empty and NaN never flags. Every comparison helper must refuse empty groups and non-finite statistics.
+  - The top taker's fires in `public_score3_points` are on 10-31, 11-01 and 11-02 only; 10-23 holds random moments.
+<!-- /LIQUIDATION_CLOCK_20261130_CLAUDE -->
+
 <!-- LIQUIDATION_SOURCES_20261130_CLAUDE -->
 ## 2026-11-30 — taker, item b: no free source holds Binance liquidations for past days, and public liquidation feeds arrive 1 s or more after the fill. They can label sweeps, not trigger orders. Recorded from 11-30 02:24Z
 
