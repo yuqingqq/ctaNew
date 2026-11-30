@@ -25,7 +25,13 @@ Declared before the read. The window comes from the recorder only; no fire or mo
 Reading: CLOCKED means its ahead signal precedes mark-clock moves (liquidations or mark-price stops) more than the moves around it; the
 forward label test with recorded liquidations (FINDINGS LIQUIDATION_SOURCES) then tells which. NOT_CLOCKED means its sweeps are no more
 mark-timed than the moves around them, and liquidation prediction is unlikely to explain its groups 1-2.
-Consumed days only (10-23, 10-31, 11-01, 11-02): reads the derived points table, no raw tape.
+Consumed days only (10-23, 10-31, 11-01, 11-02): reads the derived points table, no raw tape. The top taker's fires are on 10-31,
+11-01 and 11-02 only (10-23 holds random moments), so the days clause needs all three fire days higher.
+
+v2 (2026-11-30, after v1's read; supersedes liquidation_clock.json, which stays as provenance). v1's negative control split the nearby
+onsets (1,353) at the fire size (1,799): one group was empty, its difference NaN, and NaN can never flag, so that control was vacuous.
+v2 splits the random onsets of the fire days instead, and the test refuses an empty group or a non-finite difference. The random
+comparison is restricted to the fire days. The rest is unchanged: window, statistic, null, verdict rule, positive control.
 
 Usage: PF_SLOT=claude predictfun/research/run_light.sh liqclock -- python3 predictfun/reviews/take_reprice_20261125/liquidation_clock.py
        selftest | read
@@ -43,7 +49,7 @@ H = Path(__file__).resolve().parent
 REPO = H.parents[2]
 P3 = REPO / 'data/predict_fun/research/take_reprice_20261125/public_score3_points.parquet'
 REC = REPO / 'data/liquidations/binance_forceOrder'
-OUT_JSON = H / 'liquidation_clock.json'
+OUT_JSON = H / 'liquidation_clock_v2.json'
 DAYS = ['20261023', '20261031', '20261101', '20261102']
 W_LO, W_HI, HIT = 50., 300., 300.
 N_NULL, MIN_DIFF, P_MAX, MIN_DAYS = 1000, .05, .01, 3
@@ -89,8 +95,10 @@ def test(A, B, rng, n_null=N_NULL):
     days = np.concatenate([A.day.to_numpy(), B.day.to_numpy()])
     w = np.concatenate([in_w(A.onset.to_numpy()), in_w(B.onset.to_numpy())]).astype(float)
     lab = np.concatenate([np.ones(len(A), int), np.zeros(len(B), int)])
+    require(len(A) > 0 and len(B) > 0, f'a group is empty: {len(A)} / {len(B)}')
     sa, sb, per = shares(days, w, lab)
     diff = sa - sb
+    require(np.isfinite(diff), f'difference not finite: {sa} / {sb}')
     idx = [np.flatnonzero(days == d) for d in np.unique(days)]
     null = np.empty(n_null)
     for k in range(n_null):
@@ -144,10 +152,13 @@ def read():
     require(sorted(P.day.unique()) == DAYS, f'days {sorted(P.day.unique())} differ from the consumed four')
     O, st = onsets(P)
     F, N, R = O['fire'], O['nearby'], O['random']
+    fire_days = sorted(F.day.unique())
+    R = R[R.day.isin(fire_days)].reset_index(drop=True)
     # controls first: the test must find planted mark-clock onsets and must not find a random split
     pos = test(with_phases(F, ph, CTRL_SHARE, rng), N, rng)
-    perm = rng.permutation(len(N))
-    neg = test(N.iloc[perm[:len(F)]], N.iloc[perm[len(F):]], rng)
+    require(len(R) > len(F), f'random onsets on the fire days ({len(R)}) do not exceed the fires ({len(F)})')
+    perm = rng.permutation(len(R))
+    neg = test(R.iloc[perm[:len(F)]], R.iloc[perm[len(F):]], rng)
     require(pos['verdict'] == 'CLOCKED', f'positive control not detected: {pos}')
     require(neg['verdict'] == 'NOT_CLOCKED', f'negative control flagged: {neg}')
     vs_near, vs_rand = test(F, N, rng), test(F, R, rng)
@@ -157,7 +168,8 @@ def read():
         window_ms=[W_LO, W_HI], uniform_share=round((W_HI - W_LO) / 1000., 3),
         recorder=dict(isolated_btc_eth=len(ph), all_btc_eth=n_rec, in_window=round(float(in_w(ph).mean()), 3),
                       as_of_ms=int(t_rec)),
-        statuses=st, controls=dict(positive=pos, negative=neg),
+        statuses=st, fire_days=fire_days, random_onsets_on_fire_days=len(R), controls=dict(positive=pos, negative=neg),
+        supersedes='liquidation_clock.json (v1: its negative control was vacuous, one group empty)',
         vs_nearby=vs_near, vs_random=vs_rand, verdict=vs_near['verdict'],
         hist50=dict(fire=hist50(F.onset.to_numpy()), nearby=hist50(N.onset.to_numpy()), random=hist50(R.onset.to_numpy()),
                     recorder_btc_eth=hist50(ph), fire_t_predict_clock=hist50(P.t[P.kind == 'fire'].to_numpy())),
@@ -210,6 +222,12 @@ def selftest():
     except SystemExit as e:
         require('without a move within 300 ms' in str(e), f'wrong refusal: {e}')
     require(in_w(np.array([1049.9, 1050., 1299.9, 1300.]).astype(float)).tolist() == [False, True, True, False], 'window edges')
+    # known-bad: an empty group is refused, never read as "not clocked"
+    try:
+        test(frame(100, days), frame(100, days).iloc[:0], rng, 10)
+        require(False, 'an empty group was accepted')
+    except SystemExit as e:
+        require('a group is empty' in str(e), f'wrong refusal: {e}')
     print('selftest ok')
 
 
