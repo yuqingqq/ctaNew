@@ -1,3 +1,34 @@
+<!-- FIRE_CLOCK_CORRECTION_20261130_CLAUDE -->
+## 2026-11-30 — taker, correction (the USER's question on the venue's delays): our fire time t = settlement − 184 ms sits 33 ms before the top taker's `Accepted`, not at it. Tokyo's own fills put the match at `Accepted` + 151 ms exactly, quiet or after moves, so the extra 34 ms we subtracted is not a match lag. The variable delay is before `Accepted` (send → `Accepted` 22–27 ms quiet, 71–206 ms for BUYs after moves, rising with other takers' orders). With a quiet intake its send is about t + 8 ms, so the studies at t stand. On the acceptance axis its group-2 orders are accepted a median 16 ms before the move (not 49) and match at about +135 ms (not +101)
+
+USER: "Smart taker发射的时间我们这里估计可能不准 因为predict在accept的时候会有一些延迟 加上matching等因素的延迟 ... 我们估计的时候有没有算上这些延迟". No new data read: Tokyo's receipts (pmmmrust `20261128_tokyo_taker_timing_request`, `20261128_tokyo_bigmove_acceptance_request`, and `20261129_tokyo_order_intake_load_request` at `103bad5`) and published numbers.
+
+- **What t is:** every study from STATE_VALUE on uses a = settlement-id time − 150 − c, with c = 34 ms. This covers fire_breakdown, public_score*, signal_vs_noise, aggressor_sequence, liquidation_clock and TIMELINE. c is fire_events' median of fire − M50 on websocket-timed first legs, where M50 = the first fill's websocket time − 50 − 150 ms (an older convention). It is not a measured match lag.
+- **What Tokyo measured on our own orders (11-28, 33 fills):**
+  - The settlement id comes 150–152 ms after `Accepted` (median 151) on every fill: quiet BUYs, BUYs after moves and SELLs.
+  - Unmatched orders end at `Accepted` + 150–175 ms.
+  - The settlement id equals the wallet's `orderTransactionSubmitted`. The hold starts at `Accepted` and the match is at its end.
+  - So a = `Accepted` − 33 ms.
+- **The variable delay is before `Accepted`** (send → `Accepted`; Tokyo Part 1, 273 orders):
+  - 22–27 ms quiet; Part 2's probes at moves 40 ms (first run, n 14); chase BUYs after moves 71–141 ms.
+  - In moves ≥ $3.5 / 100 ms it rises 98 → 135 → 206 ms across thirds by other takers' count (partial +0.39 given the move): load from others' reactions.
+  - The top taker's send = its `Accepted` − its own intake, which we cannot see.
+- **What stands:**
+  - Its group-2 orders are accepted before the move, ahead of the crowd. With a quiet intake its send is about `Accepted` − 25 = t + 8 ms, so the two errors nearly cancel and t is a fair proxy of its send.
+  - The groups (a move or none in the 300 ms before t), the features at t, the look-alikes and every "public data cannot tell which fires move" result. t is at about its send, and a slower intake only moves its send earlier.
+  - LIQUIDATION_CLOCK reads the onset on Binance's clock; AGGRESSOR_SEQUENCE's windows end at t. Both are unaffected.
+- **What changes (acceptance = t + 33):**
+  - **Group 2 (2,709):** the move comes a median 49 ms after t, which is 16 ms after its acceptance (middle half: acceptance 61 ms before to 16 ms after the move). Its match is at about +135 ms, after Predict makers' median pull at +84 ms (timed on Predict's book feed).
+  - **TIMELINE's race** read "the top taker arrives −49 and matches +101; we arrive +34.5 on a 22 ms path, 83.5 ms behind". It becomes:
+    - the top taker accepted at −16 and matched at +135;
+    - us (pilots: decision at +12.5, then send → `Accepted` 109–141 ms) accepted at about +120 to +155 and matched at +270 to +305: 135–170 ms behind.
+  - **Group 3** (a move began a median 28 ms before t, so 61 ms before its acceptance): sent about 36 ms after the move with a quiet intake, or before it with a crowd-slowed one. Part 2's delay curve around onsets decides which.
+  - **FIRE_TIMING's "arrival" axis is t:** Binance's far-side cancels and the emptied level peak about 14 ms after t, near its send and 19 ms before its acceptance.
+- **Also:**
+  - Tokyo Part 1 timed other takers with the same a. Its `Accepted` ± 100 ms window therefore sits 33 ms early; the ± 300 ms counts barely change.
+  - Not checked: how Predict's book-feed stamps align with the settlement clock.
+<!-- /FIRE_CLOCK_CORRECTION_20261130_CLAUDE -->
+
 <!-- LIQUIDATION_CLOCK_20261130_CLAUDE -->
 ## 2026-11-30 — taker, item b: Binance liquidations run on a clock (the mark price updates on each whole second; 91% of 126 BTC / ETH liquidations fill 50–300 ms after it), but the moves after the top taker's ahead fires are not on that clock: 26.2% of them start in the window, against 26.6% after nearby moments and 27.1% after random ones (uniform 25%). NOT_CLOCKED: anticipating liquidations does not explain its groups 1–2
 

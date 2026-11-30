@@ -1,3 +1,16 @@
+<!-- FIRE_CLOCK_CORRECTION_20261130_CLAUDE -->
+## 2026-11-30 — taker, correction: our fire time t = settlement − 184 ms is the top taker's `Accepted` − 33 ms. Tokyo's fills put the match at `Accepted` + 151 ms. With a quiet intake t is about its send, so the studies stand; its group-2 orders are accepted 16 ms before the move, not 49
+
+See FINDINGS FIRE_CLOCK_CORRECTION (same date).
+- **Done:** the correction, from Tokyo's receipts (33 own fills on 11-28; intake Part 1 at pmmmrust `103bad5`). No data read.
+- **Next:**
+  - Read Part 2 when Tokyo pushes it: the intake delay against the time to the nearest Binance onset. It decides whether group 3 was sent before the move.
+  - Research's reads of pilot run 3 (Tokyo `103bad5`: 145 BUYs, 5 filled, net +0.458 USDT) and of run 2 are owed.
+- **Watch-out:**
+  - Timing constants: settlement id = `Accepted` + 151 ms (match); `Accepted` = send + intake (variable).
+  - Any new study placing the top taker in time should say which axis it uses: t, acceptance (t + 33) or send (t + 8 with a quiet intake).
+<!-- /FIRE_CLOCK_CORRECTION_20261130_CLAUDE -->
+
 <!-- LIQUIDATION_CLOCK_20261130_CLAUDE -->
 ## 2026-11-30 — taker, item b: Binance liquidations fill 50–300 ms after each whole-second mark-price update, but the moves after the top taker's ahead fires are not on that clock (26.2% in the window vs 26.6% nearby). NOT_CLOCKED
 

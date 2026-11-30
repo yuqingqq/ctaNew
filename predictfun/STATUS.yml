@@ -1,3 +1,18 @@
+fire_clock_correction_20261130_claude:
+  session: 4ea7711c
+  user: "Smart taker发射的时间我们这里估计可能不准 因为predict在accept的时候会有一些延迟 加上matching等因素的延迟 ... 我们估计的时候有没有算上这些延迟"
+  findings: FIRE_CLOCK_CORRECTION_20261130_CLAUDE
+  sources: {pmmmrust: [20261128_tokyo_taker_timing_request, 20261128_tokyo_bigmove_acceptance_request, 103bad5_intake_part1]}
+  tokyo_own_fills: {n: 33, settlement_minus_accepted_ms: [150, 152], median: 151, after_moves_too: true}
+  research_t: settlement_minus_184_equals_accepted_minus_33
+  c_34ms: m50_convention_not_a_match_lag
+  send_to_accepted_ms: {quiet: [22, 27], probes_at_moves_run1: 40, chase_buys_after_moves: [71, 141], bigmove_takers_tertiles: [98, 135, 206]}
+  top_taker_group2_ms_from_move: {t: -49, accepted: -16, matched: 135, send_if_quiet_intake: -41}
+  us_pilots_ms_from_move: {accepted: [120, 155], matched: [270, 305], behind_top_taker: [135, 170]}
+  stands: [groups, features_at_t, lookalikes, public_data_cannot_tell, liquidation_clock, aggressor_sequence]
+  open: [group3_sent_before_or_after_move_needs_part2_curve, predict_book_clock_vs_settlement_clock]
+  days_read: []
+  next: [read_part2_when_pushed, research_read_pilot3, research_read_run2]
 liquidation_clock_20261130_claude:
   session: 4ea7711c
   user: "Then how do we get these liquidation predictions? 我看有一些liquidation map, 这数据是怎么拿到的"

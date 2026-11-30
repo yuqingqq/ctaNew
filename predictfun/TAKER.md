@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-30 04:24Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-30 06:25Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -84,14 +84,15 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
    - `chase_pilot_read.py` holds run 1's receipt numbers and requires no fill. It also reads gzip strictly, so run 2 needs a v2.
 2. **Research's check of build `99309f8`.** Tokyo's replay of `shadow2h/` gives `f608e51`'s rows on all 243,422. Research's check needs a recording from the new build, such as run 3's `decisions.csv.gz`.
    - Research's read of the code diff from `88988da`: the decision code (`crates/pf-engine`) is unchanged. `chase_line.rs` changes only how rows are written; the rest is the order path (`probe/`, `pf-exec`, `pf-venue`).
-3. **Run 3 should end on its caps or stops.** A signal would lose its summary and timed reads, as in run 2.
+3. **Run 3 ended** (Tokyo `103bad5`): 12 h on `99309f8`, 145 BUYs, 5 filled and sold, net +0.458 USDT. Research's read is owed.
 4. **Tokyo's intake-load test** (the USER's item c; request pmmmrust `365dc50`): is Predict's order intake slow at moves because everyone reacts at once?
-   - Part 1 is read-only, on the existing records.
-   - Part 2 sends non-filling probes around Binance moves; it needs the USER's go and caps.
+   - Part 1 (Tokyo `103bad5`, 273 orders): at a given move the delay rises with other takers' orders in the same market. In moves ≥ $3.5 / 100 ms it goes 98 → 135 → 206 ms across thirds by taker count (partial +0.39). Tokyo's reading: load from others' reactions.
+   - Part 2 (non-filling probes, on the USER's go of 11-29): the first run stopped at probe 96 on an order left `OPEN` without `Accepted`. The second ran 01:45–~04:40Z on 11-30; its records are not pushed yet. Research reads the delay against the time to the nearest onset.
+   - Its probes at moves took 40 ms (first run, n 14) against 71–141 ms for chase BUYs. If that holds, orders that can match may face more delay than the probes measure.
    - If only the crowd's reaction slows the intake, an order sent ahead of a move gets the quiet 27 ms.
 5. **Liquidations (item b), recorded from 11-30 02:24Z** (`data_collectors/liquidation_recorder.py`, `a9e90d8c9`; FINDINGS `LIQUIDATION_SOURCES_20261130_CLAUDE`).
    - No free source holds Binance liquidations for past days. tardis, or another vendor, is the only route there.
-   - Public feeds arrive 1 s or more after the fill (Binance 1.0 s, OKX 1.2–1.9 s). A liquidation can label the sweep after a fire, but cannot trigger an order 49 ms before the move, ours or the top taker's.
+   - Public feeds arrive 1 s or more after the fill (Binance 1.0 s, OKX 1.2–1.9 s). A liquidation can label the sweep after a fire, but cannot trigger an order sent before the move, ours or the top taker's.
    - Binance liquidations fill 50–300 ms after each whole-second mark-price update (91% of 126 BTC / ETH). The moves after its ahead fires are not on that clock: 26.2% start in the window, against 26.6% after nearby moments (`LIQUIDATION_CLOCK_20261130_CLAUDE`, NOT_CLOCKED). Anticipating liquidations does not explain groups 1–2.
    - The direct label test on 12-01..12-05 stays as a low-prior confirmation: do the sweeps after its ahead fires carry a liquidation more often than other sweeps?
 
@@ -219,7 +220,7 @@ Don't re-explore these without a new reason.
 | 11-10..24 | Takes seen from the maker line's studies | descriptive. About a quarter of the top makers' edge is their own taking (B12d), on the thin side of a lopsided Predict book that has started to move (B12e). Pure takers lost $427,378 over 10-24..27 (`reviews/maker_trace_20261122/CONCLUSION.md`) | HANDOFF 2026-11-11 B12d / B12e; the 11-23 TAKE-LOGIC blocks |
 | 11-25 | Signal take; take + maker exit | positive in replay. Under the venue's 150 ms taker speed bump, the venue-matched comparison loses (`c3ee8b5f1`) | `TAKE_EXIT_VENUE_20261125_CLAUDE`, `TAKE_SIGNAL_…`, `SIGNAL_TAKE_REPLAY_…`, `TAKE_EXIT_*` |
 | 11-25 | Re-pricing and stream triggers | the winners' rule makes entries positive, but we win too few races and the exit leaks; stream triggers don't pay | `TAKE_REPRICE_20261125_CLAUDE`, `TAKE_STREAM_20261125_CLAUDE` |
-| 11-25..26 | The winning takers' signal | Binance futures order-book dynamics in a quiet market; their orders reach Predict ~49 ms before the Binance move. Public data doesn't reproduce it. Taking at the public score's top 1% loses (−1.12 c/sh at 1 s) | `WINNERS_SUMMARY_20261126_CLAUDE`, `TIMELINE_…`, `SCORE_REPLAY_20261126_CLAUDE` |
+| 11-25..26 | The winning takers' signal | Binance futures order-book dynamics in a quiet market; their orders are accepted ~16 ms before the Binance move, sent ~40 ms before it with a quiet intake (corrected 11-30, `FIRE_CLOCK_CORRECTION_20261130_CLAUDE`). Public data doesn't reproduce it. Taking at the public score's top 1% loses (−1.12 c/sh at 1 s) | `WINNERS_SUMMARY_20261126_CLAUDE`, `TIMELINE_…`, `SCORE_REPLAY_20261126_CLAUDE` |
 | 11-26 | A model trained on the take's own outcome | finds no paying takes; it memorises (in-sample top 1% +0.99c, unseen day −0.04c) | `TAKE_MODEL_20261126_CLAUDE`, `…_INSAMPLE`, `…_WHY` |
 | 11-26 | Exits for those takes | no exit rescues the entry | `EXIT_OPTIONS_20261126_CLAUDE` |
 | 11-27 | Cheap-side edge | withdrawn: it was the 'complete'-market selection. On all markets, cheap sides lose | `CHEAP_SIDE_ALL_20261127_CLAUDE` |
