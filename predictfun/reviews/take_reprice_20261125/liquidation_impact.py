@@ -53,6 +53,8 @@ def tape(kind):
     parts = []
     for h in range(H_LO, H_HI + 1):
         fn = RAW / f'{kind}/BTCUSDT/{DAY}_{h:02d}.csv.gz'
+        if not fn.exists() and h == H_HI:            # the collector's current hour is plain until it rotates; only its first 10 s are used
+            fn = RAW / f'{kind}/BTCUSDT/{DAY}_{h:02d}.csv'
         require(fn.exists(), f'missing {kind} hour {h:02d}')
         parts.append(pd.read_csv(fn, header=None, usecols=cols[0], names=cols[1]))
     return pd.concat(parts, ignore_index=True)
