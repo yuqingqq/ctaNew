@@ -1,3 +1,27 @@
+<!-- HOLD_VISIBILITY_20261130_CLAUDE -->
+## 2026-11-30 — taker: Predict's book feed does not show held taker orders, so the top taker's acceptance times cannot be read anywhere we know. Every send time we inferred for it assumes its orders wait the 150 ms hold as ours do. If they do not, it is a fast reactor (about +10 ms after the move, with a crowded intake), not an anticipator. The timing data fit both readings
+
+USER: "除此以外 还有可能他们有什么信息". Script `held_visible.py` (run once; Tokyo's Part 2 records, data branch `7b4f052`).
+
+- **The check:** Tokyo's 5,541 Part 2 probes were MARKET BUYs of 50 shares at 2c, `Accepted`, held 150 ms, then ended `NoMarketMatch`. During each hold, the probe's 50 shares at its price appeared:
+  - in `settlementsPending`: 0 times;
+  - in the regular book: 29 times (0.5%, about the rate other traders' changes at 2c / 98c give: the book's size there rose in 3.3% of holds).
+  
+  Held taker orders are not shown.
+- **Why it matters:** we see the top taker only in its match records. The settlement id is its match time, and Tokyo measured `Accepted` + 151 ms on our own orders. Its acceptance is therefore inferred, not observed.
+- **If its orders skip the hold:**
+  - It is accepted about 1 ms before its settlement, a median 134 ms after the Binance move for group 2.
+  - With a crowded intake like our pilots' (109–141 ms), its send would be about +10 ms after the move. Our 11-28 probes sent within 1 ms of the onset.
+  - That reading explains:
+    - why public data at t (about 150 ms before such a send) cannot tell which fires move;
+    - why the sweep "follows" its fire;
+    - why several top takers race for the same stale quotes within tens of ms.
+- **If it waits the hold:** the anticipation picture stands (TIMELINE_V2: sent about 40 ms before the move with a quiet intake).
+- **Both fit the timing data:** the modal settlement is about 170 ms after the move either way. In the hold reading that is 151 + 26 − a small lead; in the no-hold reading, a fast reaction plus a crowded intake.
+- **Not known:** whether Predict lets any account or order type skip `speedBump.delayMs`. Public sources found nothing (searched 11-30). Other venues differ: Crypto.com exempts professional market makers from its sports-bet delay; Deribit's speed bump has no exemptions.
+- **Next:** ask Predict directly; the USER or Tokyo can. Until then, every "anticipation" result about the top taker carries this premise.
+<!-- /HOLD_VISIBILITY_20261130_CLAUDE -->
+
 <!-- LIQUIDATION_IMPACT_20261130_CLAUDE -->
 ## 2026-11-30 — taker, what a Binance liquidation does (exploratory, one partial day): BTCUSDT liquidations were small (a median 0.03 BTC sweep at the fill) and sat in 8 of 1,752 big onsets (0.46%). The price does not follow them: matched sweeps of the same size and run-up continue (+$2.5 at 10 s), liquidations revert (−$3.0); after the public message arrives, the price drifts back −$1.0 at 3 s and −$3.9 at 10 s. Liquidations do not look like what drives the moves the top taker catches
 

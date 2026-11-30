@@ -1,3 +1,12 @@
+hold_visibility_20261130_claude:
+  session: 4ea7711c
+  user: "除此以外 还有可能他们有什么信息"
+  findings: HOLD_VISIBILITY_20261130_CLAUDE
+  script: predictfun/reviews/take_reprice_20261125/held_visible.py
+  data: {pmmmrust_data_branch: tokyo-order-intake-20261129, commit: 7b4f052, probes_checked: 5541}
+  held_orders_visible: {settlements_pending: 0, regular_book_coincidences: 29}
+  open_premise: top_taker_subject_to_150ms_hold_unverified
+  next: [ask_predict_about_speed_bump_exemptions]
 xflow_recorder_20261130_claude:
   session: 4ea7711c
   user: "我们从现在先开始记录这些数据"
