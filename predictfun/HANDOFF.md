@@ -1,3 +1,14 @@
+<!-- LIQUIDATION_IMPACT_20261130_CLAUDE -->
+## 2026-11-30 — taker, what a liquidation does (exploratory, 11-30 02:25–08:00Z): small, in 0.46% of big onsets, followed by reversion, not continuation. It does not look like what drives the top taker's sweeps
+
+See FINDINGS LIQUIDATION_IMPACT (same date).
+- **Done:** `liquidation_impact.py` (`b60b63f16`, loader fix `f48e2905f`) and its result `liquidation_impact.json`. 11-30 is consumed for the taker line.
+- **Next:**
+  - The label test on 12-01..12-05 (busier hours, the top taker's own sweeps).
+  - For "flow elsewhere": the USER's tardis on the fire days (10-31, 11-01, 11-02) for the products not in the nine-venue report. These are Binance BTCUSDC perp, COIN-M BTCUSD_PERP, Deribit and Binance BTC options trades, and Hyperliquid trades with their addresses.
+- **Watch-out:** one quiet partial day. Liquidations in a sell-off are larger and may behave differently.
+<!-- /LIQUIDATION_IMPACT_20261130_CLAUDE -->
+
 <!-- SWEEP_START_20261130_CLAUDE -->
 ## 2026-11-30 — taker: the order-form test is requested from Tokyo (pmmmrust `c9352dc`, the USER's go). The first print of a Binance sweep is not a faster signal at a usable precision (≥ 50% of the far level: 52%, 4 ms ahead); the top taker's fires mostly have none; its corrected times are not on the mark clock
 

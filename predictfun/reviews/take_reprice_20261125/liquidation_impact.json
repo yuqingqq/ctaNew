@@ -1,0 +1,144 @@
+{
+ "question": "what does a Binance BTCUSDT liquidation do to the price, and is anything left once the late message arrives?",
+ "day": "20261130",
+ "window_utc": [
+  "02:25",
+  "08:00"
+ ],
+ "liquidations": {
+  "in_window": 235,
+  "isolated": 206,
+  "buys": 81,
+  "sells": 154,
+  "message_delay_ms_median": 1004.0
+ },
+ "statuses": {
+  "no_group": 0,
+  "few_controls": 0,
+  "outcome_past_tape": 0
+ },
+ "sets": 235,
+ "controls_per_set": 10,
+ "sweep_size_btc_median": 0.032,
+ "outcomes_usd": {
+  "fill_0": {
+   "liq_mean": 0.09,
+   "liq_median": 0.0,
+   "ctrl_mean": 0.27,
+   "ctrl_median": 0.0,
+   "diff": -0.18,
+   "null_p95": 0.09,
+   "beyond": true,
+   "liq_share_their_way": 0.026,
+   "ctrl_share_their_way": 0.261
+  },
+  "fill_100": {
+   "liq_mean": 0.37,
+   "liq_median": 0.0,
+   "ctrl_mean": 1.4,
+   "ctrl_median": 0.0,
+   "diff": -1.03,
+   "null_p95": 0.35,
+   "beyond": true,
+   "liq_share_their_way": 0.106,
+   "ctrl_share_their_way": 0.389
+  },
+  "fill_300": {
+   "liq_mean": 0.29,
+   "liq_median": 0.0,
+   "ctrl_mean": 1.76,
+   "ctrl_median": 0.0,
+   "diff": -1.47,
+   "null_p95": 0.51,
+   "beyond": true,
+   "liq_share_their_way": 0.179,
+   "ctrl_share_their_way": 0.421
+  },
+  "fill_1000": {
+   "liq_mean": 0.29,
+   "liq_median": 0.0,
+   "ctrl_mean": 1.95,
+   "ctrl_median": 0.0,
+   "diff": -1.66,
+   "null_p95": 0.7,
+   "beyond": true,
+   "liq_share_their_way": 0.306,
+   "ctrl_share_their_way": 0.463
+  },
+  "fill_3000": {
+   "liq_mean": -0.53,
+   "liq_median": 0.0,
+   "ctrl_mean": 2.33,
+   "ctrl_median": 0.5,
+   "diff": -2.87,
+   "null_p95": 1.15,
+   "beyond": true,
+   "liq_share_their_way": 0.421,
+   "ctrl_share_their_way": 0.522
+  },
+  "fill_10000": {
+   "liq_mean": -2.95,
+   "liq_median": -2.5,
+   "ctrl_mean": 2.52,
+   "ctrl_median": 1.2,
+   "diff": -5.47,
+   "null_p95": 2.26,
+   "beyond": true,
+   "liq_share_their_way": 0.455,
+   "ctrl_share_their_way": 0.533
+  },
+  "after_msg_300": {
+   "liq_mean": 0.13,
+   "liq_median": 0.0,
+   "ctrl_mean": -0.02,
+   "ctrl_median": 0.0,
+   "diff": 0.15,
+   "null_p95": 0.29,
+   "beyond": false,
+   "liq_share_their_way": 0.145,
+   "ctrl_share_their_way": 0.102
+  },
+  "after_msg_1000": {
+   "liq_mean": -0.45,
+   "liq_median": 0.0,
+   "ctrl_mean": 0.12,
+   "ctrl_median": 0.0,
+   "diff": -0.57,
+   "null_p95": 0.61,
+   "beyond": false,
+   "liq_share_their_way": 0.251,
+   "ctrl_share_their_way": 0.221
+  },
+  "after_msg_3000": {
+   "liq_mean": -1.01,
+   "liq_median": 0.0,
+   "ctrl_mean": 0.28,
+   "ctrl_median": 0.0,
+   "diff": -1.29,
+   "null_p95": 1.17,
+   "beyond": true,
+   "liq_share_their_way": 0.43,
+   "ctrl_share_their_way": 0.355
+  },
+  "after_msg_10000": {
+   "liq_mean": -3.92,
+   "liq_median": -3.0,
+   "ctrl_mean": 0.55,
+   "ctrl_median": 0.0,
+   "diff": -4.46,
+   "null_p95": 2.13,
+   "beyond": true,
+   "liq_share_their_way": 0.426,
+   "ctrl_share_their_way": 0.454
+  }
+ },
+ "cascade_same_dir_3s": 0.37,
+ "big_moves": {
+  "onsets_5usd": 1752,
+  "with_liquidation": 8,
+  "share": 0.0046
+ },
+ "days_read": [
+  "20261130 02:25-08:00Z (tape hours 02-08)"
+ ]
+}

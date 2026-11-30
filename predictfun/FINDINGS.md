@@ -1,3 +1,29 @@
+<!-- LIQUIDATION_IMPACT_20261130_CLAUDE -->
+## 2026-11-30 — taker, what a Binance liquidation does (exploratory, one partial day): BTCUSDT liquidations were small (a median 0.03 BTC sweep at the fill) and sat in 8 of 1,752 big onsets (0.46%). The price does not follow them: matched sweeps of the same size and run-up continue (+$2.5 at 10 s), liquidations revert (−$3.0); after the public message arrives, the price drifts back −$1.0 at 3 s and −$3.9 at 10 s. Liquidations do not look like what drives the moves the top taker catches
+
+[liquidation_impact](reviews/take_reprice_20261125/liquidation_impact.json) (script `liquidation_impact.py`, `b60b63f16`; current-hour loader fix `f48e2905f` before the real read). USER: "和liquidation没关系吗 我们能不能回测一下 看看有liquidation的情况下影响是啥". 2026-11-30 02:25–08:00Z (a quiet Sunday-night US / Monday-morning Asia stretch): the recorder's first hours and the Binance tape of hours 02–08. One partial day, point estimates, no interval.
+
+- **Liquidations:**
+  - 235 BTCUSDT messages in the window: 206 isolated; 154 sells (longs liquidated), 81 buys.
+  - Message delay a median 1,004 ms.
+  - Statuses: no sweep group 0, too few controls 0, outcome past the tape 0.
+  - 37% are followed by another same-direction BTCUSDT liquidation message within 3 s.
+- **Controls:** per liquidation, 10 same-side aggressor groups within ±30 min, nearest in size and in the prior 1 s signed move, with no liquidation second nearby. Null: the label permuted within each set, 200 draws.
+
+| USD their way (mean; median) | from the fill +100 ms | +300 ms | +1 s | +3 s | +10 s | after the message +300 ms | +1 s | +3 s | +10 s |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| liquidations (235) | 0.37; 0 | 0.29; 0 | 0.29; 0 | −0.53; 0 | −2.95; −2.5 | 0.13; 0 | −0.45; 0 | −1.01; 0 | −3.92; −3.0 |
+| matched sweeps (2,350) | 1.40; 0 | 1.76; 0 | 1.95; 0 | 2.33; 0.5 | 2.52; 1.2 | −0.02; 0 | 0.12; 0 | 0.28; 0 | 0.55; 0 |
+| difference (null 95%) | −1.03 (0.35) | −1.47 (0.51) | −1.66 (0.70) | −2.87 (1.15) | −5.47 (2.26) | 0.15 (0.29) | −0.57 (0.61) | −1.29 (1.17) | −4.46 (2.13) |
+
+- **The mid moves their way less often after a liquidation:** at +100 ms in 10.6% of cases against 38.9% for the matched sweeps; at the fill's own ms in 2.6% against 26.1%. A forced, uninformed order carries no follow-through.
+- **Reading:**
+  - In this stretch liquidations are small, rare in big moves and followed by reversion, not continuation. They do not explain the top taker's sweeps (a median 1.20 BTC; LIQUIDATION_CLOCK: not on the mark clock).
+  - The late public message carries a small fade signal: about −$1 to −$4 over 3–10 s. It is weak, from one quiet day.
+  - The label test on 12-01..12-05 stays: it covers busier hours and the top taker's own sweeps.
+- **CPU:** 7.8 s. **Days read:** 2026-11-30 02:25–08:00Z (tape hours 02–08); this consumes 11-30 for the taker line.
+<!-- /LIQUIDATION_IMPACT_20261130_CLAUDE -->
+
 <!-- SWEEP_START_20261130_CLAUDE -->
 ## 2026-11-30 — taker, the first print of a Binance sweep as a trigger: precision and lead trade off, and no variant is both early and precise. A print that eats half the far level is followed by the move 52% of the time but only a median 4 ms ahead of it. Prints that come 27 ms ahead are right 10% of the time. 90–96% of the top taker's ahead fires have no such print near their send, and where there is one it comes after the send. With the corrected times, its sends are not on the mark-price clock either
 

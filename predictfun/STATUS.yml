@@ -1,3 +1,17 @@
+liquidation_impact_20261130_claude:
+  session: 4ea7711c
+  user: "和liquidation没关系吗 我们能不能回测一下 看看有liquidation的情况下影响是啥"
+  findings: LIQUIDATION_IMPACT_20261130_CLAUDE
+  script: {path: predictfun/reviews/take_reprice_20261125/liquidation_impact.py, commits: [b60b63f16, f48e2905f], committed_before_read: true}
+  result: predictfun/reviews/take_reprice_20261125/liquidation_impact.json
+  window: '2026-11-30 02:25-08:00Z'
+  liquidations: {n: 235, isolated: 206, sells: 154, buys: 81, sweep_btc_median: 0.032, cascade_3s: 0.37}
+  big_onsets_with_liquidation: {onsets_5usd: 1752, with: 8, share: 0.0046}
+  usd_their_way_10s: {liquidations: -2.95, matched: 2.52, diff: -5.47, null_p95: 2.26}
+  after_message_usd: {s3: -1.01, s10: -3.92, diff_s10: -4.46, null_p95_s10: 2.13}
+  cpu_s: 7.8
+  days_read: ['20261130 02:25-08:00Z (tape hours 02-08)']
+  next: [label_test_20261201_20261205, user_tardis_for_other_products_on_fire_days]
 sweep_start_20261130_claude:
   session: 4ea7711c
   user: "看扫单第一笔触发 是不是这个信号更快 此外我们修正时间以后 是不是和mark price更新时间 也就是liquidation时间有更高的相关性"
