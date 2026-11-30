@@ -1,0 +1,20 @@
+[Unit]
+Description=Public liquidations read-only recorder (Binance USD-M forceOrder, OKX REST)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+WorkingDirectory=/home/yuqing/ctaNew
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/yuqing/pricer-sol/venv/bin/python3 -m data_collectors.liquidation_recorder
+Slice=collectors.slice
+MemoryMax=400M
+KillSignal=SIGTERM
+TimeoutStopSec=60
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
