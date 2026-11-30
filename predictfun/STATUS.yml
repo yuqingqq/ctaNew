@@ -1,3 +1,16 @@
+intake_part2_read_20261130_claude:
+  session: 4ea7711c
+  user: "就是说有可能group 3的单子 算上进predict的时间 他们也是提前发的"
+  findings: INTAKE_PART2_READ_20261130_CLAUDE
+  sources: {pmmmrust: f27f772, data: [7b4f052_part2_probes_csv, a969d0e_part1_orders_csv]}
+  part2_reproduced: {quiet_ms: 26.4, quiet_n: 2026, pre_onset_bins_ms: [26.0, 27.9], first_50ms_ms: 48.0, first_50ms_n: 1022, pre100_p90_ms: 59.6}
+  chase_buys_by_ms_since_onset: {'0-25': 129.6, '25-50': 155.3, '50-100': 146.2, '100-200': 85.4, '200-500': 135.6}
+  probes_at_move_same_bins: {'0-25': 48.8, '25-50': 48.5, '50-100': 34.8, '100-200': 64.3, '200-500': 40.8}
+  group3_accepted_after_onset_ms: [38, 61, 103]
+  group3_reading: {probe_like_intake: sent_10_20ms_after_onset, pilot_like_intake: early_half_sent_before_onset, decided: false}
+  top_taker_order_type_visible: false
+  next: [user_go_matchable_probes_before_and_after_onsets]
+  days_read: [tokyo_part1_orders, tokyo_part2_probes]
 timeline_v2_20261130_claude:
   session: 4ea7711c
   user: "把时间再梳理一下 算上predict接收的时间 smart taker他们发射的时间是不是还要提前一点 根据match的时间-150ms 再减接收时间"

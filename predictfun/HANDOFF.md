@@ -1,3 +1,12 @@
+<!-- INTAKE_PART2_READ_20261130_CLAUDE -->
+## 2026-11-30 — taker, research's read of intake Part 2: the delay rises only after the onset, but our matchable BUYs pay 85–155 ms at every delay after it (the probes 35–64). Whether group 3 was sent before the move depends on which its orders resemble
+
+See FINDINGS INTAKE_PART2_READ (same date).
+- **Done:** Part 2 reproduced from Tokyo's per-probe file; our pilot BUYs compared by time since the onset (Part 1's table).
+- **Next:** matchable probes before and after onsets, on the USER's go and caps. They decide group 3's send time and whether our extra delay is the order's form.
+- **Watch-out:** the top taker's order type is not in the match records.
+<!-- /INTAKE_PART2_READ_20261130_CLAUDE -->
+
 <!-- TIMELINE_V2_20261130_CLAUDE -->
 ## 2026-11-30 — taker, the race v2: the top taker's send = match − 151 − intake: about −40 ms from the Binance move with a quiet intake. Accepted −16, matched +135. Ours (pilots): sent +32, accepted +201, matched +352
 

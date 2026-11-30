@@ -1,3 +1,38 @@
+<!-- INTAKE_PART2_READ_20261130_CLAUDE -->
+## 2026-11-30 — taker, research's read of Tokyo's intake Part 2: the delay before `Accepted` rises only after a Binance onset (26–27 ms up to it, 44–49 ms in its first 50 ms), but our matchable pilot BUYs pay 85–155 ms at every delay after the onset, where the non-matchable probes pay 35–64. Whether the top taker's group 3 was sent before the move depends on which of the two its orders resemble; the data cannot tell yet
+
+USER: "就是说有可能group 3的单子 算上进predict的时间 他们也是提前发的"; "Tokyo has already commited the results".
+- **Inputs:**
+  - Tokyo's Part 2 (pmmmrust `f27f772`; data `7b4f052` `part2/read/probes.csv`, 5,557 probes of a MARKET BUY at 2c that cannot fill);
+  - Part 1's per-order table (`a969d0e`);
+  - TIMELINE's group 3 on t, + 33 ms for acceptance (FIRE_CLOCK_CORRECTION).
+  - Onsets are Tokyo's: the first mid change after 300 ms without one.
+- **Part 2 reproduces from the per-probe file:**
+  - quiet baseline 26.4 ms (n 2,026);
+  - scheduled probes before a $3.5+ onset 26.0–27.9 ms in every bin from −500 ms;
+  - [0, 50) ms after it 48.0 ms (n 1,022).
+  - Sent in the 100 ms before such an onset: median 27.0, p90 59.6, max 279.5 ms (n 82).
+
+| ms after a $3.5+ onset (send) | probes at the move | probes, scheduled | our chase BUYs (pilots 1–3) |
+|---|---:|---:|---:|
+| [0, 25) | 48.8 (905) | 44.0 (14) | 129.6 (93) |
+| [25, 50) | 48.5 (97) | 36.8 (6) | 155.3 (31) |
+| [50, 100) | 34.8 (88) | 28.8 (15) | 146.2 (27) |
+| [100, 200) | 64.3 (16) | 23.6 (16) | 85.4 (38) |
+| [200, 500) | 40.8 (19) | 27.2 (56) | 135.6 (19) |
+
+(Median send → `Accepted`, ms (n); the BUYs' bins are by Part 1's `ms_since_onset`, over all move sizes, median |100 ms move| $4.3–9.3 per bin.)
+
+- **Orders that can match pay extra after the onset:** 80–110 ms more than the probes in every bin, even 200–500 ms after it, when the at-move probes are back at 41 ms. A crowd that passes within 150–200 ms does not explain that alone. Tokyo's three candidates remain: the order (priced to match), the moves the line picks, and the load on different days. The bins speak against the moves explaining it alone.
+- **Group 3 (accepted a median 61 ms after the onset; middle half 38 to 103 ms):**
+  - **If its orders are processed like the probes:** they were sent about 10–20 ms after the onset, i.e. fast reactions. Sends before the onset get 27 ms (p90 60), so at most the slow tail of them would land in group 3.
+  - **If like our pilot BUYs:** a send after the onset is accepted 85 ms or later. Group 3's earlier half (accepted by +61) could then only have been sent before the onset, which is the USER's reading.
+  - **What would decide it is not visible:** the match records give the taker's amount, fee, hash, outcome, price, quoteType and signer, not its order type. No matchable order of ours was ever sent just before an onset.
+- **The test that decides it** needs the USER's go and caps: matchable probes scheduled independent of Binance (a small BUY that can fill, sold at the first calm), or Tokyo's probe priced to match only if the book moves. Either measures the intake of orders that can match, before and after onsets.
+- **For us:** this extra 80–110 ms is the largest item in our latency. If it comes from the order's form, another form may avoid it.
+- **Days read:** Tokyo's Part 1 and Part 2 per-order tables. No research tape.
+<!-- /INTAKE_PART2_READ_20261130_CLAUDE -->
+
 <!-- TIMELINE_V2_20261130_CLAUDE -->
 ## 2026-11-30 — taker, the race on one clock, v2 (supersedes TIMELINE's race numbers): the top taker's send = match − 151 − its intake. With a quiet intake (22–27 ms) its group-2 orders are sent a median 38–43 ms before the Binance move, accepted 16 ms before it and matched +135 ms. Our chase BUYs (pilots, measured) are sent +32 ms after it, accepted +201 and matched +352. Of our ~217 ms gap at the match, roughly 70 ms is sending later and 110+ ms is the slower intake
 

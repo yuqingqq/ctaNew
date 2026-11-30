@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-30 06:25Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-30 07:22Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -87,8 +87,9 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
 3. **Run 3 ended** (Tokyo `103bad5`): 12 h on `99309f8`, 145 BUYs, 5 filled and sold, net +0.458 USDT. Research's read is owed.
 4. **Tokyo's intake-load test** (the USER's item c; request pmmmrust `365dc50`): is Predict's order intake slow at moves because everyone reacts at once?
    - Part 1 (Tokyo `103bad5`, 273 orders): at a given move the delay rises with other takers' orders in the same market. In moves ≥ $3.5 / 100 ms it goes 98 → 135 → 206 ms across thirds by taker count (partial +0.39). Tokyo's reading: load from others' reactions.
-   - Part 2 (non-filling probes, on the USER's go of 11-29): the first run stopped at probe 96 on an order left `OPEN` without `Accepted`. The second ran 01:45–~04:40Z on 11-30; its records are not pushed yet. Research reads the delay against the time to the nearest onset.
-   - Its probes at moves took 40 ms (first run, n 14) against 71–141 ms for chase BUYs. If that holds, orders that can match may face more delay than the probes measure.
+   - Part 2 (Tokyo `f27f772`, 5,557 non-filling probes; research's read `INTAKE_PART2_READ_20261130_CLAUDE`): the delay rises only after the onset. It is 26–27 ms up to a $3.5+ onset and 44–49 ms in its first 50 ms (125 ms at $15+), back to baseline by 150–200 ms.
+   - Our matchable chase BUYs take 85–155 ms at every delay after the onset, the probes 35–64: orders that can match pay extra.
+   - Next, on the USER's go: matchable probes before and after onsets. They decide both whether group 3 was sent before the move and whether our extra delay is the order's form.
    - If only the crowd's reaction slows the intake, an order sent ahead of a move gets the quiet 27 ms.
 5. **Liquidations (item b), recorded from 11-30 02:24Z** (`data_collectors/liquidation_recorder.py`, `a9e90d8c9`; FINDINGS `LIQUIDATION_SOURCES_20261130_CLAUDE`).
    - No free source holds Binance liquidations for past days. tardis, or another vendor, is the only route there.
