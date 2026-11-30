@@ -1,3 +1,16 @@
+<!-- SWEEP_START_20261130_CLAUDE -->
+## 2026-11-30 — taker: the order-form test is requested from Tokyo (pmmmrust `c9352dc`, the USER's go). The first print of a Binance sweep is not a faster signal at a usable precision (≥ 50% of the far level: 52%, 4 ms ahead); the top taker's fires mostly have none; its corrected times are not on the mark clock
+
+See FINDINGS SWEEP_START (same date).
+- **Done:**
+  - the request `docs/receipts/20261130_tokyo_order_form_intake_request/` (pushed): four forms at the same moves, with research's proposed caps;
+  - `sweep_start.py` (`ef38961df`, committed before the read) and its result `sweep_start.json`.
+- **Next:**
+  - Read Tokyo's order-form answer.
+  - If the intake of matchable orders sent before the onset is quiet, replay a sweep-start entry at the measured intake. It would move our send from +32 ms to about the onset.
+- **Watch-out:** the coincidence window is set on the corrected send. Predict's clock against Binance's is known only to about ±20 ms.
+<!-- /SWEEP_START_20261130_CLAUDE -->
+
 <!-- INTAKE_PART2_READ_20261130_CLAUDE -->
 ## 2026-11-30 — taker, research's read of intake Part 2: the delay rises only after the onset, but our matchable BUYs pay 85–155 ms at every delay after it (the probes 35–64). Whether group 3 was sent before the move depends on which its orders resemble
 

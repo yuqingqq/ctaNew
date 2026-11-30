@@ -1,3 +1,38 @@
+<!-- SWEEP_START_20261130_CLAUDE -->
+## 2026-11-30 — taker, the first print of a Binance sweep as a trigger: precision and lead trade off, and no variant is both early and precise. A print that eats half the far level is followed by the move 52% of the time but only a median 4 ms ahead of it. Prints that come 27 ms ahead are right 10% of the time. 90–96% of the top taker's ahead fires have no such print near their send, and where there is one it comes after the send. With the corrected times, its sends are not on the mark-price clock either
+
+[sweep_start](reviews/take_reprice_20261125/sweep_start.json) (script `sweep_start.py`, `ef38961df`, committed before the read). USER: "看扫单第一笔触发 是不是这个信号更快 此外我们修正时间以后 是不是和mark price更新时间 也就是liquidation时间有更高的相关性". Four consumed days; its fires on three; point estimates.
+
+- **The trigger:** an aggressor group its way after 300 ms without a best-price move its way. It must leave the far best price standing through its own ms (so it comes before the move) and be the first of its kind in 300 ms. Statuses: at most 5 events per variant without a book hour or in a tape gap.
+
+| Variant | Events a day | Move within 300 ms | within 150 ms | Lead on hits, q25 / median / q75 (ms) | Hits with a lead ≥ 25 ms | Verdict |
+|---|---:|---:|---:|---:|---:|---|
+| ≥ 0.1 BTC | 35,236 | 9.8% | 7.6% | 3 / 27 / 138 | 51% | FASTER_NOT_PRECISE |
+| ≥ 0.5 BTC | 10,968 | 16.5% | 14.0% | 2 / 8 / 89 | 39% | NOT_FASTER |
+| ≥ 1 BTC | 5,621 | 20.3% | 17.8% | 2 / 6 / 72 | 35% | NOT_FASTER |
+| ≥ 25% of the far level | 6,884 | 36.8% | 32.2% | 2 / 7 / 71 | 36% | NOT_FASTER |
+| ≥ 50% of the far level | 2,928 | 51.8% | 47.8% | 2 / 4 / 27 | 26% | NOT_FASTER |
+
+- **Precision and lead:** precision rises with how much of the level the print takes, and the lead shrinks with it: a sweep that matters finishes the level within a few ms. Thin far levels raise precision (≥ 50% of a level ≤ 0.5 BTC: 68%).
+- **Against the moves we trade now:** our pilot BUYs are sent a median 32 ms after the onset (Tokyo's Part 1). A ≥ 50% print comes about 4 ms before the move at 52%. Sending on it would put us at the onset, not 40 ms before it as the top taker is.
+- **Its fires:** the share of ahead fires with an event in [t − 20, t + 30] ms is 3.5–9.5% by variant. Look-alikes have 0.3–1.6%, random moments 0.1–1.1%. The difference exceeds the null's 95th percentile for every variant (e.g. 7.8 points against 0.5).
+  - Group 2 is 4.3–10.6%, so ON_SWEEP_STARTS is false for every variant.
+  - Where an event is within ±100 ms, it comes a median 13–17 ms after t, so about 5–9 ms after its estimated send (t + 8). With clocks aligned to about ±20 ms, the order is not certain to the ms.
+  - Fires with an event are followed by the move 61–75% of the time, look-alikes with one 16–49%.
+- **The mark-price clock with the corrected times:** the share in [50, 300) ms is flat everywhere (25% if uniform). This is LIQUIDATION_CLOCK's reading on corrected times: a constant shift cannot make a flat phase cluster.
+  - Its send (t + 8): 25.7% for all 4,425 ahead fires, 25.0% for group 2.
+  - Its acceptance (t + 33): 26.1% and 25.5%.
+  - Random t: 25.1%.
+  - The ≥ 0.5 BTC events: 25.3%; those followed by a move: 25.5%.
+  - The 50 ms bins: 4.3–6.6%.
+- **Reading:**
+  - The first print is not a faster signal at a usable precision.
+  - The top taker is not reacting to visible first prints: most of its fires have none, and the ones that do are followed by the print rather than preceded by it.
+  - This fits knowing the flow better than reading the tape.
+  - A sweep-start entry could still move our own send from +32 ms to about the onset. Whether that pays needs the order-form test (pmmmrust `c9352dc`) and a replay at the measured intake.
+- **CPU:** 72 s (selftest 0.8 s). **Days read:** 20261023, 20261031, 20261101, 20261102 (consumed).
+<!-- /SWEEP_START_20261130_CLAUDE -->
+
 <!-- INTAKE_PART2_READ_20261130_CLAUDE -->
 ## 2026-11-30 — taker, research's read of Tokyo's intake Part 2: the delay before `Accepted` rises only after a Binance onset (26–27 ms up to it, 44–49 ms in its first 50 ms), but our matchable pilot BUYs pay 85–155 ms at every delay after the onset, where the non-matchable probes pay 35–64. Whether the top taker's group 3 was sent before the move depends on which of the two its orders resemble; the data cannot tell yet
 

@@ -1,3 +1,16 @@
+sweep_start_20261130_claude:
+  session: 4ea7711c
+  user: "看扫单第一笔触发 是不是这个信号更快 此外我们修正时间以后 是不是和mark price更新时间 也就是liquidation时间有更高的相关性"
+  findings: SWEEP_START_20261130_CLAUDE
+  script: {path: predictfun/reviews/take_reprice_20261125/sweep_start.py, commit: ef38961df, committed_before_read: true}
+  result: predictfun/reviews/take_reprice_20261125/sweep_start.json
+  variants: {S01: {per_day: 35236, prec300: 0.0983, lead_med_ms: 27, verdict: FASTER_NOT_PRECISE}, S05: {per_day: 10968, prec300: 0.1648, lead_med_ms: 8, verdict: NOT_FASTER}, S10: {per_day: 5621, prec300: 0.2033, lead_med_ms: 6, verdict: NOT_FASTER}, F25: {per_day: 6884, prec300: 0.3677, lead_med_ms: 7, verdict: NOT_FASTER}, F50: {per_day: 2928, prec300: 0.5175, lead_med_ms: 4, verdict: NOT_FASTER}}
+  coincidence_ahead_fires: {share: [0.0353, 0.0945], lookalikes: [0.0033, 0.0161], beyond_null: true, on_sweep_starts: false, nearest_event_after_t_ms_median: [13, 17]}
+  mark_clock_share_50_300: {send_all: 0.2567, send_group2: 0.2499, accepted_all: 0.2612, accepted_group2: 0.2554, random: 0.2508, events_S05: 0.253}
+  tokyo_request_order_form: {pmmmrust: c9352dc, user_go: '2026-11-30'}
+  cpu_s: {read: 72, selftest: 0.8}
+  days_read: ['20261023', '20261031', '20261101', '20261102']
+  next: [tokyo_order_form_test, replay_sweep_start_entry_at_measured_intake]
 intake_part2_read_20261130_claude:
   session: 4ea7711c
   user: "就是说有可能group 3的单子 算上进predict的时间 他们也是提前发的"
