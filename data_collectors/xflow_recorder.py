@@ -1,5 +1,6 @@
 """Record cross-venue BTC flow the nine-venue report did not cover: Binance USD-M BTCUSDC perp, Binance COIN-M BTCUSD_PERP, Deribit BTC
-options trades and Hyperliquid BTC trades with their addresses.
+options trades and Hyperliquid BTC trades with their addresses; from 2026-11-30 13:2xZ also the high-volume venues: Binance spot
+BTCUSDT / BTCFDUSD / BTCUSDC, Upbit and Bithumb KRW-BTC, and the perp DEXs Aster (BTCUSDT) and Lighter (BTC, market 1).
 
 Why (P-2026-005, taker line, 2026-11-30; USER: "我们从现在先开始记录这些数据"): research asks whether the Binance BTCUSDT sweeps after
 the top taker's ahead fires start elsewhere first: on Binance's other BTC perps, as a market maker's delta hedge after an option trade,
@@ -12,6 +13,15 @@ Checked from this host on 2026-11-30 (45 s each):
   - Deribit's raw trade channels need a login; trades.option.BTC.100ms is public (each trade keeps its own ms timestamp);
   - Hyperliquid trades carry coin, side, px, sz, time, hash, tid and users [buyer, seller]; it needs an application ping;
   - Binance options (nbstream.binance.com/eoptions) answers 404 here: not recorded.
+Added 2026-11-30 (USER: "把这些量大的数据先加进来"), checked from this host (40 s each):
+  - Binance spot: stream.binance.com answers 451 (US); the market-data host data-stream.binance.vision delivers trade (E, T),
+    depth@100ms (E) and bookTicker (no exchange time: receipt only), about 230 messages/s for the three pairs;
+  - Upbit and Bithumb (ws-api.bithumb.com, Upbit's format): binary JSON frames, trade and orderbook with ms timestamps; a text PING
+    keeps them open;
+  - Aster: Binance-compatible fstream (bookTicker, trade, aggTrade);
+  - Lighter: the stream needs ?readonly=true (400 without); order_book:1 with microsecond last_updated_at, trade:1 with liquidation
+    trades flagged;
+  - Bybit stays blocked here (CloudFront 403): Tokyo only.
 
 Storage under data/xflow/<stream>/ (gitignored):
   YYYYMMDD_HH.jsonl[.gz]  {"recv_ns": wall clock ns right after ws.recv, before any parsing, "msg": the message as received}; closed
@@ -37,6 +47,8 @@ from data_collectors.liquidation_recorder import HourFiles, jline
 
 ROOT = Path(__file__).resolve().parents[1] / 'data' / 'xflow'
 SCHEMA = 'xflow_v1'
+UPBIT_SUB = [{'ticket': 'ctaNew-research'}, {'type': 'trade', 'codes': ['KRW-BTC']}, {'type': 'orderbook', 'codes': ['KRW-BTC']},
+             {'format': 'DEFAULT'}]                  # one message: Upbit's (and Bithumb v1's) request is a JSON array
 STREAMS = {
     'binance_usdm_btcusdc': dict(url='wss://fstream.binance.com/stream?streams=btcusdc@bookTicker/btcusdc@trade', sub=None,
                                  app_ping=None, silence_s=120.),
@@ -47,6 +59,16 @@ STREAMS = {
                                             'params': {'channels': ['trades.option.BTC.100ms']}}, app_ping=None, silence_s=1800.),
     'hyperliquid_btc_trades': dict(url='wss://api.hyperliquid.xyz/ws', sub={'method': 'subscribe', 'subscription': {'type': 'trades', 'coin': 'BTC'}},
                                    app_ping=({'method': 'ping'}, 30.), silence_s=300.),
+    'binance_spot_btc': dict(url='wss://data-stream.binance.vision/stream?streams=' + '/'.join(
+        f'{s}@{c}' for s in ('btcusdt', 'btcfdusd', 'btcusdc') for c in ('trade', 'bookTicker', 'depth@100ms')),
+                             sub=None, app_ping=None, silence_s=120.),
+    'upbit_krw_btc': dict(url='wss://api.upbit.com/websocket/v1', sub=UPBIT_SUB, app_ping=('PING', 60.), silence_s=120.),
+    'bithumb_krw_btc': dict(url='wss://ws-api.bithumb.com/websocket/v1', sub=UPBIT_SUB, app_ping=('PING', 60.), silence_s=120.),
+    'aster_btcusdt': dict(url='wss://fstream.asterdex.com/stream?streams=btcusdt@bookTicker/btcusdt@trade/btcusdt@aggTrade', sub=None,
+                          app_ping=None, silence_s=120.),
+    'lighter_btc': dict(url='wss://mainnet.zklighter.elliot.ai/stream?readonly=true', sub=None,
+                        subs=[{'type': 'subscribe', 'channel': 'order_book/1'}, {'type': 'subscribe', 'channel': 'trade/1'}],
+                        app_ping=None, silence_s=120.),
 }
 
 
@@ -66,8 +88,10 @@ async def stream(name: str, cfg: dict, out: HourFiles, conn_log):
         try:
             async with websockets.connect(cfg['url'], max_size=2 ** 23, ping_interval=20, ping_timeout=20, open_timeout=20) as ws:
                 jline(conn_log, {'event': 'open', 'ns': time.time_ns()})
-                if cfg['sub']:
-                    await ws.send(json.dumps(cfg['sub']))
+                msgs = ([cfg['sub']] if cfg.get('sub') else []) + list(cfg.get('subs') or [])
+                for m in msgs:
+                    await ws.send(json.dumps(m))
+                if msgs:
                     jline(conn_log, {'event': 'subscribed', 'ns': time.time_ns()})
                 if cfg['app_ping']:
                     msg, every = cfg['app_ping']
@@ -75,7 +99,7 @@ async def stream(name: str, cfg: dict, out: HourFiles, conn_log):
                     async def ping_loop():
                         while True:
                             await asyncio.sleep(every)
-                            await ws.send(json.dumps(msg))
+                            await ws.send(msg if isinstance(msg, str) else json.dumps(msg))
                     pinger = asyncio.create_task(ping_loop())
                 backoff = 1.
                 while True:
@@ -148,10 +172,27 @@ def selftest():
             await asyncio.sleep(2.)
         rt.cancel()
 
+    got_b = {'pings': 0, 'subs': 0}
+
+    async def handler_b(ws):                        # Upbit / Lighter style: several subscribe messages, a text PING, binary frames
+        async def reader():
+            async for m in ws:
+                if m == 'PING':
+                    got_b['pings'] += 1
+                elif json.loads(m).get('type') == 'subscribe':
+                    got_b['subs'] += 1
+        rt = asyncio.create_task(reader())
+        for i in range(2):
+            await ws.send(json.dumps({'b': i}).encode())
+        await asyncio.sleep(5.)
+        rt.cancel()
+
     async def main(td):
-        async with websockets.serve(handler, '127.0.0.1', 0) as srv:
-            port = srv.sockets[0].getsockname()[1]
-            cfg = {'fake': dict(url=f'ws://127.0.0.1:{port}', sub={'method': 'subscribe'}, app_ping=({'method': 'ping'}, .1), silence_s=.6)}
+        async with websockets.serve(handler, '127.0.0.1', 0) as srv, websockets.serve(handler_b, '127.0.0.1', 0) as srv_b:
+            port, port_b = srv.sockets[0].getsockname()[1], srv_b.sockets[0].getsockname()[1]
+            cfg = {'fake': dict(url=f'ws://127.0.0.1:{port}', sub={'method': 'subscribe'}, app_ping=({'method': 'ping'}, .1), silence_s=.6),
+                   'fake_b': dict(url=f'ws://127.0.0.1:{port_b}', sub=None, subs=[{'type': 'subscribe', 'c': 1}, {'type': 'subscribe', 'c': 2}],
+                                  app_ping=('PING', .1), silence_s=10.)}
             await run(Path(td), cfg, stop_after_s=3.5)
 
     with tempfile.TemporaryDirectory() as td:
@@ -165,6 +206,11 @@ def selftest():
         reasons = [json.loads(x).get('reason', '') for x in open(d / 'conn.jsonl')]
         assert any('TimeoutError' in r for r in reasons), reasons      # the silent second connection was ended by the watchdog
         assert got['subs'] >= 2 and got['pings'] >= 2, got
+        b = [json.loads(x) for x in open(next(p for p in (Path(td) / 'fake_b').glob('*.jsonl') if p.name != 'conn.jsonl'))]
+        assert [m['msg']['b'] for m in b] == [0, 1], b               # binary frames decoded and kept
+        assert got_b['subs'] == 2 and got_b['pings'] >= 2, got_b     # both subscribe messages, text pings
+        evb = [json.loads(x)['event'] for x in open(Path(td) / 'fake_b' / 'conn.jsonl')]
+        assert evb == ['open', 'subscribed', 'stop'], evb
         assert json.loads(open(Path(td) / 'runs.jsonl').read())['schema'] == SCHEMA
     assert line_of(5, '{"a": 1}\n') == '{"recv_ns":5,"msg":{"a": 1}}', line_of(5, '{"a": 1}\n')
     assert json.loads(line_of(5, 'not json'))['msg_text'] == 'not json'
