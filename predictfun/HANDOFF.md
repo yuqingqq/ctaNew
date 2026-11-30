@@ -1,3 +1,18 @@
+<!-- XFLOW_RECORDER_20261130_CLAUDE -->
+## 2026-11-30 — taker: cross-venue BTC flow recorded from 10:01:58Z (the USER's go): Binance BTCUSDC perp, COIN-M BTCUSD_PERP, Deribit BTC options trades, Hyperliquid BTC trades with both addresses
+
+- **Done:** `data_collectors/xflow_recorder.py` (`ec238471e`) as the user unit `xflow-collector.service`, writing to `data/xflow/<stream>/`. The selftest runs against a local websocket server; four mutants are refused.
+- **Next:** after complete recorded days, three tests at the top taker's fires:
+  - does any of these move first?
+  - is a Hyperliquid address trading BTC within ±50 ms of its fires more often than chance (one actor across venues)?
+  - do Deribit option trades precede the Binance sweep (a delta hedge)?
+- **Watch-out:**
+  - Binance options is not recorded (404 from this host).
+  - Deribit comes in 100 ms batches: use each trade's own timestamp, never the receipt.
+  - A span without an open connection (`conn.jsonl`) is a gap.
+  - Stop: `systemctl --user stop xflow-collector.service`.
+<!-- /XFLOW_RECORDER_20261130_CLAUDE -->
+
 <!-- LIQUIDATION_IMPACT_20261130_CLAUDE -->
 ## 2026-11-30 — taker, what a liquidation does (exploratory, 11-30 02:25–08:00Z): small, in 0.46% of big onsets, followed by reversion, not continuation. It does not look like what drives the top taker's sweeps
 

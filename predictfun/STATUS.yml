@@ -1,3 +1,11 @@
+xflow_recorder_20261130_claude:
+  session: 4ea7711c
+  user: "我们从现在先开始记录这些数据"
+  recorder: {path: data_collectors/xflow_recorder.py, commit: ec238471e, unit: xflow-collector.service, started_utc: '2026-11-30T10:01:58Z', out: data/xflow/}
+  streams: [binance_usdm_btcusdc (bookTicker, trade), binance_coinm_btcusd_perp (bookTicker, trade, aggTrade), deribit_btc_options_trades (100ms channel), hyperliquid_btc_trades (with users)]
+  not_recorded: {binance_options: 404_from_this_host, deribit_raw_channels: need_login}
+  selftest: {local_ws_server: pass, mutants_refused: 4}
+  next: [lead_test_at_its_fires_after_5_complete_days, same_actor_test_on_hyperliquid_addresses]
 liquidation_impact_20261130_claude:
   session: 4ea7711c
   user: "和liquidation没关系吗 我们能不能回测一下 看看有liquidation的情况下影响是啥"
