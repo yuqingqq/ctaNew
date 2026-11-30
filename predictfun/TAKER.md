@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-30 10:02Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-30 10:15Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -97,6 +97,7 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
    - Public feeds arrive 1 s or more after the fill (Binance 1.0 s, OKX 1.2–1.9 s). A liquidation can label the sweep after a fire, but cannot trigger an order sent before the move, ours or the top taker's.
    - Binance liquidations fill 50–300 ms after each whole-second mark-price update (91% of 126 BTC / ETH). The moves after its ahead fires are not on that clock: 26.2% start in the window, against 26.6% after nearby moments (`LIQUIDATION_CLOCK_20261130_CLAUDE`, NOT_CLOCKED). Anticipating liquidations does not explain groups 1–2.
    - The direct label test on 12-01..12-05 stays as a low-prior confirmation: do the sweeps after its ahead fires carry a liquidation more often than other sweeps?
+7. **Ask Predict whether any account or order type skips the 150 ms hold** (`HOLD_VISIBILITY_20261130_CLAUDE`). Held taker orders are not in the feed, so the top taker's acceptance is inferred from the hold. Without the hold it would be a fast reactor (about +10 ms after the move), not an anticipator.
 6. **Cross-venue flow, recorded from 11-30 10:02Z** (`data_collectors/xflow_recorder.py`, `ec238471e`; the USER's go): Binance BTCUSDC perp, COIN-M BTCUSD_PERP, Deribit BTC options trades, and Hyperliquid BTC trades with both addresses.
    - The test at its fires, on complete recorded days: does any of these move first, does one Hyperliquid address trade with its fires (one actor across venues), and do option trades precede the sweep (a delta hedge)?
 
