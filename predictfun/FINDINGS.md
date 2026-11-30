@@ -1,3 +1,7 @@
+<!-- PM_TAKERS_20261130_CLAUDE -->
+## 2026-11-30 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
+<!-- /PM_TAKERS_20261130_CLAUDE -->
+
 <!-- ORDER_FORM_READ_20261130_CLAUDE -->
 ## 2026-11-30 — taker, research's read of Tokyo's order-form test: the form does not explain the pilots' 109–141 ms. At every $3.5 move the pilot's own MARKET BUY was accepted in a median 50 ms and filled 35%; at the line's picks it took 109–141 ms and filled 3.4%. The line picks the moves the crowd chases: 17–24 other takers within ±300 ms of its sends against 7 at the big-move probe's. CORRECTS INTAKE_PART2_READ's "orders that can match pay extra"
 

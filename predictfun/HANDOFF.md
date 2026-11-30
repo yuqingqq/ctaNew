@@ -1,3 +1,7 @@
+<!-- PM_TAKERS_20261130_CLAUDE -->
+## 2026-11-30 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
+<!-- /PM_TAKERS_20261130_CLAUDE -->
+
 <!-- ORDER_FORM_READ_20261130_CLAUDE -->
 ## 2026-11-30 — taker, Tokyo's order-form test: the form does not explain the pilots' delay (A at every $3.5 move: 50 ms, 35% filled). The line picks the crowded moves: 17–24 other takers around its sends against 7
 
