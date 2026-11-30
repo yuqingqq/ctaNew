@@ -1,3 +1,12 @@
+xflow_high_volume_20261130_claude:
+  session: 4ea7711c
+  user: "把这些量大的数据先加进来"
+  recorder: {path: data_collectors/xflow_recorder.py, commit: 3067657bd, unit: xflow-collector.service, restarted_utc: '2026-11-30T13:20:07Z'}
+  added: [binance_spot_btc (BTCUSDT / BTCFDUSD / BTCUSDC trade, bookTicker, depth@100ms via data-stream.binance.vision), upbit_krw_btc, bithumb_krw_btc, aster_btcusdt, lighter_btc (market 1)]
+  not_reachable_here: {stream.binance.com: 451, bybit: 403}
+  streams_total: 9
+  disk_gz_estimate_gb_per_day: 0.8
+  rss_mib: 39
 hold_visibility_20261130_claude:
   session: 4ea7711c
   user: "除此以外 还有可能他们有什么信息"

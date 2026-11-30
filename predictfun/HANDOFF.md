@@ -1,3 +1,14 @@
+<!-- XFLOW_HIGH_VOLUME_20261130_CLAUDE -->
+## 2026-11-30 — taker: the high-volume venues added to the cross-venue recorder from 13:20:07Z (the USER's go): Binance spot BTCUSDT / BTCFDUSD / BTCUSDC, Upbit and Bithumb KRW-BTC, Aster BTCUSDT perp, Lighter BTC perp
+
+- **Done:** `xflow_recorder.py` (`3067657bd`), now nine streams. The restart left a gap of a few seconds in the four earlier streams, logged in their `conn.jsonl`.
+- **Watch-out:**
+  - Binance spot bookTicker has no exchange time, only receipt time on this us-east host: time the spot book by depth@100ms (E) and its trades (T).
+  - stream.binance.com answers 451 here; the market-data host is used instead.
+  - Bybit is still blocked here (Tokyo only).
+  - About 0.8 GB a day gzipped.
+<!-- /XFLOW_HIGH_VOLUME_20261130_CLAUDE -->
+
 <!-- XFLOW_RECORDER_20261130_CLAUDE -->
 ## 2026-11-30 — taker: cross-venue BTC flow recorded from 10:01:58Z (the USER's go): Binance BTCUSDC perp, COIN-M BTCUSD_PERP, Deribit BTC options trades, Hyperliquid BTC trades with both addresses
 

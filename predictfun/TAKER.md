@@ -99,6 +99,7 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
    - The direct label test on 12-01..12-05 stays as a low-prior confirmation: do the sweeps after its ahead fires carry a liquidation more often than other sweeps?
 7. **Ask Predict whether any account or order type skips the 150 ms hold** (`HOLD_VISIBILITY_20261130_CLAUDE`). Held taker orders are not in the feed, so the top taker's acceptance is inferred from the hold. Without the hold it would be a fast reactor (about +10 ms after the move), not an anticipator.
 6. **Cross-venue flow, recorded from 11-30 10:02Z** (`data_collectors/xflow_recorder.py`, `ec238471e`; the USER's go): Binance BTCUSDC perp, COIN-M BTCUSD_PERP, Deribit BTC options trades, and Hyperliquid BTC trades with both addresses.
+   - Added from 13:20Z (`3067657bd`): Binance spot BTCUSDT / BTCFDUSD / BTCUSDC, Upbit and Bithumb KRW-BTC, Aster BTCUSDT perp and Lighter BTC perp.
    - The test at its fires, on complete recorded days: does any of these move first, does one Hyperliquid address trade with its fires (one actor across venues), and do option trades precede the sweep (a delta hedge)?
 
 ## Latency budget
