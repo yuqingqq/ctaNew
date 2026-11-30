@@ -1,3 +1,12 @@
+<!-- TIMELINE_V2_20261130_CLAUDE -->
+## 2026-11-30 — taker, the race v2: the top taker's send = match − 151 − intake: about −40 ms from the Binance move with a quiet intake. Accepted −16, matched +135. Ours (pilots): sent +32, accepted +201, matched +352
+
+See FINDINGS TIMELINE_V2 (same date).
+- **Done:** the timeline on one axis, from the consumed points and Tokyo's Part 1 per-order table (`a969d0e`).
+- **Next:** Part 2's curve when pushed, and a filled-only comparison of our move orders with the top taker's group 3.
+- **Watch-out:** only the top taker's filled orders are visible, so its acceptance times skew early against our all-order numbers.
+<!-- /TIMELINE_V2_20261130_CLAUDE -->
+
 <!-- FIRE_CLOCK_CORRECTION_20261130_CLAUDE -->
 ## 2026-11-30 — taker, correction: our fire time t = settlement − 184 ms is the top taker's `Accepted` − 33 ms. Tokyo's fills put the match at `Accepted` + 151 ms. With a quiet intake t is about its send, so the studies stand; its group-2 orders are accepted 16 ms before the move, not 49
 

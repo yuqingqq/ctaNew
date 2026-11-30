@@ -1,3 +1,29 @@
+<!-- TIMELINE_V2_20261130_CLAUDE -->
+## 2026-11-30 — taker, the race on one clock, v2 (supersedes TIMELINE's race numbers): the top taker's send = match − 151 − its intake. With a quiet intake (22–27 ms) its group-2 orders are sent a median 38–43 ms before the Binance move, accepted 16 ms before it and matched +135 ms. Our chase BUYs (pilots, measured) are sent +32 ms after it, accepted +201 and matched +352. Of our ~217 ms gap at the match, roughly 70 ms is sending later and 110+ ms is the slower intake
+
+USER: "把时间再梳理一下 算上predict接收的时间 smart taker他们发射的时间是不是还要提前一点 根据match的时间-150ms 再减接收时间". Inputs:
+- the top taker's group 2: public_score3_points, 2,709 fires, t = settlement − 184 = `Accepted` − 33 (FIRE_CLOCK_CORRECTION);
+- ours: Tokyo's Part 1 per-order table, pmmmrust data branch `a969d0e` `part1/orders.csv`, where the onset is Tokyo's: the first mid change after 300 ms without one.
+
+| ms from the Binance move onset (q25 / median / q75) | Top taker, group 2 (n 2,709) | Our chase BUYs, pilots 1–3 (n 210) |
+|---|---:|---:|
+| send | intake 22 ms: −83 / −38 / −6; 27 ms: −88 / −43 / −11 (17 ms: −33 median; 40 ms: −56) | +8 / +32 / +121 (pilots 1–2: +10 to +18 median; pilot 3: +47) |
+| send → `Accepted` | not visible; it is accepted before the crowd, so the quiet range is likely | 109–141 ms by run (medians) |
+| `Accepted` | −61 / −16 / +16 (60% before the onset) | +139 / +201 / +290 |
+| match (`Accepted` + 151) | +90 / +135 / +167 | +290 / +352 / +441 |
+| Predict makers' pull of the quotes aimed at (fill_rate, book feed) | +50 / +84 / +135 | same |
+
+- **The USER's formula holds:** send = match − 151 − intake. Relative to its acceptance the send is earlier by the intake.
+- **Against our earlier t (match − 184), the send is not earlier:** at a quiet intake it is 6–11 ms later. The old 34 ms subtraction was larger than a quiet intake. Only an intake above 33 ms puts the send before t.
+- **Sent before the onset:** 84% at a 22 ms intake, 93% at 27 ms, 76% at 17 ms. The rest were sent within about 11 ms after it, which a fast reaction can do.
+- **Its matches:** 21% come before Predict makers' median pull. These are filled orders only, so the later ones that met pulled quotes are missing.
+- **Our gap at the match, ~217 ms:** sending later (+32 against about −41) and a slower intake (109–141 against about 25 ms). Both come from arriving after the move with the crowd (Tokyo Part 1). Our move probes sent within 1 ms of the onset still took 86 ms to be accepted (11-28, n 10).
+- **Open (Part 2 and a filled-only comparison):** the top taker's group-3 orders are accepted a median 61 ms after the onset (q25 38). That is earlier than our move probes' acceptance (+79), sent within 1 ms of it. Two possible reasons:
+  - its intake after moves is faster than ours;
+  - only its filled orders are visible, and those skew early.
+- **Days read:** the consumed points (as before) and Tokyo's pilot and probe records through Part 1's table.
+<!-- /TIMELINE_V2_20261130_CLAUDE -->
+
 <!-- FIRE_CLOCK_CORRECTION_20261130_CLAUDE -->
 ## 2026-11-30 — taker, correction (the USER's question on the venue's delays): our fire time t = settlement − 184 ms sits 33 ms before the top taker's `Accepted`, not at it. Tokyo's own fills put the match at `Accepted` + 151 ms exactly, quiet or after moves, so the extra 34 ms we subtracted is not a match lag. The variable delay is before `Accepted` (send → `Accepted` 22–27 ms quiet, 71–206 ms for BUYs after moves, rising with other takers' orders). With a quiet intake its send is about t + 8 ms, so the studies at t stand. On the acceptance axis its group-2 orders are accepted a median 16 ms before the move (not 49) and match at about +135 ms (not +101)
 

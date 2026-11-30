@@ -1,3 +1,14 @@
+timeline_v2_20261130_claude:
+  session: 4ea7711c
+  user: "把时间再梳理一下 算上predict接收的时间 smart taker他们发射的时间是不是还要提前一点 根据match的时间-150ms 再减接收时间"
+  findings: TIMELINE_V2_20261130_CLAUDE
+  supersedes: TIMELINE_20261126_CLAUDE race numbers
+  formula: send = match - 151 - intake
+  top_taker_group2_ms_from_onset: {n: 2709, accepted: [-61, -16, 16], match: [90, 135, 167], send_intake22: [-83, -38, -6], send_intake27: [-88, -43, -11], sent_before_onset: {i17: 0.76, i22: 0.84, i27: 0.93}}
+  ours_chase_pilots_ms_from_onset: {n: 210, send: [8, 32, 121], accepted: [139, 201, 290], match: [290, 352, 441], source: pmmmrust_a969d0e_part1_orders_csv}
+  gap_at_match_ms: 217
+  open: group3_accepted_61ms_after_onset_vs_our_move_probes_79
+  days_read: [public_score3_points_consumed, tokyo_part1_orders_a969d0e]
 fire_clock_correction_20261130_claude:
   session: 4ea7711c
   user: "Smart taker发射的时间我们这里估计可能不准 因为predict在accept的时候会有一些延迟 加上matching等因素的延迟 ... 我们估计的时候有没有算上这些延迟"
