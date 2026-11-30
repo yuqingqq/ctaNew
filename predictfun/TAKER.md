@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-11-30 10:15Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-11-30 15:24Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -89,8 +89,11 @@ A BUY pays its fee in shares (0.1 and 0.18 here), so fewer shares are sold than 
    - Part 1 (Tokyo `103bad5`, 273 orders): at a given move the delay rises with other takers' orders in the same market. In moves ≥ $3.5 / 100 ms it goes 98 → 135 → 206 ms across thirds by taker count (partial +0.39). Tokyo's reading: load from others' reactions.
    - Part 2 (Tokyo `f27f772`, 5,557 non-filling probes; research's read `INTAKE_PART2_READ_20261130_CLAUDE`): the delay rises only after the onset. It is 26–27 ms up to a $3.5+ onset and 44–49 ms in its first 50 ms (125 ms at $15+), back to baseline by 150–200 ms.
    - Our matchable chase BUYs take 85–155 ms at every delay after the onset, the probes 35–64: orders that can match pay extra.
-   - **The order-form test is requested** (pmmmrust `c9352dc`, the USER's go of 11-30): four forms drawn at random at the same Binance moves, plus a quiet baseline. Forms: MARKET at the ask + 3c (the pilot's), MARKET fill-or-kill, LIMIT not post-only at the same limit, and MARKET at the ask.
-     It decides whether our extra 80–110 ms is the form, and whether the top taker's group 3 was sent before the move.
+   - **The order-form test** (Tokyo `c08f4ba` / `0feda64`; research's read `ORDER_FORM_READ_20261130_CLAUDE`): the form is not the delay.
+     - At every $3.5 move the pilot's MARKET BUY was accepted in 50 ms and filled 35%. At the line's picks: 109–141 ms and 3.4%.
+     - The line picks the crowded moves: 17–24 other takers around its sends against 7.
+     - LIMIT is not faster; it fills more at the probe's moves.
+     - Next: Tokyo's proposed A-or-C pilot at the line's moves (research's replay check of the build; the USER's go and caps).
    - If only the crowd's reaction slows the intake, an order sent ahead of a move gets the quiet 27 ms.
 5. **Liquidations (item b), recorded from 11-30 02:24Z** (`data_collectors/liquidation_recorder.py`, `a9e90d8c9`; FINDINGS `LIQUIDATION_SOURCES_20261130_CLAUDE`).
    - No free source holds Binance liquidations for past days. tardis, or another vendor, is the only route there.
@@ -237,6 +240,7 @@ Don't re-explore these without a new reason.
 | 11-30 | Anticipating its ahead fires from liquidations: the mark-price clock they fill on | NOT_CLOCKED. Liquidations fill 50–300 ms after Binance's whole-second mark update; the moves after its fires start there 26.2% of the time, nearby moves 26.6% (uniform 25%). A liquidation is public only ~1 s after the fill | `LIQUIDATION_CLOCK_20261130_CLAUDE` |
 | 11-30 | Triggering on the first print of a Binance sweep | NOT_FASTER at a usable precision: a print that eats half the far level is right 52% of the time but only 4 ms ahead of the move. 90–96% of the top taker's fires have no such print near their send. The corrected times are not on the mark clock | `SWEEP_START_20261130_CLAUDE` |
 | 11-30 | Liquidations as the driver of the moves it catches | Not supported (exploratory, one quiet partial day): BTC liquidations were small (0.03 BTC sweeps), in 0.46% of big onsets, and followed by reversion (−$3 at 10 s against +$2.5 for matched sweeps). The label test on 12-01..12-05 stays | `LIQUIDATION_IMPACT_20261130_CLAUDE` |
+| 11-30 | The order's form as the fix for the slow intake | No: every MARKET form took 50–55 ms at ordinary $3.5 moves, and LIMIT answers as fast. The pilots' 109–141 ms goes with the line's crowded picks (17–24 other takers around its sends against 7) | `ORDER_FORM_READ_20261130_CLAUDE` |
 
 ## Where things are
 
@@ -247,7 +251,7 @@ Don't re-explore these without a new reason.
   - `chase_tokyo_shadow.py`, the pilot gate (commands in HANDOFF `SHADOW_GATE_20261128_CLAUDE`).
 
   Outputs that carry model values stay untracked (see `.gitignore`).
-- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `LIQUIDATION_IMPACT_20261130_CLAUDE`, plus this line's
+- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `ORDER_FORM_READ_20261130_CLAUDE`, plus this line's
   HANDOFF blocks and its `*_claude` STATUS keys from 11-25 on.
   - Blocks written before 2026-11-28 cite pre-rewrite hashes; map them with `commit_map_20261128.tsv`, then
     `commit_map_20261128_public.tsv`.

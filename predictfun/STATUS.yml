@@ -1,3 +1,15 @@
+order_form_read_20261130_claude:
+  session: 4ea7711c
+  user: "Check the Tokyo's test results commit"
+  findings: ORDER_FORM_READ_20261130_CLAUDE
+  tokyo: {answer: c08f4ba, conclusion: 0feda64, data: 7d4d3ab, orders: 264, buys: 200, realized_usdt: -14.82, wallet: [202.27, 192.38]}
+  reproduced_at_moves: {A: {acc_ms: 50.1, n: 43, filled: 15}, B: {acc_ms: 52.8, n: 46, filled: 10}, C: {acc_ms: 200.1, stamp: after_hold, http_ms: 92.0, n: 41, filled: 25}, D: {acc_ms: 54.8, n: 43, filled: 1}}
+  corrects: INTAKE_PART2_READ (matchable orders do not pay extra at ordinary moves)
+  crowd_takers_pm300: {quiet: 3.5, bigmove_probes: 7, pilots: [20.5, 17, 24]}
+  pilot_fill_rate_at_line_moves: 0.034
+  venue_facts: {fill_or_kill_enforced: false, settlement_failures: '6 of 200'}
+  next: [research_replay_check_of_A_C_pilot_build_when_tokyo_builds, user_go_and_caps]
+  days_read: [tokyo_order_forms_runs_20261130, tokyo_part1_orders]
 xflow_high_volume_20261130_claude:
   session: 4ea7711c
   user: "把这些量大的数据先加进来"

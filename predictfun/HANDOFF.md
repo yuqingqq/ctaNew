@@ -1,3 +1,18 @@
+<!-- ORDER_FORM_READ_20261130_CLAUDE -->
+## 2026-11-30 — taker, Tokyo's order-form test: the form does not explain the pilots' delay (A at every $3.5 move: 50 ms, 35% filled). The line picks the crowded moves: 17–24 other takers around its sends against 7
+
+See FINDINGS ORDER_FORM_READ (same date).
+- **Done:**
+  - Tokyo's tables reproduced from `forms_orders.csv` (except the per-fill USDT net);
+  - the crowd at the pilots' sends against the probes' (Part 1's table);
+  - INTAKE_PART2_READ's "orders that can match pay extra" corrected.
+- **Next:** Tokyo proposes a pilot with the form drawn between A and C at the line's moves. Research checks the build by replay when Tokyo builds it; the USER gives the go and caps.
+- **Watch-out:**
+  - LIMIT's `Accepted` stamp comes after the hold: use the HTTP answer or `removalLockedUntil` − 150.
+  - `isFillOrKill` is not enforced.
+  - Settlements can fail on the venue's side.
+<!-- /ORDER_FORM_READ_20261130_CLAUDE -->
+
 <!-- XFLOW_HIGH_VOLUME_20261130_CLAUDE -->
 ## 2026-11-30 — taker: the high-volume venues added to the cross-venue recorder from 13:20:07Z (the USER's go): Binance spot BTCUSDT / BTCFDUSD / BTCUSDC, Upbit and Bithumb KRW-BTC, Aster BTCUSDT perp, Lighter BTC perp
 

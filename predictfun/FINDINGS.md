@@ -1,3 +1,38 @@
+<!-- ORDER_FORM_READ_20261130_CLAUDE -->
+## 2026-11-30 — taker, research's read of Tokyo's order-form test: the form does not explain the pilots' 109–141 ms. At every $3.5 move the pilot's own MARKET BUY was accepted in a median 50 ms and filled 35%; at the line's picks it took 109–141 ms and filled 3.4%. The line picks the moves the crowd chases: 17–24 other takers within ±300 ms of its sends against 7 at the big-move probe's. CORRECTS INTAKE_PART2_READ's "orders that can match pay extra"
+
+Tokyo `c08f4ba` (answer) and `0feda64` (conclusion with the USER); data branch `tokyo-order-intake-20261129` `7d4d3ab` `order_forms/`. USER: "Check the Tokyo's test results commit". 264 orders in four runs, 11-30 08:21–10:27Z. Realized −14.82 USDT, the 15 USDT cap; the wallet went from 202.27 to 192.38 USDT with +6.05 redeemed.
+
+- **Reproduced from `forms_orders.csv` (at-move sends, $3.5+ onsets, forms drawn at random):**
+
+| Form | send → `Accepted`, median (n) | send → HTTP answer | filled at moves |
+|---|---:|---:|---:|
+| A: MARKET at the ask + 3c (the pilot's) | 50.1 ms (43) | 84.3 ms | 15 / 43 |
+| B: A with `isFillOrKill` | 52.8 ms (46) | 90.9 ms | 10 / 46 |
+| C: LIMIT at the same limit | 200.1 ms (41)* | 92.0 ms | 25 / 41 |
+| D: MARKET at the ask | 54.8 ms (43) | 93.6 ms | 1 / 43 |
+
+  *C's `Accepted` is stamped after the hold. Its HTTP answer is as fast as the MARKET forms', and its match attempt is at the same hold end. Its cancel lands a median 41.8 ms after the lock (46 of 46).
+- **Not reproduced:** Tokyo's net per filled BUY (A −0.22, B +0.04, C −0.14, D −0.17 USDT, 1–25 fills each). It comes from Tokyo's cash flows; the CSV's `net` is net shares.
+- **Correction (INTAKE_PART2_READ):** that block read the pilots' 85–155 ms against the non-matchable probes' 35–64 ms as "orders that can match pay extra". The order-form test refutes it. A matchable MARKET order at every $3.5 move took 50 ms, like the probes.
+- **What the pilots' extra delay goes with: the line's picks.** Part 1's per-order table, other takers in the same market within ±300 ms of the send (median):
+
+| | quiet BUYs | big-move probes ($3.5 moves) | pilot runs 1 / 2 / 3 |
+|---|---:|---:|---:|
+| other takers | 3.5 | 7 | 20.5 / 17 / 24 |
+| send → `Accepted` | 26.5 ms | 71 ms | 140 / 109 / 141 ms |
+
+  The 100 ms move at the send is about the same: $4.0 for the probes, $4.4 for pilots 1–2. The line's model picks the moves where Predict will reprice most, and those are the ones every chaser takes. Hence the slow intake and the 3.4% fill rate (pilot 3: at the match attempt the ask was past the limit for 128 of 145).
+- **For the top taker's group 3:** matchable orders at ordinary moves take about 50 ms. If its orders wait the hold, group 3 (accepted a median 61 ms after the onset) was sent about 10 ms after it: fast reactions. The "sent before the onset" branch needed the slow intake, which ordinary moves do not show. Matchable sends before an onset were not reached (4 scheduled sends).
+- **LIMIT fills more at the probe's moves (61% against 35%).** Tokyo's candidate: it rests about 42 ms after the hold until our cancel lands.
+  - At the line's moves the price runs past the limit by the match. A LIMIT's extra fills there would come when the price returns to it, which is adverse selection to expect.
+  - Tokyo's per-fill nets are spread and fees on small samples.
+- **Venue facts:**
+  - `isFillOrKill` is not enforced (a B order filled 6.938 of 7).
+  - Predict can plan a match and fail its settlement (`orderTransactionFailed`, 6 of 200 BUYs).
+- **Tokyo's proposal, with the USER:** the pilot with each BUY's form drawn between A and C at the line's moves. It needs research's replay check of the build and the USER's go and caps. Research's prior is above. The finding that matters more for the line is its crowded selection.
+<!-- /ORDER_FORM_READ_20261130_CLAUDE -->
+
 <!-- HOLD_VISIBILITY_20261130_CLAUDE -->
 ## 2026-11-30 — taker: Predict's book feed does not show held taker orders, so the top taker's acceptance times cannot be read anywhere we know. Every send time we inferred for it assumes its orders wait the 150 ms hold as ours do. If they do not, it is a fast reactor (about +10 ms after the move, with a crowded intake), not an anticipator. The timing data fit both readings
 
