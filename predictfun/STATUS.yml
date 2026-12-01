@@ -1,3 +1,5 @@
+fill_calibration_20261201_claude:
+  private: pmmmrust docs/ctanew_private/predictfun/polymarket/
 pm_takers_predict_days_20261201_claude:
   private: pmmmrust docs/ctanew_private/predictfun/polymarket/
 pm_top_takers_20261201_claude:

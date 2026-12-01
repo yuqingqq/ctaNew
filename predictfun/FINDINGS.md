@@ -1,3 +1,7 @@
+<!-- FILL_CALIBRATION_20261201_CLAUDE -->
+## 2026-12-01 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
+<!-- /FILL_CALIBRATION_20261201_CLAUDE -->
+
 <!-- PM_TAKERS_PREDICT_DAYS_20261201_CLAUDE -->
 ## 2026-12-01 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
 <!-- /PM_TAKERS_PREDICT_DAYS_20261201_CLAUDE -->
