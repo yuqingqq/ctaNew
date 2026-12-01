@@ -1,3 +1,7 @@
+<!-- PM_CAPTURE_VALIDATE_20261201_CLAUDE -->
+## 2026-12-01 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
+<!-- /PM_CAPTURE_VALIDATE_20261201_CLAUDE -->
+
 <!-- PM_CAPTURE_20261130_CLAUDE -->
 ## 2026-11-30 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
 <!-- /PM_CAPTURE_20261130_CLAUDE -->
