@@ -1,6 +1,6 @@
 # Taker strategy: the chase line
 
-Current state of P-2026-005's taker strategy, as of 2026-12-01 03:02Z. The dated history is in the registers
+Current state of P-2026-005's taker strategy, as of 2026-12-01 04:19Z. The dated history is in the registers
 ([FINDINGS.md](FINDINGS.md), [HANDOFF.md](HANDOFF.md), [STATUS.yml](STATUS.yml)); this page points into them. The maker
 strategy is on [MAKER.md](MAKER.md). **Rules, plans and held-out days of one line never carry over to the other.**
 
@@ -243,6 +243,7 @@ Don't re-explore these without a new reason.
 | 11-30 | Liquidations as the driver of the moves it catches | Not supported (exploratory, one quiet partial day): BTC liquidations were small (0.03 BTC sweeps), in 0.46% of big onsets, and followed by reversion (−$3 at 10 s against +$2.5 for matched sweeps). The label test on 12-01..12-05 stays | `LIQUIDATION_IMPACT_20261130_CLAUDE` |
 | 11-30 | The order's form as the fix for the slow intake | No: every MARKET form took 50–55 ms at ordinary $3.5 moves, and LIMIT answers as fast. The pilots' 109–141 ms goes with the line's crowded picks (17–24 other takers around its sends against 7) | `ORDER_FORM_READ_20261130_CLAUDE` |
 | 11-30 | Polymarket line | Private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/` | `PM_TAKERS_20261130_CLAUDE` |
+| 12-01 | Polymarket line | Private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/` | `PM_TOP_TAKERS_20261201_CLAUDE` |
 
 ## Where things are
 
@@ -253,7 +254,7 @@ Don't re-explore these without a new reason.
   - `chase_tokyo_shadow.py`, the pilot gate (commands in HANDOFF `SHADOW_GATE_20261128_CLAUDE`).
 
   Outputs that carry model values stay untracked (see `.gitignore`).
-- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `PM_CAPTURE_VALIDATE_20261201_CLAUDE`, plus this line's
+- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `PM_TOP_TAKERS_20261201_CLAUDE`, plus this line's
   HANDOFF blocks and its `*_claude` STATUS keys from 11-25 on.
   - Blocks written before 2026-11-28 cite pre-rewrite hashes; map them with `commit_map_20261128.tsv`, then
     `commit_map_20261128_public.tsv`.
