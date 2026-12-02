@@ -1,3 +1,7 @@
+<!-- PM_CAPTURE_EXIT_20261202_CLAUDE -->
+## 2026-12-02 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
+<!-- /PM_CAPTURE_EXIT_20261202_CLAUDE -->
+
 <!-- PM_CAPTURE_SHADOW_PARITY_20261202_CLAUDE -->
 ## 2026-12-02 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
 <!-- /PM_CAPTURE_SHADOW_PARITY_20261202_CLAUDE -->

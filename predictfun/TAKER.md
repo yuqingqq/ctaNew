@@ -249,6 +249,7 @@ Don't re-explore these without a new reason.
 | 12-01 | Polymarket line | Private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/` | `PM_CAPTURE_TEST_20261201_CLAUDE` |
 | 12-01 | Polymarket line | Private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/` | `PM_CAPTURE_LATENCY_20261201_CLAUDE` |
 | 12-02 | Polymarket line | Private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/` | `PM_CAPTURE_SHADOW_PARITY_20261202_CLAUDE` |
+| 12-02 | Polymarket line | Private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/` | `PM_CAPTURE_EXIT_20261202_CLAUDE` |
 
 ## Where things are
 
@@ -259,7 +260,7 @@ Don't re-explore these without a new reason.
   - `chase_tokyo_shadow.py`, the pilot gate (commands in HANDOFF `SHADOW_GATE_20261128_CLAUDE`).
 
   Outputs that carry model values stay untracked (see `.gitignore`).
-- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `PM_CAPTURE_SHADOW_PARITY_20261202_CLAUDE`, plus this line's
+- **Registers:** FINDINGS blocks `TAKE_SIGNAL_20261125_CLAUDE` through `PM_CAPTURE_EXIT_20261202_CLAUDE`, plus this line's
   HANDOFF blocks and its `*_claude` STATUS keys from 11-25 on.
   - Blocks written before 2026-11-28 cite pre-rewrite hashes; map them with `commit_map_20261128.tsv`, then
     `commit_map_20261128_public.tsv`.
