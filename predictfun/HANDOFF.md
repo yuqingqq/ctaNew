@@ -1,3 +1,14 @@
+<!-- POLYMARKET_LINE_PRIVATE_20261202_CLAUDE -->
+## 2026-12-02 — the Polymarket line is private: its files and entries are in pmmmrust `docs/ctanew_private/predictfun/polymarket/` (USER: "Keep capture private")
+
+- **Done:** the 42 files and the full register entries were copied to pmmmrust `3fc1e61`, with a bundle of the original unpushed range.
+  - ctaNew's unpushed range was rewritten before its first push: 67 commits public; 23 that held only the line's files are not.
+  - Map: `commit_map_20261202_polymarket.tsv`. Local backup: `refs/backup/mm-research-pre-polymarket-private-20261202`.
+  - The files stay on disk here, git-ignored. The entries here are one-line stubs.
+- **From now on:** the line's results and register entries go to that pmmmrust directory. The pre-push guard refuses the line's paths,
+  register IDs and the words naming it (seven checks: passes the rewritten range, refuses the original, planted lines, paths and messages).
+<!-- /POLYMARKET_LINE_PRIVATE_20261202_CLAUDE -->
+
 <!-- PM_CAPTURE_EXIT_20261202_CLAUDE -->
 ## 2026-12-02 — Polymarket line: private, in pmmmrust `docs/ctanew_private/predictfun/polymarket/`
 <!-- /PM_CAPTURE_EXIT_20261202_CLAUDE -->

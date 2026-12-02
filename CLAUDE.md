@@ -240,6 +240,13 @@ research (code, analyses, results) can be pushed here.
   - **Backups:** the old tips are the local-only refs `refs/backup/public-pre-rewrite-20261128/*` and `refs/backup/local-pre-rewrite-20261128/*`.
   - **Left public by the USER's choice:** other model info pushed before 2026-11-24 (Predict.fun fit records, P-003 fits and gate
     thresholds, the P-001 CTA models).
+- **The Polymarket line, private (USER 2026-12-02, "Keep capture private"):** its scripts and results (the `take_reprice_20261125`
+  files listed in `.gitignore`), the review seat's reviews of it and its register entries live in pmmmrust
+  `docs/ctanew_private/predictfun/polymarket/`. ctaNew keeps a one-line stub per entry, and the line's new entries go to pmmmrust.
+  - The unpushed range was rewritten before its first push: map `predictfun/commit_map_20261202_polymarket.tsv`.
+  - The original range is the local-only ref `refs/backup/mm-research-pre-polymarket-private-20261202`, and a bundle in that pmmmrust
+    directory.
+  - The pre-push guard refuses the line's paths, its register IDs and the words naming it.
 
 ## What's in/out of scope
 
