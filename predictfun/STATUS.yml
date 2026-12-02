@@ -1,3 +1,5 @@
+pm_capture_shadow_parity_20261202_claude:
+  private: pmmmrust docs/ctanew_private/predictfun/polymarket/
 pm_capture_latency_20261201_claude:
   private: pmmmrust docs/ctanew_private/predictfun/polymarket/
 pm_capture_test_20261201_claude:
