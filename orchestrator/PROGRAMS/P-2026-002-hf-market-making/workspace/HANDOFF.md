@@ -1,5 +1,30 @@
 # HANDOFF — P-2026-002 HF Market Making
 
+## Dec 6 2026 05:04Z — HF tape last written before ~Oct 7 DELETED (USER instruction, disk floor)
+
+The USER set a 250 GiB free-disk floor on Dec 5 and then said "Clear the old files" (Dec 6 ~05:00Z). On that instruction,
+the reviewer session deleted every tape file under `data/mm_hf/raw` and `data/mm_hf/hl_raw` whose last write was at least
+60 days old:
+
+| Folder | Deleted | Kept (written since ~Oct 7) |
+|---|---|---|
+| `raw/` | 56,064 files, 120.4 GiB | 69,148 files, 176.1 GiB |
+| `hl_raw/` | 56,015 files, 5.5 GiB | 69,168 files, 6.6 GiB |
+
+- **Freed:** 125.9 GiB by df. No file was open in a process. Both collectors kept running.
+- **Not touched:** `e1/` (results and receipts), `e1/sealed`, `vision/`, `collector_runs.jsonl`, `hl_meta_*.json` and the
+  collector logs.
+- **Manifests:** relative path, bytes and mtime of every deleted file are in
+  `~/cleanup-archives/old-files-dec06/manifest-mm_hf_raw.tsv` and `manifest-mm_hf_hl_raw.tsv`, with `summary.json`.
+
+**What this does to the declarations below:**
+- **v7's gate population is gone.** Its post-boundary days from Aug 24 13:48:54Z onward (G >= 14 admissible days, earliest
+  read ~Sep 9) no longer have tape on disk.
+- **E2.0's 16 ADAUSDT days are gone too** (Aug 20..Sep 5). Nothing had been read for the gate, and E2.0 stays settled
+  from its receipts in `e1/`.
+- **A resumed P-002 must re-declare its population** on days from ~Oct 7 onward. The tape is still continuous from there.
+- **Rule 5's stamp boundary** (CLAUDE.md) still describes how the tape was captured. No pre-boundary tape remains.
+
 Updated: 2026-09-06T07:29Z (DA seat). **DECLARATION v7 — R-580's three rulings and
 R-584's BTC scope — AND THE SEALED BTC SMOKE.** The ordering property is
 restated as an expectation with a computable testability predicate; rule 5's
