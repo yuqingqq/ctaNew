@@ -1,5 +1,19 @@
 # HANDOFF — P-2026-002 HF Market Making
 
+## Dec 9 2026 08:22Z — HF tape last written before ~Nov 16 DELETED too (USER "Clear some space", disk floor)
+
+Free disk was 292 GiB during kalshi's 08:00Z compression, with the 250 GiB floor close. On the USER's "Clear some space"
+(Dec 9 ~08:15Z), the same rule as the Dec 6/7 passes (below) deleted the tape files last written at least 23 days ago:
+
+| Folder | Deleted | Kept (written since ~Nov 16) |
+|---|---|---|
+| `raw/` | 10,704 files, 27.7 GiB | 26,544 files, 85.5 GiB |
+| `hl_raw/` | 10,704 files, 1.0 GiB | 26,544 files, 2.7 GiB |
+
+- **Freed:** 28.7 GiB by df; free disk 324 GiB after. Nothing else in `data/mm_hf` was touched; no process read the tape.
+- **Manifests:** `~/cleanup-archives/old-files-dec09-hf/`.
+- **A resumed P-002 now re-declares on days from ~Nov 16 onward**, not ~Nov 7 as the section below says.
+
 ## Dec 7 2026 01:38Z — HF tape last written before ~Nov 7 DELETED too (USER "clear space", disk floor)
 
 The 250 GiB floor was projected to break before kalshi's 08:00Z compression. On the USER's "clear space" (Dec 7 ~01:30Z),
