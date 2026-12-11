@@ -309,7 +309,7 @@ flags:
                               # data/mm_hf/hl_collector.log) — bbo + l2Book(top10) + trades,
                               # 16 coins; market-data WS + /info NOT geo-blocked from this box.
                               # Variant-B screen needs ~30d; earliest read ~2026-09-18.
-  hf_tape_deleted_before: '~2026-11-16'  # USER Dec 7 'clear space': files last written >= 30 d ago deleted 01:38Z (77.9 GiB);
+  hf_tape_deleted_before: '~2026-11-18'  # USER Dec 11 'Clear some space': files last written >= 23 d ago deleted 03:16Z (6.3 GiB); USER Dec 9 same rule (28.7 GiB); USER Dec 7 'clear space': files last written >= 30 d ago deleted 01:38Z (77.9 GiB);
                               # before that, USER Dec 6 'Clear the old files' (250 GiB disk floor): raw/ + hl_raw/ files
                               # last written >= 60 d ago deleted 05:04Z (125.9 GiB); v7 gate days and E2.0's 16 days
                               # no longer on disk. Manifests ~/cleanup-archives/old-files-dec06/. See HANDOFF top.
