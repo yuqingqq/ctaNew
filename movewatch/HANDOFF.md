@@ -1,5 +1,16 @@
 # HANDOFF — P-2026-004 movewatch
 
+## Dec 11 2026 07:38Z — data/hist and data/replay DELETED (USER "Clear", disk floor)
+
+On the USER's answer to a disk menu, every file under `data/hist/` (60,108 files, 22.3 GiB) and `data/replay/`
+(453 files, 15.3 GiB) was deleted: all were last written at least 30 days ago and none was open. Small text/JSON
+results (calibration summaries, logs) are archived in `~/cleanup-archives/old-files-dec11c/small-records.tar.gz`,
+with a manifest of every deleted file.
+- **Unaffected:** the live service (it reads neither folder) and the forward test v2 (`research/forward_eval.py`
+  reads only `data/alerts/`, untouched; so are `state/`, `forward_fade/`, `case_qnt/`).
+- **Lost:** the 1m USDM history and replay panels behind calibration (`cal_v4`) and the research studies. A new
+  calibration or replay must re-download the history first (`research/download_usdm_1m.py`).
+
 Updated: 2026-10-10 03:14Z (session 1, continued). Single-seat project: this file and
 `STATUS.yml` are the state; update both after every completed step.
 

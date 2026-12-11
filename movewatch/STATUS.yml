@@ -72,6 +72,11 @@ memory:   # user directive 2026-09-28: never break the limit, keep a buffer (mea
                             (production config, dry run, restored history + follow-ups) peak RSS 368 MB"
 
 flags:
+  data_deleted_dec11: "USER 12-11 07:38Z ('Clear' + menu answer): data/hist + data/replay files last written >= 30 d deleted
+                       (60,561 files, 37.6 GiB = all of both; small text/json results archived in
+                       ~/cleanup-archives/old-files-dec11c/small-records.tar.gz). data/alerts, state, forward_fade untouched:
+                       the forward test (forward_eval reads data/alerts) and the live service are unaffected; calibration
+                       or replay studies need the 1m history re-downloaded"
   telegram_path_verified: 2026-09-28        # `python3 -m movewatch test-telegram` -> sent
   service_installed: "2026-09-28 10:37:06Z" # ~/.config/systemd/user/movewatch.service, enabled
   service_running_code: "55ae98d (forward test v2; restarted 2026-10-02 14:40:23Z)"
