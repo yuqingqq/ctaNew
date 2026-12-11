@@ -1,3 +1,20 @@
+pf_raw_deleted_20261211_claude:
+  session: 4ea7711c
+  recorded_for: 'the disk-floor session (deleted on the USER''s word; wrote no P-005 state)'
+  runs_20261211:
+    user: '12-11 ~07:38Z, answering a disk menu'
+    scope: 'data/predict_fun/runs files last written >= 30 d ago'
+    deleted: {files: 1530, gib: 35.42, last_written: '10-21 .. 11-11T07:00Z'}
+    kept: {files: 2161, gib: 62.5, recorder_open_files: 3}
+    archive: '~/cleanup-archives/old-files-dec11c/'
+  research_20261206:
+    user: '12-06 ~04:25Z, "把predict fun的数据删掉一些"'
+    scope: 'data/predict_fun/research folders idle >= 14 d, used by nothing'
+    deleted: {folders: 249, gib: 11.8, named_in_records: 84}
+    archive: '~/cleanup-archives/predictfun-research-dec06/'
+  raw_files_per_day_deleted_left: {sealed_10_28_to_30: [72, 0], maker_unread_11_04_to_06: [72, 0], maker_unread_11_09_to_10: [72, 0], d11_11: [21, 51], d11_12_to_13: [0, 72]}
+  consequences: ['sealed days deleted unread', 'maker unread blocks keep only 11-12 and 11-13 whole', 'retention discrimination v1 cannot resume (reads Oct 26)', 'no rebuild from raw before ~Nov 11']
+  days_read: []
 pm_capture_exit_20261202_claude:
   private: pmmmrust docs/ctanew_private/predictfun/polymarket/
 pm_capture_pilot_request_20261202_claude:

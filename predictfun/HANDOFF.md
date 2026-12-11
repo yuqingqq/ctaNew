@@ -1,3 +1,32 @@
+<!-- PF_RAW_DELETED_20261211_CLAUDE -->
+## 2026-12-11 — Predict.fun raw last written before ~Nov 11 deleted (USER, disk floor): the sealed days 10-28..30 and the maker's unread days 11-04..06 and 11-09..10 are gone
+
+Recorded at the request of the disk-floor session, which ran both passes below on the USER's word and wrote no P-005 state file.
+- **12-11 ~07:38Z** (the USER, answering a disk menu): files under `data/predict_fun/runs` last written ≥ 30 days ago.
+  - Deleted: 1,530 files, 35.42 GiB, last written 10-21 .. 11-11T07:00Z.
+  - Kept: 2,161 younger files (62.5 GiB) and the recorder's 3 open files. The live recorder was not touched.
+  - Every deleted file is listed in `~/cleanup-archives/old-files-dec11c/manifest-predict_fun_runs.tsv`; the small text and JSON files
+    are in `small-records.tar.gz` beside it.
+- **12-06 ~04:25Z** (the USER: "把predict fun的数据删掉一些"): 249 folders under `data/predict_fun/research`, 11.8 GiB.
+  - Rule (USER 11-29, "files nothing uses"): idle ≥ 14 days and named by no process, unit, cron line or runnable code. Records did not
+    protect a folder; 84 of the deleted ones are named in these records.
+  - Manifest and the folders' text files ≤ 1 MiB: `~/cleanup-archives/predictfun-research-dec06/`.
+- **Checked here** (the manifest and file names only; no data read). Raw files per day:
+
+  | Days | Deleted | Left |
+  |---|---:|---:|
+  | 10-28..30 (sealed) | 72 each | 0 |
+  | 11-04..06, 11-09, 11-10 (the maker's unread forward blocks) | 72 each | 0 |
+  | 11-11 | 21 | 51 |
+  | 11-12, 11-13 | 0 | 72 each |
+
+- **Consequences:**
+  - **The sealed days are deleted unread.** No P-005 test can use them; a freeze that needs untouched days must name later ones.
+  - **The maker's unread blocks** keep only 11-12 and 11-13 whole; 11-11 is partial.
+  - **LONG-VALUE-RETENTION-DISCRIMINATION-v1** (paused 11-22) cannot resume as written: its next step runs Oct 26.
+  - Nothing built from raw before ~Nov 11 can be rebuilt. Derived research folders that still exist are unaffected.
+<!-- /PF_RAW_DELETED_20261211_CLAUDE -->
+
 <!-- POLYMARKET_LINE_PRIVATE_20261202_CLAUDE -->
 ## 2026-12-02 — the Polymarket line is private: its files and entries are in pmmmrust `docs/ctanew_private/predictfun/polymarket/` (USER: "Keep capture private")
 

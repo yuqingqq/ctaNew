@@ -90,9 +90,10 @@ Rule values (sizes, caps, guard thresholds, fitted lookups) are model info and l
   - **Consumed:** 10-23..27, 10-31, 11-01..03, 11-07 and 11-08 (the replay days). Also 11-14..18, 11-19..23 and 11-24..26,
     all read 11-27.
   - **Never read by this line:** 11-04..06 and 11-09..13, the pm_ladder forward blocks. Those forward checks never ran.
+    Their raw was deleted on 12-11 except 11-12 and 11-13 (11-11 partial): HANDOFF `PF_RAW_DELETED_20261211_CLAUDE`.
   - **Reserved:** December 1–5, for this line's forward tests. Any other read of those days (for example a taker pilot
     running then) is recorded in this line's history.
-  - **Sealed:** 10-28..30.
+  - **Sealed:** 10-28..30 (raw deleted unread on 12-11).
 - **Live** runs only from Tokyo, by the Tokyo session, with the USER's go.
   - The total-loss budget (150 USDC across runs and days) and the operator NetCap are live-only.
   - `pfmm live` stays stopped while the taker pilot trades on the shared wallet.

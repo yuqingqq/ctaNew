@@ -47,7 +47,7 @@ For example, the December 1–5 block is the maker study's; the taker pilot runs
 - **No orders from this server.** Live runs are pmmmrust's, from Tokyo, after research's go and the USER's.
 - **Model info goes to pmmmrust only** (USER 2026-11-28): freeze receipts, fitted models, live thresholds and margins.
   This repo is public; the pre-push hook refuses model info.
-- **Days:** sealed days 2026-10-28..30 are never read. Every day read is recorded in `STATUS.yml`. A day a line read is
+- **Days:** sealed days 2026-10-28..30 are never read (their raw was deleted unread on 12-11: HANDOFF `PF_RAW_DELETED_20261211_CLAUDE`). Every day read is recorded in `STATUS.yml`. A day a line read is
   consumed for that line's tests.
 - **Latency is Tokyo's**, where live runs. This host measures ~72 ms to both venues.
 - **Mode:** exploratory by default (USER 2026-11-01). A line that freezes a candidate names its untouched days in the
